@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "Laravel API Documentation",
-        "_postman_id": "77b75a2e-7846-4527-88bc-d100ae9f0efc",
+        "_postman_id": "f83d4a94-7949-438d-8060-ca551ca4deb3",
         "description": "",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -39,8 +39,11 @@
                                 "value": "application\/json"
                             }
                         ],
-                        "body": null,
-                        "description": "This endpoint lets you create an admin.",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"architecto\",\"email:\":\"architecto\",\"password:\":\"architecto\",\"role:\":\"architecto\",\"phoneNumber:\":\"architecto\"}"
+                        },
+                        "description": "This endpoint lets you create an admin.\n\nEndpoint to Register Agent",
                         "auth": {
                             "type": "noauth"
                         }
@@ -67,7 +70,10 @@
                                 "value": "application\/json"
                             }
                         ],
-                        "body": null,
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"email:\":\"architecto\",\"password:\":\"architecto\"}"
+                        },
                         "description": "This endpoint lets you login an admin.",
                         "auth": {
                             "type": "noauth"
@@ -96,10 +102,7 @@
                             }
                         ],
                         "body": null,
-                        "description": "This endpoint lets you logout for an admin.",
-                        "auth": {
-                            "type": "noauth"
-                        }
+                        "description": "This endpoint lets you logout for an admin.\nit is a post request, but it has no body, just ensure the request is authenticated using the token from the login reguest"
                     },
                     "response": []
                 }
@@ -138,10 +141,7 @@
                             }
                         ],
                         "body": null,
-                        "description": "this route basically generates an 11 digit alpha numeric code and is sent as a prt of the request\nit is stored in the db, and can be displayed on the frontend along with further verification isntructions\ni.e a picture of head and torso holding a paper with your full name and your verification code written on a sheet of paper",
-                        "auth": {
-                            "type": "noauth"
-                        }
+                        "description": "this route basically generates an 11 digit alpha numeric code and is sent as a prt of the request\nit is stored in the db, and can be displayed on the frontend along with further verification isntructions\ni.e a picture of head and torso holding a paper with your full name and your verification code written on a sheet of paper"
                     },
                     "response": []
                 },
@@ -183,10 +183,7 @@
                                 }
                             ]
                         },
-                        "description": "this takes a file and upload to cloudinary\nhope it works",
-                        "auth": {
-                            "type": "noauth"
-                        }
+                        "description": "this takes a file and upload to cloudinary\nhope it works"
                     },
                     "response": []
                 },
@@ -215,10 +212,7 @@
                                     }
                                 ],
                                 "body": null,
-                                "description": "",
-                                "auth": {
-                                    "type": "noauth"
-                                }
+                                "description": ""
                             },
                             "response": [
                                 {
@@ -271,10 +265,7 @@
                                     }
                                 ],
                                 "body": null,
-                                "description": "",
-                                "auth": {
-                                    "type": "noauth"
-                                }
+                                "description": ""
                             },
                             "response": [
                                 {
@@ -319,10 +310,7 @@
                                     }
                                 ],
                                 "body": null,
-                                "description": "",
-                                "auth": {
-                                    "type": "noauth"
-                                }
+                                "description": ""
                             },
                             "response": [
                                 {
@@ -377,10 +365,7 @@
                             }
                         ],
                         "body": null,
-                        "description": "",
-                        "auth": {
-                            "type": "noauth"
-                        }
+                        "description": ""
                     },
                     "response": [
                         {
@@ -429,10 +414,7 @@
                                     }
                                 ],
                                 "body": null,
-                                "description": "",
-                                "auth": {
-                                    "type": "noauth"
-                                }
+                                "description": ""
                             },
                             "response": [
                                 {
@@ -483,10 +465,7 @@
                                     }
                                 ],
                                 "body": null,
-                                "description": "",
-                                "auth": {
-                                    "type": "noauth"
-                                }
+                                "description": ""
                             },
                             "response": [
                                 {
@@ -537,10 +516,7 @@
                                     }
                                 ],
                                 "body": null,
-                                "description": "",
-                                "auth": {
-                                    "type": "noauth"
-                                }
+                                "description": ""
                             },
                             "response": [
                                 {
@@ -599,10 +575,7 @@
                                     }
                                 ],
                                 "body": null,
-                                "description": "",
-                                "auth": {
-                                    "type": "noauth"
-                                }
+                                "description": ""
                             },
                             "response": []
                         }
@@ -633,10 +606,7 @@
                                     }
                                 ],
                                 "body": null,
-                                "description": "",
-                                "auth": {
-                                    "type": "noauth"
-                                }
+                                "description": ""
                             },
                             "response": [
                                 {
@@ -688,8 +658,11 @@
                                 "value": "application\/json"
                             }
                         ],
-                        "body": null,
-                        "description": "This endpoint lets you create an agent.",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"9\",\"email\":\"gbailey@example.net\",\"password\":\"|]|{+-\",\"phoneNumber\":\"1234567890\",\"address\":\"123 Main St\",\"city\":\"New York\",\"state\":\"New York\"}"
+                        },
+                        "description": "",
                         "auth": {
                             "type": "noauth"
                         }
@@ -716,8 +689,11 @@
                                 "value": "application\/json"
                             }
                         ],
-                        "body": null,
-                        "description": "This endpoint lets you login for an agent.",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"password\":\"|]|{+-\"}"
+                        },
+                        "description": "@bodyParam email string The email of the user.",
                         "auth": {
                             "type": "noauth"
                         }
@@ -841,10 +817,7 @@
                             "mode": "raw",
                             "raw": "{\"email\":\"gbailey@example.net\",\"token\":\"569775\"}"
                         },
-                        "description": "This endpoint lets you verify the agent's email using the OTP sent.",
-                        "auth": {
-                            "type": "noauth"
-                        }
+                        "description": "This endpoint lets you verify the agent's email using the OTP sent."
                     },
                     "response": []
                 },
@@ -869,7 +842,7 @@
                             }
                         ],
                         "body": null,
-                        "description": "This endpoint lets you logout an agent."
+                        "description": "This endpoint lets you logout an agent.\nit is a post request, but it has no body, just ensure the request is authenticated using the token from the login reguest"
                     },
                     "response": []
                 }
@@ -900,10 +873,7 @@
                             }
                         ],
                         "body": null,
-                        "description": "Get all the careers",
-                        "auth": {
-                            "type": "noauth"
-                        }
+                        "description": "Get all the careers"
                     },
                     "response": [
                         {
@@ -1017,10 +987,7 @@
                             }
                         ],
                         "body": null,
-                        "description": "",
-                        "auth": {
-                            "type": "noauth"
-                        }
+                        "description": ""
                     },
                     "response": [
                         {
@@ -1066,12 +1033,9 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"user_id\":16,\"title\":\"n\",\"location\":\"g\",\"type\":\" internship\",\"description\":\"Eius et animi quos velit et.\",\"requirements\":\"architecto\",\"salary\":\"n\",\"is_active\":true,\"application_deadline\":\"2025-12-16T19:15:00\"}"
+                            "raw": "{\"user_id\":16,\"title\":\"n\",\"location\":\"g\",\"type\":\" internship\",\"description\":\"Eius et animi quos velit et.\",\"requirements\":\"architecto\",\"salary\":\"n\",\"is_active\":true,\"application_deadline\":\"2025-12-17T07:46:32\"}"
                         },
-                        "description": "",
-                        "auth": {
-                            "type": "noauth"
-                        }
+                        "description": ""
                     },
                     "response": []
                 },
@@ -1105,12 +1069,9 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"user_id\":16,\"title\":\"n\",\"location\":\"g\",\"type\":\"full-time\",\"description\":\"Eius et animi quos velit et.\",\"requirements\":\"architecto\",\"salary\":\"n\",\"is_active\":true,\"application_deadline\":\"2025-12-16T19:15:00\"}"
+                            "raw": "{\"user_id\":16,\"title\":\"n\",\"location\":\"g\",\"type\":\" internship\",\"description\":\"Eius et animi quos velit et.\",\"requirements\":\"architecto\",\"salary\":\"n\",\"is_active\":true,\"application_deadline\":\"2025-12-17T07:46:32\"}"
                         },
-                        "description": "this endpoint supports both put and patch requests",
-                        "auth": {
-                            "type": "noauth"
-                        }
+                        "description": "this endpoint supports both put and patch requests"
                     },
                     "response": []
                 },
@@ -1144,12 +1105,9 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"user_id\":16,\"title\":\"n\",\"location\":\"g\",\"type\":\"contract\",\"description\":\"Eius et animi quos velit et.\",\"requirements\":\"architecto\",\"salary\":\"n\",\"is_active\":false,\"application_deadline\":\"2025-12-16T19:15:00\"}"
+                            "raw": "{\"user_id\":16,\"title\":\"n\",\"location\":\"g\",\"type\":\" internship\",\"description\":\"Eius et animi quos velit et.\",\"requirements\":\"architecto\",\"salary\":\"n\",\"is_active\":true,\"application_deadline\":\"2025-12-17T07:46:32\"}"
                         },
-                        "description": "this endpoint supports both put and patch requests",
-                        "auth": {
-                            "type": "noauth"
-                        }
+                        "description": "this endpoint supports both put and patch requests"
                     },
                     "response": []
                 },
@@ -1182,10 +1140,7 @@
                             }
                         ],
                         "body": null,
-                        "description": "",
-                        "auth": {
-                            "type": "noauth"
-                        }
+                        "description": ""
                     },
                     "response": []
                 },
@@ -1218,10 +1173,7 @@
                             }
                         ],
                         "body": null,
-                        "description": "this endpoint is to permanently delete a career",
-                        "auth": {
-                            "type": "noauth"
-                        }
+                        "description": "this endpoint is to permanently delete a career"
                     },
                     "response": []
                 },
@@ -1254,10 +1206,7 @@
                             }
                         ],
                         "body": null,
-                        "description": "this endpoint takes the id of the career intended to be restored\nyou can get the id from the data restored from the get-deleted endpoint",
-                        "auth": {
-                            "type": "noauth"
-                        }
+                        "description": "this endpoint takes the id of the career intended to be restored\nyou can get the id from the data restored from the get-deleted endpoint"
                     },
                     "response": []
                 },
@@ -1282,10 +1231,7 @@
                             }
                         ],
                         "body": null,
-                        "description": "this endpoint returns all the careers that have been soft deleted",
-                        "auth": {
-                            "type": "noauth"
-                        }
+                        "description": "this endpoint returns all the careers that have been soft deleted"
                     },
                     "response": [
                         {
@@ -1338,10 +1284,7 @@
                             }
                         ],
                         "body": null,
-                        "description": "",
-                        "auth": {
-                            "type": "noauth"
-                        }
+                        "description": ""
                     },
                     "response": []
                 }
@@ -1372,10 +1315,7 @@
                             }
                         ],
                         "body": null,
-                        "description": "The login end point only returns a token, so after logging in,\nmake a call to this endpoint to get the user details\/object\nthen you can store both the token and user details in local storage or however you wish to.",
-                        "auth": {
-                            "type": "noauth"
-                        }
+                        "description": "The login end point only returns a token, so after logging in,\nmake a call to this endpoint to get the user details\/object\nthen you can store both the token and user details in local storage or however you wish to."
                     },
                     "response": [
                         {
@@ -1663,12 +1603,9 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\"agent_id\":16,\"title\":\"n\",\"description\":\"Eius et animi quos velit et.\",\"price\":4326.41688,\"property_type\":\"house\",\"listing_type\":\"rent\",\"status\":\"sold\",\"bedrooms\":16,\"bathrooms\":16,\"size\":4326.41688,\"address\":\"m\",\"area\":\"i\",\"city\":\"y\",\"state\":\"v\"}"
+                                    "raw": "{\"agent_id\":16,\"title\":\"n\",\"description\":\"Eius et animi quos velit et.\",\"price\":4326.41688,\"property_type\":\"penthouse\",\"listing_type\":\"rent\",\"status\":\"sold\",\"bedrooms\":16,\"bathrooms\":16,\"size\":4326.41688,\"address\":\"m\",\"area\":\"i\",\"city\":\"y\",\"state\":\"v\"}"
                                 },
-                                "description": "",
-                                "auth": {
-                                    "type": "noauth"
-                                }
+                                "description": ""
                             },
                             "response": []
                         }
@@ -1716,10 +1653,7 @@
                                         }
                                     ]
                                 },
-                                "description": "",
-                                "auth": {
-                                    "type": "noauth"
-                                }
+                                "description": ""
                             },
                             "response": []
                         }
@@ -1759,12 +1693,9 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\"agent_id\":16,\"title\":\"n\",\"description\":\"Eius et animi quos velit et.\",\"price\":4326.41688,\"property_type\":\"apartment\",\"listing_type\":\"rent\",\"status\":\"unavailable\",\"bedrooms\":16,\"bathrooms\":16,\"size\":4326.41688,\"address\":\"m\",\"area\":\"i\",\"city\":\"y\",\"state\":\"v\"}"
+                                    "raw": "{\"agent_id\":16,\"title\":\"n\",\"description\":\"Eius et animi quos velit et.\",\"price\":4326.41688,\"property_type\":\"shortlet\",\"listing_type\":\"rent\",\"status\":\"available\",\"bedrooms\":16,\"bathrooms\":16,\"size\":4326.41688,\"address\":\"m\",\"area\":\"i\",\"city\":\"y\",\"state\":\"v\"}"
                                 },
-                                "description": "",
-                                "auth": {
-                                    "type": "noauth"
-                                }
+                                "description": ""
                             },
                             "response": []
                         },
@@ -1798,12 +1729,9 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\"agent_id\":16,\"title\":\"n\",\"description\":\"Eius et animi quos velit et.\",\"price\":4326.41688,\"property_type\":\"shortlet\",\"listing_type\":\"rent\",\"status\":\"available\",\"bedrooms\":16,\"bathrooms\":16,\"size\":4326.41688,\"address\":\"m\",\"city\":\"i\",\"state\":\"y\"}"
+                                    "raw": "{\"agent_id\":16,\"title\":\"n\",\"description\":\"Eius et animi quos velit et.\",\"price\":4326.41688,\"property_type\":\"commercial\",\"listing_type\":\"sale\",\"status\":\"available\",\"bedrooms\":16,\"bathrooms\":16,\"size\":4326.41688,\"address\":\"m\",\"city\":\"i\",\"state\":\"y\"}"
                                 },
-                                "description": "",
-                                "auth": {
-                                    "type": "noauth"
-                                }
+                                "description": ""
                             },
                             "response": []
                         }
@@ -1842,10 +1770,7 @@
                                     }
                                 ],
                                 "body": null,
-                                "description": "",
-                                "auth": {
-                                    "type": "noauth"
-                                }
+                                "description": ""
                             },
                             "response": []
                         }
@@ -1884,10 +1809,7 @@
                                     }
                                 ],
                                 "body": null,
-                                "description": "",
-                                "auth": {
-                                    "type": "noauth"
-                                }
+                                "description": ""
                             },
                             "response": [
                                 {
@@ -1949,12 +1871,9 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"user_id\":16,\"property_id\":16,\"name\":\"n\",\"email\":\"ashly64@example.com\",\"phone_number\":\"v\",\"appointment_date\":\"2025-12-16T19:14:59\",\"description\":\"Eius et animi quos velit et.\"}"
+                            "raw": "{\"user_id\":16,\"property_id\":16,\"name\":\"n\",\"email\":\"ashly64@example.com\",\"phone_number\":\"v\",\"appointment_date\":\"2025-12-17T07:46:32\",\"description\":\"Eius et animi quos velit et.\"}"
                         },
-                        "description": "so, the inquiry takes a couple fields, and one of the fields are appointment_date\nappointment date takes date time, but it is optional.\nso, to create inquiries with an appointment, you can add in the appointment date\nif you want, I can add in an endpoint for the agent to get only inquiries with appointment dates to provide a way to view the appointments",
-                        "auth": {
-                            "type": "noauth"
-                        }
+                        "description": "so, the inquiry takes a couple fields, and one of the fields are appointment_date\nappointment date takes date time, but it is optional.\nso, to create inquiries with an appointment, you can add in the appointment date\nif you want, I can add in an endpoint for the agent to get only inquiries with appointment dates to provide a way to view the appointments"
                     },
                     "response": []
                 },
@@ -1979,10 +1898,7 @@
                             }
                         ],
                         "body": null,
-                        "description": "well, the user can get all their inquiries",
-                        "auth": {
-                            "type": "noauth"
-                        }
+                        "description": "well, the user can get all their inquiries"
                     },
                     "response": [
                         {
@@ -2027,10 +1943,7 @@
                             }
                         ],
                         "body": null,
-                        "description": "",
-                        "auth": {
-                            "type": "noauth"
-                        }
+                        "description": ""
                     },
                     "response": [
                         {
@@ -2083,10 +1996,7 @@
                             }
                         ],
                         "body": null,
-                        "description": "still an admin only endpoint",
-                        "auth": {
-                            "type": "noauth"
-                        }
+                        "description": "still an admin only endpoint"
                     },
                     "response": [
                         {
@@ -2140,12 +2050,9 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"user_id\":16,\"property_id\":16,\"name\":\"n\",\"email\":\"ashly64@example.com\",\"phone_number\":\"v\",\"appointment_date\":\"2025-12-16T19:15:00\",\"description\":\"Eius et animi quos velit et.\"}"
+                            "raw": "{\"user_id\":16,\"property_id\":16,\"name\":\"n\",\"email\":\"ashly64@example.com\",\"phone_number\":\"v\",\"appointment_date\":\"2025-12-17T07:46:33\",\"description\":\"Eius et animi quos velit et.\"}"
                         },
-                        "description": "only the user is allowed to update the inquiry",
-                        "auth": {
-                            "type": "noauth"
-                        }
+                        "description": "only the user is allowed to update the inquiry"
                     },
                     "response": []
                 },
@@ -2179,12 +2086,9 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"user_id\":16,\"property_id\":16,\"name\":\"n\",\"email\":\"ashly64@example.com\",\"phone_number\":\"v\",\"appointment_date\":\"2025-12-16T19:15:00\",\"description\":\"Eius et animi quos velit et.\"}"
+                            "raw": "{\"user_id\":16,\"property_id\":16,\"name\":\"n\",\"email\":\"ashly64@example.com\",\"phone_number\":\"v\",\"appointment_date\":\"2025-12-17T07:46:33\",\"description\":\"Eius et animi quos velit et.\"}"
                         },
-                        "description": "only the user is allowed to update the inquiry",
-                        "auth": {
-                            "type": "noauth"
-                        }
+                        "description": "only the user is allowed to update the inquiry"
                     },
                     "response": []
                 },
@@ -2217,10 +2121,7 @@
                             }
                         ],
                         "body": null,
-                        "description": "",
-                        "auth": {
-                            "type": "noauth"
-                        }
+                        "description": ""
                     },
                     "response": []
                 }
@@ -2231,7 +2132,7 @@
             "description": "\nAPIs for managing Authentication details and status for users\nit contains the following endpoints:\n- Register User\n- Login User\n- Logout User\n- Email Verification for User\n- Password Reset for User",
             "item": [
                 {
-                    "name": "Endpoint to Register USER",
+                    "name": "Endpoint to Register User",
                     "request": {
                         "url": {
                             "host": "{{baseUrl}}",
@@ -2250,8 +2151,11 @@
                                 "value": "application\/json"
                             }
                         ],
-                        "body": null,
-                        "description": "This endpoint lets you create a user.",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"architecto\",\"email:\":\"architecto\",\"password:\":\"architecto\",\"role:\":\"architecto\",\"phoneNumber:\":\"architecto\"}"
+                        },
+                        "description": "This endpoint lets you create an admin.\n\nEndpoint to Register User",
                         "auth": {
                             "type": "noauth"
                         }
@@ -2278,7 +2182,10 @@
                                 "value": "application\/json"
                             }
                         ],
-                        "body": null,
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"email:\":\"architecto\",\"password:\":\"architecto\"}"
+                        },
                         "description": "This endpoint lets you log a user in.",
                         "auth": {
                             "type": "noauth"
@@ -2431,10 +2338,7 @@
                             }
                         ],
                         "body": null,
-                        "description": "This endpoint lets you create a user.",
-                        "auth": {
-                            "type": "noauth"
-                        }
+                        "description": "This endpoint lets you log a user out\nit is a post request, but it has no body, just ensure the request is authenticated using the token from the login reguest"
                     },
                     "response": []
                 }
@@ -2442,6 +2346,12 @@
         }
     ],
     "auth": {
-        "type": "noauth"
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "Authorization",
+                "type": "string"
+            }
+        ]
     }
 }

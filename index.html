@@ -380,7 +380,7 @@ this is an admin only endpoint btw</a>
                 </li>
                                     <ul id="tocify-subheader-user-registration-management" class="tocify-subheader">
                                                     <li class="tocify-item level-2" data-unique="user-registration-management-POSTapi-auth-register">
-                                <a href="#user-registration-management-POSTapi-auth-register">Endpoint to Register USER</a>
+                                <a href="#user-registration-management-POSTapi-auth-register">Endpoint to Register User</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="user-registration-management-POSTapi-auth-login">
                                 <a href="#user-registration-management-POSTapi-auth-login">Endpoint to Login USER</a>
@@ -411,7 +411,7 @@ this is an admin only endpoint btw</a>
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: December 16, 2025</li>
+        <li>Last updated: December 17, 2025</li>
     </ul>
 </div>
 
@@ -428,7 +428,7 @@ this is an admin only endpoint btw</a>
 You can switch the language used with the tabs at the top right (or from the nav menu at the top left on mobile).&lt;/aside&gt;</code></pre>
 
         <h1 id="authenticating-requests">Authenticating requests</h1>
-<p>This API is not authenticated.</p>
+<p>This API is authenticated.</p>
 
         <h1 id="admin-auth-endpoints">Admin Auth Endpoints</h1>
 
@@ -446,6 +446,7 @@ it contains the following endpoints:</p>
 </p>
 
 <p>This endpoint lets you create an admin.</p>
+<p>Endpoint to Register Agent</p>
 
 <span id="example-requests-POSTapi-admin-register">
 <blockquote>Example request:</blockquote>
@@ -455,7 +456,15 @@ it contains the following endpoints:</p>
     <pre><code class="language-bash">curl --request POST \
     "http://localhost:8000/api/admin/register" \
     --header "Content-Type: application/json" \
-    --header "Accept: application/json"</code></pre></div>
+    --header "Accept: application/json" \
+    --data "{
+    \"name\": \"architecto\",
+    \"email:\": \"architecto\",
+    \"password:\": \"architecto\",
+    \"role:\": \"architecto\",
+    \"phoneNumber:\": \"architecto\"
+}"
+</code></pre></div>
 
 
 <div class="javascript-example">
@@ -468,9 +477,18 @@ const headers = {
     "Accept": "application/json",
 };
 
+let body = {
+    "name": "architecto",
+    "email:": "architecto",
+    "password:": "architecto",
+    "role:": "architecto",
+    "phoneNumber:": "architecto"
+};
+
 fetch(url, {
     method: "POST",
     headers,
+    body: JSON.stringify(body),
 }).then(response =&gt; response.json());</code></pre></div>
 
 </span>
@@ -548,7 +566,68 @@ You can check the Dev Tools console for debugging information.</code></pre>
     <br>
 <p>Example: <code>application/json</code></p>
             </div>
-                        </form>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>name</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="name"                data-endpoint="POSTapi-admin-register"
+               value="architecto"
+               data-component="body">
+    <br>
+<p>The name of the user. Example: <code>architecto</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>email:</code></b>&nbsp;&nbsp;
+<small>the</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="email:"                data-endpoint="POSTapi-admin-register"
+               value="architecto"
+               data-component="body">
+    <br>
+<p>admin email Example: <code>architecto</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>password:</code></b>&nbsp;&nbsp;
+<small>the</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="password:"                data-endpoint="POSTapi-admin-register"
+               value="architecto"
+               data-component="body">
+    <br>
+<p>admin password Example: <code>architecto</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>role:</code></b>&nbsp;&nbsp;
+<small>the</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="role:"                data-endpoint="POSTapi-admin-register"
+               value="architecto"
+               data-component="body">
+    <br>
+<p>admin role. only accept admin Example: <code>architecto</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>phoneNumber:</code></b>&nbsp;&nbsp;
+<small>the</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="phoneNumber:"                data-endpoint="POSTapi-admin-register"
+               value="architecto"
+               data-component="body">
+    <br>
+<p>admin phone number Example: <code>architecto</code></p>
+        </div>
+        </form>
 
                     <h2 id="admin-auth-endpoints-POSTapi-admin-login">Endpoint to Login Admin</h2>
 
@@ -565,7 +644,12 @@ You can check the Dev Tools console for debugging information.</code></pre>
     <pre><code class="language-bash">curl --request POST \
     "http://localhost:8000/api/admin/login" \
     --header "Content-Type: application/json" \
-    --header "Accept: application/json"</code></pre></div>
+    --header "Accept: application/json" \
+    --data "{
+    \"email:\": \"architecto\",
+    \"password:\": \"architecto\"
+}"
+</code></pre></div>
 
 
 <div class="javascript-example">
@@ -578,9 +662,15 @@ const headers = {
     "Accept": "application/json",
 };
 
+let body = {
+    "email:": "architecto",
+    "password:": "architecto"
+};
+
 fetch(url, {
     method: "POST",
     headers,
+    body: JSON.stringify(body),
 }).then(response =&gt; response.json());</code></pre></div>
 
 </span>
@@ -658,14 +748,41 @@ You can check the Dev Tools console for debugging information.</code></pre>
     <br>
 <p>Example: <code>application/json</code></p>
             </div>
-                        </form>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>email:</code></b>&nbsp;&nbsp;
+<small>the</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="email:"                data-endpoint="POSTapi-admin-login"
+               value="architecto"
+               data-component="body">
+    <br>
+<p>admin email Example: <code>architecto</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>password:</code></b>&nbsp;&nbsp;
+<small>the</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="password:"                data-endpoint="POSTapi-admin-login"
+               value="architecto"
+               data-component="body">
+    <br>
+<p>admin password Example: <code>architecto</code></p>
+        </div>
+        </form>
 
                     <h2 id="admin-auth-endpoints-POSTapi-admin-logout">Endpoint to Logout Admin</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
-<p>This endpoint lets you logout for an admin.</p>
+<p>This endpoint lets you logout for an admin.
+it is a post request, but it has no body, just ensure the request is authenticated using the token from the login reguest</p>
 
 <span id="example-requests-POSTapi-admin-logout">
 <blockquote>Example request:</blockquote>
@@ -674,6 +791,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
     "http://localhost:8000/api/admin/logout" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
@@ -684,6 +802,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -714,7 +833,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-POSTapi-admin-logout" data-method="POST"
       data-path="api/admin/logout"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -744,6 +863,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/admin/logout</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-admin-logout"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -793,6 +924,7 @@ it contains the following endpoints:</p>
                                 <h2 id="agent-management-POSTapi-agents-start-verification--agent_id-">Start the agent verification process</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 <p>this route basically generates an 11 digit alpha numeric code and is sent as a prt of the request
@@ -806,6 +938,7 @@ i.e a picture of head and torso holding a paper with your full name and your ver
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
     "http://localhost:8000/api/agents/start-verification/1" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
@@ -816,6 +949,7 @@ i.e a picture of head and torso holding a paper with your full name and your ver
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -846,7 +980,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-POSTapi-agents-start-verification--agent_id-" data-method="POST"
       data-path="api/agents/start-verification/{agent_id}"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -876,6 +1010,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/agents/start-verification/{agent_id}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-agents-start-verification--agent_id-"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -918,6 +1064,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <h2 id="agent-management-POSTapi-agents-upload-verification--agent_id-">Upload Verification image</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 <p>this takes a file and upload to cloudinary
@@ -930,9 +1077,10 @@ hope it works</p>
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
     "http://localhost:8000/api/agents/upload-verification/1" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: multipart/form-data" \
     --header "Accept: application/json" \
-    --form "file=@C:\Users\akore\AppData\Local\Temp\phpB308.tmp" </code></pre></div>
+    --form "file=@C:\Users\akore\AppData\Local\Temp\phpC8B0.tmp" </code></pre></div>
 
 
 <div class="javascript-example">
@@ -941,6 +1089,7 @@ hope it works</p>
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "multipart/form-data",
     "Accept": "application/json",
 };
@@ -975,7 +1124,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-POSTapi-agents-upload-verification--agent_id-" data-method="POST"
       data-path="api/agents/upload-verification/{agent_id}"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="1"
       data-isarraybody="0"
       autocomplete="off"
@@ -1005,6 +1154,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/agents/upload-verification/{agent_id}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-agents-upload-verification--agent_id-"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -1053,13 +1214,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value=""
                data-component="body">
     <br>
-<p>Must be a file. Must not be greater than 5120 kilobytes. Example: <code>C:\Users\akore\AppData\Local\Temp\phpB308.tmp</code></p>
+<p>Must be a file. Must not be greater than 5120 kilobytes. Example: <code>C:\Users\akore\AppData\Local\Temp\phpC8B0.tmp</code></p>
         </div>
         </form>
 
                     <h2 id="agent-management-GETapi-agents--agent_id-">Get one agent</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 
@@ -1071,6 +1233,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
     --get "http://localhost:8000/api/agents/1" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
@@ -1081,6 +1244,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -1127,7 +1291,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-GETapi-agents--agent_id-" data-method="GET"
       data-path="api/agents/{agent_id}"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -1157,6 +1321,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/agents/{agent_id}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-agents--agent_id-"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -1206,6 +1382,7 @@ i'm lazy to do that now</p>
                                         <h2 id="agent-management-GETapi-properties-my-properties">GET api/properties/my-properties</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 
@@ -1217,6 +1394,7 @@ i'm lazy to do that now</p>
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
     --get "http://localhost:8000/api/properties/my-properties" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
@@ -1227,6 +1405,7 @@ i'm lazy to do that now</p>
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -1273,7 +1452,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-GETapi-properties-my-properties" data-method="GET"
       data-path="api/properties/my-properties"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -1304,6 +1483,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-properties-my-properties"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
  &nbsp;
@@ -1332,6 +1523,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <h2 id="agent-management-GETapi-agents--agent_id--my-properties">GET api/agents/{agent_id}/my-properties</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 
@@ -1343,6 +1535,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
     --get "http://localhost:8000/api/agents/1/my-properties" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
@@ -1353,6 +1546,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -1399,7 +1593,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-GETapi-agents--agent_id--my-properties" data-method="GET"
       data-path="api/agents/{agent_id}/my-properties"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -1429,6 +1623,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/agents/{agent_id}/my-properties</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-agents--agent_id--my-properties"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -1471,6 +1677,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <h2 id="agent-management-GETapi-agents">GET api/agents</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 
@@ -1482,6 +1689,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
     --get "http://localhost:8000/api/agents" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
@@ -1492,6 +1700,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -1538,7 +1747,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-GETapi-agents" data-method="GET"
       data-path="api/agents"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -1568,6 +1777,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/agents</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-agents"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -1600,6 +1821,7 @@ this is an endpoint to get all unverified agents</h2>
                                                     <h2 id="agent-management-GETapi-agents-unverified">GET api/agents/unverified</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 
@@ -1611,6 +1833,7 @@ this is an endpoint to get all unverified agents</h2>
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
     --get "http://localhost:8000/api/agents/unverified" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
@@ -1621,6 +1844,7 @@ this is an endpoint to get all unverified agents</h2>
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -1667,7 +1891,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-GETapi-agents-unverified" data-method="GET"
       data-path="api/agents/unverified"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -1697,6 +1921,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/agents/unverified</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-agents-unverified"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -1729,6 +1965,7 @@ this is an endpoint to get all verified agents</h2>
                                                     <h2 id="agent-management-GETapi-agents-verified">GET api/agents/verified</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 
@@ -1740,6 +1977,7 @@ this is an endpoint to get all verified agents</h2>
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
     --get "http://localhost:8000/api/agents/verified" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
@@ -1750,6 +1988,7 @@ this is an endpoint to get all verified agents</h2>
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -1796,7 +2035,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-GETapi-agents-verified" data-method="GET"
       data-path="api/agents/verified"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -1826,6 +2065,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/agents/verified</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-agents-verified"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -1858,6 +2109,7 @@ this is an endpoint to get all rejected agents</h2>
                                                     <h2 id="agent-management-GETapi-agents-rejected">GET api/agents/rejected</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 
@@ -1869,6 +2121,7 @@ this is an endpoint to get all rejected agents</h2>
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
     --get "http://localhost:8000/api/agents/rejected" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
@@ -1879,6 +2132,7 @@ this is an endpoint to get all rejected agents</h2>
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -1925,7 +2179,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-GETapi-agents-rejected" data-method="GET"
       data-path="api/agents/rejected"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -1955,6 +2209,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/agents/rejected</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-agents-rejected"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -1989,6 +2255,7 @@ it takes in the agent id</h2>
                                                     <h2 id="agent-management-POSTapi-agents-verify-agent--agent_id-">POST api/agents/verify-agent/{agent_id}</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 
@@ -2000,6 +2267,7 @@ it takes in the agent id</h2>
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
     "http://localhost:8000/api/agents/verify-agent/1" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
@@ -2010,6 +2278,7 @@ it takes in the agent id</h2>
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -2040,7 +2309,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-POSTapi-agents-verify-agent--agent_id-" data-method="POST"
       data-path="api/agents/verify-agent/{agent_id}"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -2070,6 +2339,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/agents/verify-agent/{agent_id}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-agents-verify-agent--agent_id-"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -2117,6 +2398,7 @@ might seem redundant, but the purpose is to only get agents with properties</h2>
                                                     <h2 id="agent-management-GETapi-agents-agent-with-properties">GET api/agents/agent-with-properties</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 
@@ -2128,6 +2410,7 @@ might seem redundant, but the purpose is to only get agents with properties</h2>
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
     --get "http://localhost:8000/api/agents/agent-with-properties" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
@@ -2138,6 +2421,7 @@ might seem redundant, but the purpose is to only get agents with properties</h2>
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -2184,7 +2468,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-GETapi-agents-agent-with-properties" data-method="GET"
       data-path="api/agents/agent-with-properties"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -2214,6 +2498,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/agents/agent-with-properties</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-agents-agent-with-properties"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -2257,7 +2553,7 @@ it contains the following endpoints:</p>
 <p>
 </p>
 
-<p>This endpoint lets you create an agent.</p>
+
 
 <span id="example-requests-POSTapi-agent-register">
 <blockquote>Example request:</blockquote>
@@ -2267,7 +2563,17 @@ it contains the following endpoints:</p>
     <pre><code class="language-bash">curl --request POST \
     "http://localhost:8000/api/agent/register" \
     --header "Content-Type: application/json" \
-    --header "Accept: application/json"</code></pre></div>
+    --header "Accept: application/json" \
+    --data "{
+    \"name\": \"9\",
+    \"email\": \"gbailey@example.net\",
+    \"password\": \"|]|{+-\",
+    \"phoneNumber\": \"1234567890\",
+    \"address\": \"123 Main St\",
+    \"city\": \"New York\",
+    \"state\": \"New York\"
+}"
+</code></pre></div>
 
 
 <div class="javascript-example">
@@ -2280,9 +2586,20 @@ const headers = {
     "Accept": "application/json",
 };
 
+let body = {
+    "name": "9",
+    "email": "gbailey@example.net",
+    "password": "|]|{+-",
+    "phoneNumber": "1234567890",
+    "address": "123 Main St",
+    "city": "New York",
+    "state": "New York"
+};
+
 fetch(url, {
     method: "POST",
     headers,
+    body: JSON.stringify(body),
 }).then(response =&gt; response.json());</code></pre></div>
 
 </span>
@@ -2360,14 +2677,99 @@ You can check the Dev Tools console for debugging information.</code></pre>
     <br>
 <p>Example: <code>application/json</code></p>
             </div>
-                        </form>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>name</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="name"                data-endpoint="POSTapi-agent-register"
+               value="9"
+               data-component="body">
+    <br>
+<p>The name of the user. Example: <code>9</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>email</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="email"                data-endpoint="POSTapi-agent-register"
+               value="gbailey@example.net"
+               data-component="body">
+    <br>
+<p>The email of the user. Example: <code>gbailey@example.net</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>password</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="password"                data-endpoint="POSTapi-agent-register"
+               value="|]|{+-"
+               data-component="body">
+    <br>
+<p>The password of the user. minimum 10 characters Example: <code>|]|{+-</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>phoneNumber</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="phoneNumber"                data-endpoint="POSTapi-agent-register"
+               value="1234567890"
+               data-component="body">
+    <br>
+<p>The phone number of the user. Example: <code>1234567890</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>address</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="address"                data-endpoint="POSTapi-agent-register"
+               value="123 Main St"
+               data-component="body">
+    <br>
+<p>The address of the user. Example: <code>123 Main St</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>city</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="city"                data-endpoint="POSTapi-agent-register"
+               value="New York"
+               data-component="body">
+    <br>
+<p>The city of the user. Example: <code>New York</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>state</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="state"                data-endpoint="POSTapi-agent-register"
+               value="New York"
+               data-component="body">
+    <br>
+<p>The state of the user. Example: <code>New York</code></p>
+        </div>
+        </form>
 
                     <h2 id="agent-registration-management-POSTapi-agent-login">Endpoint to login Agent</h2>
 
 <p>
 </p>
 
-<p>This endpoint lets you login for an agent.</p>
+<p>@bodyParam email string The email of the user.</p>
 
 <span id="example-requests-POSTapi-agent-login">
 <blockquote>Example request:</blockquote>
@@ -2377,7 +2779,11 @@ You can check the Dev Tools console for debugging information.</code></pre>
     <pre><code class="language-bash">curl --request POST \
     "http://localhost:8000/api/agent/login" \
     --header "Content-Type: application/json" \
-    --header "Accept: application/json"</code></pre></div>
+    --header "Accept: application/json" \
+    --data "{
+    \"password\": \"|]|{+-\"
+}"
+</code></pre></div>
 
 
 <div class="javascript-example">
@@ -2390,9 +2796,14 @@ const headers = {
     "Accept": "application/json",
 };
 
+let body = {
+    "password": "|]|{+-"
+};
+
 fetch(url, {
     method: "POST",
     headers,
+    body: JSON.stringify(body),
 }).then(response =&gt; response.json());</code></pre></div>
 
 </span>
@@ -2470,7 +2881,21 @@ You can check the Dev Tools console for debugging information.</code></pre>
     <br>
 <p>Example: <code>application/json</code></p>
             </div>
-                        </form>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>password</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="password"                data-endpoint="POSTapi-agent-login"
+               value="|]|{+-"
+               data-component="body">
+    <br>
+<p>The password of the user. minimum 10 characters
+This endpoint lets you login for an agent. Example: <code>|]|{+-</code></p>
+        </div>
+        </form>
 
                     <h2 id="agent-registration-management-POSTapi-agent-forgot-password">Send Password Reset OTP to Agent Email</h2>
 
@@ -2899,6 +3324,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <h2 id="agent-registration-management-POSTapi-agent-email-verify">Send Password Reset OTP to Agent Email</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 <p>This endpoint lets you verify the agent's email using the OTP sent.</p>
@@ -2910,6 +3336,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
     "http://localhost:8000/api/agent/email/verify" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -2925,6 +3352,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -2961,7 +3389,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-POSTapi-agent-email-verify" data-method="POST"
       data-path="api/agent/email/verify"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -2991,6 +3419,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/agent/email/verify</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-agent-email-verify"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -3048,7 +3488,8 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <small class="badge badge-darkred">requires authentication</small>
 </p>
 
-<p>This endpoint lets you logout an agent.</p>
+<p>This endpoint lets you logout an agent.
+it is a post request, but it has no body, just ensure the request is authenticated using the token from the login reguest</p>
 
 <span id="example-requests-POSTapi-agent-logout">
 <blockquote>Example request:</blockquote>
@@ -3057,6 +3498,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
     "http://localhost:8000/api/agent/logout" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
@@ -3067,6 +3509,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -3128,6 +3571,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-agent-logout"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
  &nbsp;
@@ -3173,6 +3628,7 @@ it contains the following endpoints:</p>
                                 <h2 id="careers-management-jobs-GETapi-careers">Display all the careers</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 <p>Get all the careers</p>
@@ -3184,6 +3640,7 @@ it contains the following endpoints:</p>
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
     --get "http://localhost:8000/api/careers" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
@@ -3194,6 +3651,7 @@ it contains the following endpoints:</p>
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -3432,7 +3890,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-GETapi-careers" data-method="GET"
       data-path="api/careers"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -3462,6 +3920,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/careers</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-careers"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -3687,6 +4157,7 @@ if using the type query key, the allowed values are: 'full-time','part-time','co
                     <h2 id="careers-management-jobs-GETapi-careers--career_id-">Get one job</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 
@@ -3698,6 +4169,7 @@ if using the type query key, the allowed values are: 'full-time','part-time','co
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
     --get "http://localhost:8000/api/careers/1" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
@@ -3708,6 +4180,7 @@ if using the type query key, the allowed values are: 'full-time','part-time','co
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -3763,7 +4236,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-GETapi-careers--career_id-" data-method="GET"
       data-path="api/careers/{career_id}"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -3793,6 +4266,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/careers/{career_id}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-careers--career_id-"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -3835,6 +4320,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <h2 id="careers-management-jobs-POSTapi-careers">create a new job</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 
@@ -3846,6 +4332,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
     "http://localhost:8000/api/careers" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -3857,7 +4344,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"requirements\": \"architecto\",
     \"salary\": \"n\",
     \"is_active\": true,
-    \"application_deadline\": \"2025-12-16T19:15:00\"
+    \"application_deadline\": \"2025-12-17T07:46:32\"
 }"
 </code></pre></div>
 
@@ -3868,6 +4355,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -3881,7 +4369,7 @@ let body = {
     "requirements": "architecto",
     "salary": "n",
     "is_active": true,
-    "application_deadline": "2025-12-16T19:15:00"
+    "application_deadline": "2025-12-17T07:46:32"
 };
 
 fetch(url, {
@@ -3911,7 +4399,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-POSTapi-careers" data-method="POST"
       data-path="api/careers"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -3941,6 +4429,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/careers</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-careers"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -4081,16 +4581,17 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="application_deadline"                data-endpoint="POSTapi-careers"
-               value="2025-12-16T19:15:00"
+               value="2025-12-17T07:46:32"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2025-12-16T19:15:00</code></p>
+<p>Must be a valid date. Example: <code>2025-12-17T07:46:32</code></p>
         </div>
         </form>
 
                     <h2 id="careers-management-jobs-PUTapi-careers--career_id-">Update a job</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 <p>this endpoint supports both put and patch requests</p>
@@ -4102,18 +4603,19 @@ Must be one of:
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
     "http://localhost:8000/api/careers/1" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
     \"user_id\": 16,
     \"title\": \"n\",
     \"location\": \"g\",
-    \"type\": \"full-time\",
+    \"type\": \" internship\",
     \"description\": \"Eius et animi quos velit et.\",
     \"requirements\": \"architecto\",
     \"salary\": \"n\",
     \"is_active\": true,
-    \"application_deadline\": \"2025-12-16T19:15:00\"
+    \"application_deadline\": \"2025-12-17T07:46:32\"
 }"
 </code></pre></div>
 
@@ -4124,6 +4626,7 @@ Must be one of:
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -4132,12 +4635,12 @@ let body = {
     "user_id": 16,
     "title": "n",
     "location": "g",
-    "type": "full-time",
+    "type": " internship",
     "description": "Eius et animi quos velit et.",
     "requirements": "architecto",
     "salary": "n",
     "is_active": true,
-    "application_deadline": "2025-12-16T19:15:00"
+    "application_deadline": "2025-12-17T07:46:32"
 };
 
 fetch(url, {
@@ -4167,7 +4670,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-PUTapi-careers--career_id-" data-method="PUT"
       data-path="api/careers/{career_id}"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -4197,6 +4700,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/careers/{career_id}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="PUTapi-careers--career_id-"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -4278,10 +4793,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="type"                data-endpoint="PUTapi-careers--career_id-"
-               value="full-time"
+               value=" internship"
                data-component="body">
     <br>
-<p>Example: <code>full-time</code></p>
+<p>Example: <code>internship</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>full-time</code></li> <li><code>part-time</code></li> <li><code>contract</code></li> <li><code> internship</code></li></ul>
         </div>
@@ -4350,16 +4865,17 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="application_deadline"                data-endpoint="PUTapi-careers--career_id-"
-               value="2025-12-16T19:15:00"
+               value="2025-12-17T07:46:32"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2025-12-16T19:15:00</code></p>
+<p>Must be a valid date. Example: <code>2025-12-17T07:46:32</code></p>
         </div>
         </form>
 
                     <h2 id="careers-management-jobs-PATCHapi-careers--career_id-">Update a job</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 <p>this endpoint supports both put and patch requests</p>
@@ -4371,18 +4887,19 @@ Must be one of:
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PATCH \
     "http://localhost:8000/api/careers/1" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
     \"user_id\": 16,
     \"title\": \"n\",
     \"location\": \"g\",
-    \"type\": \"contract\",
+    \"type\": \" internship\",
     \"description\": \"Eius et animi quos velit et.\",
     \"requirements\": \"architecto\",
     \"salary\": \"n\",
-    \"is_active\": false,
-    \"application_deadline\": \"2025-12-16T19:15:00\"
+    \"is_active\": true,
+    \"application_deadline\": \"2025-12-17T07:46:32\"
 }"
 </code></pre></div>
 
@@ -4393,6 +4910,7 @@ Must be one of:
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -4401,12 +4919,12 @@ let body = {
     "user_id": 16,
     "title": "n",
     "location": "g",
-    "type": "contract",
+    "type": " internship",
     "description": "Eius et animi quos velit et.",
     "requirements": "architecto",
     "salary": "n",
-    "is_active": false,
-    "application_deadline": "2025-12-16T19:15:00"
+    "is_active": true,
+    "application_deadline": "2025-12-17T07:46:32"
 };
 
 fetch(url, {
@@ -4436,7 +4954,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-PATCHapi-careers--career_id-" data-method="PATCH"
       data-path="api/careers/{career_id}"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -4466,6 +4984,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/careers/{career_id}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="PATCHapi-careers--career_id-"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -4547,10 +5077,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="type"                data-endpoint="PATCHapi-careers--career_id-"
-               value="contract"
+               value=" internship"
                data-component="body">
     <br>
-<p>Example: <code>contract</code></p>
+<p>Example: <code>internship</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>full-time</code></li> <li><code>part-time</code></li> <li><code>contract</code></li> <li><code> internship</code></li></ul>
         </div>
@@ -4610,7 +5140,7 @@ Must be one of:
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>false</code></p>
+<p>Example: <code>true</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>application_deadline</code></b>&nbsp;&nbsp;
@@ -4619,16 +5149,17 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="application_deadline"                data-endpoint="PATCHapi-careers--career_id-"
-               value="2025-12-16T19:15:00"
+               value="2025-12-17T07:46:32"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2025-12-16T19:15:00</code></p>
+<p>Must be a valid date. Example: <code>2025-12-17T07:46:32</code></p>
         </div>
         </form>
 
                     <h2 id="careers-management-jobs-DELETEapi-careers--career_id-">Soft delete a career</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 
@@ -4640,6 +5171,7 @@ Must be one of:
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
     "http://localhost:8000/api/careers/1" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
@@ -4650,6 +5182,7 @@ Must be one of:
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -4680,7 +5213,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-DELETEapi-careers--career_id-" data-method="DELETE"
       data-path="api/careers/{career_id}"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -4710,6 +5243,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/careers/{career_id}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="DELETEapi-careers--career_id-"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -4752,6 +5297,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <h2 id="careers-management-jobs-DELETEapi-careers--career_id--destroy">get all deleted careers</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 <p>this endpoint is to permanently delete a career</p>
@@ -4763,6 +5309,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
     "http://localhost:8000/api/careers/1/destroy" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
@@ -4773,6 +5320,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -4803,7 +5351,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-DELETEapi-careers--career_id--destroy" data-method="DELETE"
       data-path="api/careers/{career_id}/destroy"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -4833,6 +5381,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/careers/{career_id}/destroy</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="DELETEapi-careers--career_id--destroy"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -4875,6 +5435,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <h2 id="careers-management-jobs-PATCHapi-careers--id--restore">restore a soft deleted career</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 <p>this endpoint takes the id of the career intended to be restored
@@ -4887,6 +5448,7 @@ you can get the id from the data restored from the get-deleted endpoint</p>
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PATCH \
     "http://localhost:8000/api/careers/1/restore" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
@@ -4897,6 +5459,7 @@ you can get the id from the data restored from the get-deleted endpoint</p>
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -4927,7 +5490,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-PATCHapi-careers--id--restore" data-method="PATCH"
       data-path="api/careers/{id}/restore"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -4957,6 +5520,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/careers/{id}/restore</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="PATCHapi-careers--id--restore"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -4999,6 +5574,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <h2 id="careers-management-jobs-GETapi-careers-get-deleted">get all deleted careers</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 <p>this endpoint returns all the careers that have been soft deleted</p>
@@ -5010,6 +5586,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
     --get "http://localhost:8000/api/careers/get-deleted" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
@@ -5020,6 +5597,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -5066,7 +5644,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-GETapi-careers-get-deleted" data-method="GET"
       data-path="api/careers/get-deleted"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -5097,6 +5675,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-careers-get-deleted"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
  &nbsp;
@@ -5125,6 +5715,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <h2 id="careers-management-jobs-PATCHapi-careers--career_id--toggle">Toggle a career on or off</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 
@@ -5136,6 +5727,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PATCH \
     "http://localhost:8000/api/careers/1/toggle" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
@@ -5146,6 +5738,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -5176,7 +5769,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-PATCHapi-careers--career_id--toggle" data-method="PATCH"
       data-path="api/careers/{career_id}/toggle"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -5206,6 +5799,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/careers/{career_id}/toggle</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="PATCHapi-careers--career_id--toggle"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -5252,6 +5857,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                                 <h2 id="endpoints-GETapi-user">This route will return the authenticated user information.</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 <p>The login end point only returns a token, so after logging in,
@@ -5265,6 +5871,7 @@ then you can store both the token and user details in local storage or however y
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
     --get "http://localhost:8000/api/user" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
@@ -5275,6 +5882,7 @@ then you can store both the token and user details in local storage or however y
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -5321,7 +5929,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-GETapi-user" data-method="GET"
       data-path="api/user"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -5351,6 +5959,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/user</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-user"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -6018,6 +6638,7 @@ the media will be linked to the property</h2>
                                         <h2 id="property-management-POSTapi-properties">POST api/properties</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 
@@ -6029,6 +6650,7 @@ the media will be linked to the property</h2>
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
     "http://localhost:8000/api/properties" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -6036,7 +6658,7 @@ the media will be linked to the property</h2>
     \"title\": \"n\",
     \"description\": \"Eius et animi quos velit et.\",
     \"price\": 4326.41688,
-    \"property_type\": \"house\",
+    \"property_type\": \"penthouse\",
     \"listing_type\": \"rent\",
     \"status\": \"sold\",
     \"bedrooms\": 16,
@@ -6056,6 +6678,7 @@ the media will be linked to the property</h2>
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -6065,7 +6688,7 @@ let body = {
     "title": "n",
     "description": "Eius et animi quos velit et.",
     "price": 4326.41688,
-    "property_type": "house",
+    "property_type": "penthouse",
     "listing_type": "rent",
     "status": "sold",
     "bedrooms": 16,
@@ -6104,7 +6727,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-POSTapi-properties" data-method="POST"
       data-path="api/properties"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -6134,6 +6757,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/properties</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-properties"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -6214,10 +6849,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="property_type"                data-endpoint="POSTapi-properties"
-               value="house"
+               value="penthouse"
                data-component="body">
     <br>
-<p>Example: <code>house</code></p>
+<p>Example: <code>penthouse</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>house</code></li> <li><code>apartment</code></li> <li><code>shortlet</code></li> <li><code>penthouse</code></li> <li><code>land</code></li> <li><code>commercial</code></li></ul>
         </div>
@@ -6346,6 +6981,7 @@ Then it takes a file input to be uploaded to cloudinary</h2>
                                         <h2 id="property-management-POSTapi-properties--property_id--upload-media">POST api/properties/{property_id}/upload-media</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 
@@ -6357,9 +6993,10 @@ Then it takes a file input to be uploaded to cloudinary</h2>
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
     "http://localhost:8000/api/properties/1/upload-media" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: multipart/form-data" \
     --header "Accept: application/json" \
-    --form "file=@C:\Users\akore\AppData\Local\Temp\phpB329.tmp" </code></pre></div>
+    --form "file=@C:\Users\akore\AppData\Local\Temp\phpC8D2.tmp" </code></pre></div>
 
 
 <div class="javascript-example">
@@ -6368,6 +7005,7 @@ Then it takes a file input to be uploaded to cloudinary</h2>
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "multipart/form-data",
     "Accept": "application/json",
 };
@@ -6402,7 +7040,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-POSTapi-properties--property_id--upload-media" data-method="POST"
       data-path="api/properties/{property_id}/upload-media"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="1"
       data-isarraybody="0"
       autocomplete="off"
@@ -6432,6 +7070,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/properties/{property_id}/upload-media</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-properties--property_id--upload-media"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -6480,7 +7130,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value=""
                data-component="body">
     <br>
-<p>Must be a file. Example: <code>C:\Users\akore\AppData\Local\Temp\phpB329.tmp</code></p>
+<p>Must be a file. Example: <code>C:\Users\akore\AppData\Local\Temp\phpC8D2.tmp</code></p>
         </div>
         </form>
 
@@ -6494,6 +7144,7 @@ This will work with either a put or patch request</h2>
                                         <h2 id="property-management-PUTapi-properties--property_id-">PUT api/properties/{property_id}</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 
@@ -6505,6 +7156,7 @@ This will work with either a put or patch request</h2>
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
     "http://localhost:8000/api/properties/1" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -6512,9 +7164,9 @@ This will work with either a put or patch request</h2>
     \"title\": \"n\",
     \"description\": \"Eius et animi quos velit et.\",
     \"price\": 4326.41688,
-    \"property_type\": \"apartment\",
+    \"property_type\": \"shortlet\",
     \"listing_type\": \"rent\",
-    \"status\": \"unavailable\",
+    \"status\": \"available\",
     \"bedrooms\": 16,
     \"bathrooms\": 16,
     \"size\": 4326.41688,
@@ -6532,6 +7184,7 @@ This will work with either a put or patch request</h2>
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -6541,9 +7194,9 @@ let body = {
     "title": "n",
     "description": "Eius et animi quos velit et.",
     "price": 4326.41688,
-    "property_type": "apartment",
+    "property_type": "shortlet",
     "listing_type": "rent",
-    "status": "unavailable",
+    "status": "available",
     "bedrooms": 16,
     "bathrooms": 16,
     "size": 4326.41688,
@@ -6580,7 +7233,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-PUTapi-properties--property_id-" data-method="PUT"
       data-path="api/properties/{property_id}"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -6610,6 +7263,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/properties/{property_id}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="PUTapi-properties--property_id-"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -6703,10 +7368,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="property_type"                data-endpoint="PUTapi-properties--property_id-"
-               value="apartment"
+               value="shortlet"
                data-component="body">
     <br>
-<p>Example: <code>apartment</code></p>
+<p>Example: <code>shortlet</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>house</code></li> <li><code>apartment</code></li> <li><code>shortlet</code></li> <li><code>penthouse</code></li> <li><code>land</code></li> <li><code>commercial</code></li></ul>
         </div>
@@ -6731,10 +7396,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="status"                data-endpoint="PUTapi-properties--property_id-"
-               value="unavailable"
+               value="available"
                data-component="body">
     <br>
-<p>Example: <code>unavailable</code></p>
+<p>Example: <code>available</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>available</code></li> <li><code>sold</code></li> <li><code>unavailable</code></li></ul>
         </div>
@@ -6827,6 +7492,7 @@ Must be one of:
                     <h2 id="property-management-PATCHapi-properties--property_id-">PATCH api/properties/{property_id}</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 
@@ -6838,6 +7504,7 @@ Must be one of:
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PATCH \
     "http://localhost:8000/api/properties/1" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -6845,8 +7512,8 @@ Must be one of:
     \"title\": \"n\",
     \"description\": \"Eius et animi quos velit et.\",
     \"price\": 4326.41688,
-    \"property_type\": \"shortlet\",
-    \"listing_type\": \"rent\",
+    \"property_type\": \"commercial\",
+    \"listing_type\": \"sale\",
     \"status\": \"available\",
     \"bedrooms\": 16,
     \"bathrooms\": 16,
@@ -6864,6 +7531,7 @@ Must be one of:
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -6873,8 +7541,8 @@ let body = {
     "title": "n",
     "description": "Eius et animi quos velit et.",
     "price": 4326.41688,
-    "property_type": "shortlet",
-    "listing_type": "rent",
+    "property_type": "commercial",
+    "listing_type": "sale",
     "status": "available",
     "bedrooms": 16,
     "bathrooms": 16,
@@ -6911,7 +7579,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-PATCHapi-properties--property_id-" data-method="PATCH"
       data-path="api/properties/{property_id}"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -6941,6 +7609,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/properties/{property_id}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="PATCHapi-properties--property_id-"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -7034,10 +7714,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="property_type"                data-endpoint="PATCHapi-properties--property_id-"
-               value="shortlet"
+               value="commercial"
                data-component="body">
     <br>
-<p>Example: <code>shortlet</code></p>
+<p>Example: <code>commercial</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>house</code></li> <li><code>apartment</code></li> <li><code>shortlet</code></li> <li><code>penthouse</code></li> <li><code>land</code></li> <li><code>commercial</code></li></ul>
         </div>
@@ -7048,10 +7728,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="listing_type"                data-endpoint="PATCHapi-properties--property_id-"
-               value="rent"
+               value="sale"
                data-component="body">
     <br>
-<p>Example: <code>rent</code></p>
+<p>Example: <code>sale</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>sale</code></li> <li><code>rent</code></li></ul>
         </div>
@@ -7154,6 +7834,7 @@ takes property Id</h2>
                                         <h2 id="property-management-DELETEapi-properties--property_id-">DELETE api/properties/{property_id}</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 
@@ -7165,6 +7846,7 @@ takes property Id</h2>
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
     "http://localhost:8000/api/properties/1" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
@@ -7175,6 +7857,7 @@ takes property Id</h2>
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -7205,7 +7888,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-DELETEapi-properties--property_id-" data-method="DELETE"
       data-path="api/properties/{property_id}"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -7235,6 +7918,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/properties/{property_id}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="DELETEapi-properties--property_id-"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -7285,6 +7980,7 @@ takes property Id</h2>
                                         <h2 id="property-management-GETapi-properties--property_id--inquiries">GET api/properties/{property_id}/inquiries</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 
@@ -7296,6 +7992,7 @@ takes property Id</h2>
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
     --get "http://localhost:8000/api/properties/1/inquiries" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
@@ -7306,6 +8003,7 @@ takes property Id</h2>
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -7352,7 +8050,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-GETapi-properties--property_id--inquiries" data-method="GET"
       data-path="api/properties/{property_id}/inquiries"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -7382,6 +8080,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/properties/{property_id}/inquiries</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-properties--property_id--inquiries"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -7437,6 +8147,7 @@ it contains the following endpoints:</p>
                                 <h2 id="user-inquiries-management-POSTapi-inquiries--property_id-">create a new inquiry for a property.</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 <p>so, the inquiry takes a couple fields, and one of the fields are appointment_date
@@ -7451,6 +8162,7 @@ if you want, I can add in an endpoint for the agent to get only inquiries with a
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
     "http://localhost:8000/api/inquiries/1" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -7459,7 +8171,7 @@ if you want, I can add in an endpoint for the agent to get only inquiries with a
     \"name\": \"n\",
     \"email\": \"ashly64@example.com\",
     \"phone_number\": \"v\",
-    \"appointment_date\": \"2025-12-16T19:14:59\",
+    \"appointment_date\": \"2025-12-17T07:46:32\",
     \"description\": \"Eius et animi quos velit et.\"
 }"
 </code></pre></div>
@@ -7471,6 +8183,7 @@ if you want, I can add in an endpoint for the agent to get only inquiries with a
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -7481,7 +8194,7 @@ let body = {
     "name": "n",
     "email": "ashly64@example.com",
     "phone_number": "v",
-    "appointment_date": "2025-12-16T19:14:59",
+    "appointment_date": "2025-12-17T07:46:32",
     "description": "Eius et animi quos velit et."
 };
 
@@ -7512,7 +8225,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-POSTapi-inquiries--property_id-" data-method="POST"
       data-path="api/inquiries/{property_id}"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -7542,6 +8255,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/inquiries/{property_id}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-inquiries--property_id-"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -7647,10 +8372,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="appointment_date"                data-endpoint="POSTapi-inquiries--property_id-"
-               value="2025-12-16T19:14:59"
+               value="2025-12-17T07:46:32"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2025-12-16T19:14:59</code></p>
+<p>Must be a valid date. Example: <code>2025-12-17T07:46:32</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
@@ -7669,6 +8394,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <h2 id="user-inquiries-management-GETapi-inquiries-my-inquiries">Get all inquiries for a user</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 <p>well, the user can get all their inquiries</p>
@@ -7680,6 +8406,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
     --get "http://localhost:8000/api/inquiries/my-inquiries" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
@@ -7690,6 +8417,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -7736,7 +8464,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-GETapi-inquiries-my-inquiries" data-method="GET"
       data-path="api/inquiries/my-inquiries"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -7767,6 +8495,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-inquiries-my-inquiries"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
  &nbsp;
@@ -7796,6 +8536,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 this is an admin only endpoint btw</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 
@@ -7807,6 +8548,7 @@ this is an admin only endpoint btw</h2>
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
     --get "http://localhost:8000/api/inquiries" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
@@ -7817,6 +8559,7 @@ this is an admin only endpoint btw</h2>
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -7863,7 +8606,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-GETapi-inquiries" data-method="GET"
       data-path="api/inquiries"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -7894,6 +8637,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-inquiries"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
  &nbsp;
@@ -7922,6 +8677,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <h2 id="user-inquiries-management-GETapi-inquiries--inquiry_id-">View one inquiry</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 <p>still an admin only endpoint</p>
@@ -7933,6 +8689,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
     --get "http://localhost:8000/api/inquiries/1" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
@@ -7943,6 +8700,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -7989,7 +8747,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-GETapi-inquiries--inquiry_id-" data-method="GET"
       data-path="api/inquiries/{inquiry_id}"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -8019,6 +8777,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/inquiries/{inquiry_id}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-inquiries--inquiry_id-"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -8061,6 +8831,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <h2 id="user-inquiries-management-PUTapi-inquiries--inquiry_id-">Update an inquiry</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 <p>only the user is allowed to update the inquiry</p>
@@ -8072,6 +8843,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
     "http://localhost:8000/api/inquiries/1" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -8080,7 +8852,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"name\": \"n\",
     \"email\": \"ashly64@example.com\",
     \"phone_number\": \"v\",
-    \"appointment_date\": \"2025-12-16T19:15:00\",
+    \"appointment_date\": \"2025-12-17T07:46:33\",
     \"description\": \"Eius et animi quos velit et.\"
 }"
 </code></pre></div>
@@ -8092,6 +8864,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -8102,7 +8875,7 @@ let body = {
     "name": "n",
     "email": "ashly64@example.com",
     "phone_number": "v",
-    "appointment_date": "2025-12-16T19:15:00",
+    "appointment_date": "2025-12-17T07:46:33",
     "description": "Eius et animi quos velit et."
 };
 
@@ -8133,7 +8906,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-PUTapi-inquiries--inquiry_id-" data-method="PUT"
       data-path="api/inquiries/{inquiry_id}"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -8163,6 +8936,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/inquiries/{inquiry_id}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="PUTapi-inquiries--inquiry_id-"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -8268,10 +9053,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="appointment_date"                data-endpoint="PUTapi-inquiries--inquiry_id-"
-               value="2025-12-16T19:15:00"
+               value="2025-12-17T07:46:33"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2025-12-16T19:15:00</code></p>
+<p>Must be a valid date. Example: <code>2025-12-17T07:46:33</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
@@ -8290,6 +9075,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <h2 id="user-inquiries-management-PATCHapi-inquiries--inquiry_id-">Update an inquiry</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 <p>only the user is allowed to update the inquiry</p>
@@ -8301,6 +9087,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PATCH \
     "http://localhost:8000/api/inquiries/1" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -8309,7 +9096,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"name\": \"n\",
     \"email\": \"ashly64@example.com\",
     \"phone_number\": \"v\",
-    \"appointment_date\": \"2025-12-16T19:15:00\",
+    \"appointment_date\": \"2025-12-17T07:46:33\",
     \"description\": \"Eius et animi quos velit et.\"
 }"
 </code></pre></div>
@@ -8321,6 +9108,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -8331,7 +9119,7 @@ let body = {
     "name": "n",
     "email": "ashly64@example.com",
     "phone_number": "v",
-    "appointment_date": "2025-12-16T19:15:00",
+    "appointment_date": "2025-12-17T07:46:33",
     "description": "Eius et animi quos velit et."
 };
 
@@ -8362,7 +9150,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-PATCHapi-inquiries--inquiry_id-" data-method="PATCH"
       data-path="api/inquiries/{inquiry_id}"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -8392,6 +9180,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/inquiries/{inquiry_id}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="PATCHapi-inquiries--inquiry_id-"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -8497,10 +9297,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="appointment_date"                data-endpoint="PATCHapi-inquiries--inquiry_id-"
-               value="2025-12-16T19:15:00"
+               value="2025-12-17T07:46:33"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2025-12-16T19:15:00</code></p>
+<p>Must be a valid date. Example: <code>2025-12-17T07:46:33</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
@@ -8519,6 +9319,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <h2 id="user-inquiries-management-DELETEapi-inquiries--inquiry_id-">Delete the inquiry</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
 
@@ -8530,6 +9331,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
     "http://localhost:8000/api/inquiries/1" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
@@ -8540,6 +9342,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -8570,7 +9373,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-DELETEapi-inquiries--inquiry_id-" data-method="DELETE"
       data-path="api/inquiries/{inquiry_id}"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -8600,6 +9403,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/inquiries/{inquiry_id}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="DELETEapi-inquiries--inquiry_id-"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
@@ -8651,12 +9466,13 @@ it contains the following endpoints:</p>
 <li>Password Reset for User</li>
 </ul>
 
-                                <h2 id="user-registration-management-POSTapi-auth-register">Endpoint to Register USER</h2>
+                                <h2 id="user-registration-management-POSTapi-auth-register">Endpoint to Register User</h2>
 
 <p>
 </p>
 
-<p>This endpoint lets you create a user.</p>
+<p>This endpoint lets you create an admin.</p>
+<p>Endpoint to Register User</p>
 
 <span id="example-requests-POSTapi-auth-register">
 <blockquote>Example request:</blockquote>
@@ -8666,7 +9482,15 @@ it contains the following endpoints:</p>
     <pre><code class="language-bash">curl --request POST \
     "http://localhost:8000/api/auth/register" \
     --header "Content-Type: application/json" \
-    --header "Accept: application/json"</code></pre></div>
+    --header "Accept: application/json" \
+    --data "{
+    \"name\": \"architecto\",
+    \"email:\": \"architecto\",
+    \"password:\": \"architecto\",
+    \"role:\": \"architecto\",
+    \"phoneNumber:\": \"architecto\"
+}"
+</code></pre></div>
 
 
 <div class="javascript-example">
@@ -8679,9 +9503,18 @@ const headers = {
     "Accept": "application/json",
 };
 
+let body = {
+    "name": "architecto",
+    "email:": "architecto",
+    "password:": "architecto",
+    "role:": "architecto",
+    "phoneNumber:": "architecto"
+};
+
 fetch(url, {
     method: "POST",
     headers,
+    body: JSON.stringify(body),
 }).then(response =&gt; response.json());</code></pre></div>
 
 </span>
@@ -8759,7 +9592,68 @@ You can check the Dev Tools console for debugging information.</code></pre>
     <br>
 <p>Example: <code>application/json</code></p>
             </div>
-                        </form>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>name</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="name"                data-endpoint="POSTapi-auth-register"
+               value="architecto"
+               data-component="body">
+    <br>
+<p>The name of the user. Example: <code>architecto</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>email:</code></b>&nbsp;&nbsp;
+<small>the</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="email:"                data-endpoint="POSTapi-auth-register"
+               value="architecto"
+               data-component="body">
+    <br>
+<p>user email Example: <code>architecto</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>password:</code></b>&nbsp;&nbsp;
+<small>the</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="password:"                data-endpoint="POSTapi-auth-register"
+               value="architecto"
+               data-component="body">
+    <br>
+<p>user password Example: <code>architecto</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>role:</code></b>&nbsp;&nbsp;
+<small>this</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="role:"                data-endpoint="POSTapi-auth-register"
+               value="architecto"
+               data-component="body">
+    <br>
+<p>is optional for users, default is user Example: <code>architecto</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>phoneNumber:</code></b>&nbsp;&nbsp;
+<small>the</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="phoneNumber:"                data-endpoint="POSTapi-auth-register"
+               value="architecto"
+               data-component="body">
+    <br>
+<p>admin phone number Example: <code>architecto</code></p>
+        </div>
+        </form>
 
                     <h2 id="user-registration-management-POSTapi-auth-login">Endpoint to Login USER</h2>
 
@@ -8776,7 +9670,12 @@ You can check the Dev Tools console for debugging information.</code></pre>
     <pre><code class="language-bash">curl --request POST \
     "http://localhost:8000/api/auth/login" \
     --header "Content-Type: application/json" \
-    --header "Accept: application/json"</code></pre></div>
+    --header "Accept: application/json" \
+    --data "{
+    \"email:\": \"architecto\",
+    \"password:\": \"architecto\"
+}"
+</code></pre></div>
 
 
 <div class="javascript-example">
@@ -8789,9 +9688,15 @@ const headers = {
     "Accept": "application/json",
 };
 
+let body = {
+    "email:": "architecto",
+    "password:": "architecto"
+};
+
 fetch(url, {
     method: "POST",
     headers,
+    body: JSON.stringify(body),
 }).then(response =&gt; response.json());</code></pre></div>
 
 </span>
@@ -8869,7 +9774,32 @@ You can check the Dev Tools console for debugging information.</code></pre>
     <br>
 <p>Example: <code>application/json</code></p>
             </div>
-                        </form>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>email:</code></b>&nbsp;&nbsp;
+<small>the</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="email:"                data-endpoint="POSTapi-auth-login"
+               value="architecto"
+               data-component="body">
+    <br>
+<p>user email Example: <code>architecto</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>password:</code></b>&nbsp;&nbsp;
+<small>the</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="password:"                data-endpoint="POSTapi-auth-login"
+               value="architecto"
+               data-component="body">
+    <br>
+<p>user password Example: <code>architecto</code></p>
+        </div>
+        </form>
 
                     <h2 id="user-registration-management-POSTapi-auth-forgot-password">Endpoint to send User password reset OTP</h2>
 
@@ -9444,9 +10374,11 @@ You can check the Dev Tools console for debugging information.</code></pre>
                     <h2 id="user-registration-management-POSTapi-auth-logout">Endpoint to logout USER</h2>
 
 <p>
+<small class="badge badge-darkred">requires authentication</small>
 </p>
 
-<p>This endpoint lets you create a user.</p>
+<p>This endpoint lets you log a user out
+it is a post request, but it has no body, just ensure the request is authenticated using the token from the login reguest</p>
 
 <span id="example-requests-POSTapi-auth-logout">
 <blockquote>Example request:</blockquote>
@@ -9455,6 +10387,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
     "http://localhost:8000/api/auth/logout" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
@@ -9465,6 +10398,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 );
 
 const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
@@ -9495,7 +10429,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </span>
 <form id="form-POSTapi-auth-logout" data-method="POST"
       data-path="api/auth/logout"
-      data-authed="0"
+      data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
@@ -9525,6 +10459,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <b><code>api/auth/logout</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-auth-logout"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
 &nbsp;
