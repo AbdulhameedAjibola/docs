@@ -87,7 +87,10 @@
                     <a href="#agent-management">Agent Management</a>
                 </li>
                                     <ul id="tocify-subheader-agent-management" class="tocify-subheader">
-                                                    <li class="tocify-item level-2" data-unique="agent-management-POSTapi-agents-start-verification--agent_id-">
+                                                    <li class="tocify-item level-2" data-unique="agent-management-GETapi-agent-dashboard">
+                                <a href="#agent-management-GETapi-agent-dashboard">Agent Dashboard Endpoint</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="agent-management-POSTapi-agents-start-verification--agent_id-">
                                 <a href="#agent-management-POSTapi-agents-start-verification--agent_id-">Start the agent verification process</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="agent-management-POSTapi-agents-upload-verification--agent_id-">
@@ -103,11 +106,22 @@
                                                                             <li class="tocify-item level-3" data-unique="agent-management-GETapi-properties-my-properties">
                                             <a href="#agent-management-GETapi-properties-my-properties">GET api/properties/my-properties</a>
                                         </li>
-                                                                            <li class="tocify-item level-3" data-unique="agent-management-GETapi-agents--agent_id--my-properties">
-                                            <a href="#agent-management-GETapi-agents--agent_id--my-properties">GET api/agents/{agent_id}/my-properties</a>
+                                                                            <li class="tocify-item level-3" data-unique="agent-management-GETapi-agents--agent--my-properties">
+                                            <a href="#agent-management-GETapi-agents--agent--my-properties">GET api/agents/{agent}/my-properties</a>
                                         </li>
-                                                                            <li class="tocify-item level-3" data-unique="agent-management-GETapi-agents">
-                                            <a href="#agent-management-GETapi-agents">GET api/agents</a>
+                                                                            <li class="tocify-item level-3" data-unique="agent-management-GETapi-admin-agents">
+                                            <a href="#agent-management-GETapi-admin-agents">GET api/admin/agents</a>
+                                        </li>
+                                                                    </ul>
+                                                                                <li class="tocify-item level-2" data-unique="agent-management-admin-agent-management-this-endpoint-is-basically-a-dashboard-for-the-admin-it-returns-the-total-number-of-agents-properties-inquiries-and-users">
+                                <a href="#agent-management-admin-agent-management-this-endpoint-is-basically-a-dashboard-for-the-admin-it-returns-the-total-number-of-agents-properties-inquiries-and-users">Admin Agent Management
+
+this endpoint is basically a dashboard for the admin
+it returns the total number of agents, properties, inquiries, and users</a>
+                            </li>
+                                                            <ul id="tocify-subheader-agent-management-admin-agent-management-this-endpoint-is-basically-a-dashboard-for-the-admin-it-returns-the-total-number-of-agents-properties-inquiries-and-users" class="tocify-subheader">
+                                                                            <li class="tocify-item level-3" data-unique="agent-management-GETapi-admin-dashboard">
+                                            <a href="#agent-management-GETapi-admin-dashboard">GET api/admin/dashboard</a>
                                         </li>
                                                                     </ul>
                                                                                 <li class="tocify-item level-2" data-unique="agent-management-admin-agent-management-this-is-an-endpoint-to-get-all-unverified-agents">
@@ -116,8 +130,8 @@
 this is an endpoint to get all unverified agents</a>
                             </li>
                                                             <ul id="tocify-subheader-agent-management-admin-agent-management-this-is-an-endpoint-to-get-all-unverified-agents" class="tocify-subheader">
-                                                                            <li class="tocify-item level-3" data-unique="agent-management-GETapi-agents-unverified">
-                                            <a href="#agent-management-GETapi-agents-unverified">GET api/agents/unverified</a>
+                                                                            <li class="tocify-item level-3" data-unique="agent-management-GETapi-admin-agents-unverified">
+                                            <a href="#agent-management-GETapi-admin-agents-unverified">GET api/admin/agents/unverified</a>
                                         </li>
                                                                     </ul>
                                                                                 <li class="tocify-item level-2" data-unique="agent-management-admin-agent-management-this-is-an-endpoint-to-get-all-verified-agents">
@@ -126,8 +140,8 @@ this is an endpoint to get all unverified agents</a>
 this is an endpoint to get all verified agents</a>
                             </li>
                                                             <ul id="tocify-subheader-agent-management-admin-agent-management-this-is-an-endpoint-to-get-all-verified-agents" class="tocify-subheader">
-                                                                            <li class="tocify-item level-3" data-unique="agent-management-GETapi-agents-verified">
-                                            <a href="#agent-management-GETapi-agents-verified">GET api/agents/verified</a>
+                                                                            <li class="tocify-item level-3" data-unique="agent-management-GETapi-admin-agents-verified">
+                                            <a href="#agent-management-GETapi-admin-agents-verified">GET api/admin/agents/verified</a>
                                         </li>
                                                                     </ul>
                                                                                 <li class="tocify-item level-2" data-unique="agent-management-admin-agent-management-this-is-an-endpoint-to-get-all-rejected-agents">
@@ -136,8 +150,8 @@ this is an endpoint to get all verified agents</a>
 this is an endpoint to get all rejected agents</a>
                             </li>
                                                             <ul id="tocify-subheader-agent-management-admin-agent-management-this-is-an-endpoint-to-get-all-rejected-agents" class="tocify-subheader">
-                                                                            <li class="tocify-item level-3" data-unique="agent-management-GETapi-agents-rejected">
-                                            <a href="#agent-management-GETapi-agents-rejected">GET api/agents/rejected</a>
+                                                                            <li class="tocify-item level-3" data-unique="agent-management-GETapi-admin-agents-rejected">
+                                            <a href="#agent-management-GETapi-admin-agents-rejected">GET api/admin/agents/rejected</a>
                                         </li>
                                                                     </ul>
                                                                                 <li class="tocify-item level-2" data-unique="agent-management-admin-agent-management-verify-agent-this-is-an-endpoint-for-the-admin-to-verify-agent-it-takes-in-the-agent-id">
@@ -148,8 +162,8 @@ this is an endpoint for the admin to verify agent
 it takes in the agent id</a>
                             </li>
                                                             <ul id="tocify-subheader-agent-management-admin-agent-management-verify-agent-this-is-an-endpoint-for-the-admin-to-verify-agent-it-takes-in-the-agent-id" class="tocify-subheader">
-                                                                            <li class="tocify-item level-3" data-unique="agent-management-POSTapi-agents-verify-agent--agent_id-">
-                                            <a href="#agent-management-POSTapi-agents-verify-agent--agent_id-">POST api/agents/verify-agent/{agent_id}</a>
+                                                                            <li class="tocify-item level-3" data-unique="agent-management-POSTapi-admin-agents-verify-agent--agent_id-">
+                                            <a href="#agent-management-POSTapi-admin-agents-verify-agent--agent_id-">POST api/admin/agents/verify-agent/{agent_id}</a>
                                         </li>
                                                                     </ul>
                                                                                 <li class="tocify-item level-2" data-unique="agent-management-admin-agent-management-get-all-agents-with-properties-this-is-an-endpoint-to-get-all-verified-agents-with-properties-and-their-properties-might-seem-redundant-but-the-purpose-is-to-only-get-agents-with-properties">
@@ -160,8 +174,8 @@ this is an endpoint to get all verified agents with properties and their propert
 might seem redundant, but the purpose is to only get agents with properties</a>
                             </li>
                                                             <ul id="tocify-subheader-agent-management-admin-agent-management-get-all-agents-with-properties-this-is-an-endpoint-to-get-all-verified-agents-with-properties-and-their-properties-might-seem-redundant-but-the-purpose-is-to-only-get-agents-with-properties" class="tocify-subheader">
-                                                                            <li class="tocify-item level-3" data-unique="agent-management-GETapi-agents-agent-with-properties">
-                                            <a href="#agent-management-GETapi-agents-agent-with-properties">GET api/agents/agent-with-properties</a>
+                                                                            <li class="tocify-item level-3" data-unique="agent-management-GETapi-admin-agents-agent-with-properties">
+                                            <a href="#agent-management-GETapi-admin-agents-agent-with-properties">GET api/admin/agents/agent-with-properties</a>
                                         </li>
                                                                     </ul>
                                                                         </ul>
@@ -208,6 +222,9 @@ might seem redundant, but the purpose is to only get agents with properties</a>
                                                                                 <li class="tocify-item level-2" data-unique="careers-management-jobs-GETapi-careers--career_id-">
                                 <a href="#careers-management-jobs-GETapi-careers--career_id-">Get one job</a>
                             </li>
+                                                                                <li class="tocify-item level-2" data-unique="careers-management-jobs-POSTapi-careers-apply">
+                                <a href="#careers-management-jobs-POSTapi-careers-apply">Send a job application</a>
+                            </li>
                                                                                 <li class="tocify-item level-2" data-unique="careers-management-jobs-POSTapi-careers">
                                 <a href="#careers-management-jobs-POSTapi-careers">create a new job</a>
                             </li>
@@ -221,7 +238,7 @@ might seem redundant, but the purpose is to only get agents with properties</a>
                                 <a href="#careers-management-jobs-DELETEapi-careers--career_id-">Soft delete a career</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="careers-management-jobs-DELETEapi-careers--career_id--destroy">
-                                <a href="#careers-management-jobs-DELETEapi-careers--career_id--destroy">get all deleted careers</a>
+                                <a href="#careers-management-jobs-DELETEapi-careers--career_id--destroy">Permanently delete a career</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="careers-management-jobs-PATCHapi-careers--id--restore">
                                 <a href="#careers-management-jobs-PATCHapi-careers--id--restore">restore a soft deleted career</a>
@@ -239,8 +256,11 @@ might seem redundant, but the purpose is to only get agents with properties</a>
                     <a href="#endpoints">Endpoints</a>
                 </li>
                                     <ul id="tocify-subheader-endpoints" class="tocify-subheader">
-                                                    <li class="tocify-item level-2" data-unique="endpoints-GETapi-user">
-                                <a href="#endpoints-GETapi-user">This route will return the authenticated user information.</a>
+                                                    <li class="tocify-item level-2" data-unique="endpoints-GETapi-user-profile">
+                                <a href="#endpoints-GETapi-user-profile">This route will return the authenticated user information.</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="endpoints-GETapi-agent-profile">
+                                <a href="#endpoints-GETapi-agent-profile">This route will return the authenticated agent information.</a>
                             </li>
                                                                         </ul>
                             </ul>
@@ -276,6 +296,18 @@ just run the request with the property id</a>
                                                             <ul id="tocify-subheader-property-management-publicly-available-endpoints-get-one-property-this-is-to-get-one-property-this-endpoint-automatically-loads-the-media-for-the-property-just-run-the-request-with-the-property-id" class="tocify-subheader">
                                                                             <li class="tocify-item level-3" data-unique="property-management-GETapi-properties--property_id-">
                                             <a href="#property-management-GETapi-properties--property_id-">GET api/properties/{property_id}</a>
+                                        </li>
+                                                                    </ul>
+                                                                                <li class="tocify-item level-2" data-unique="property-management-agent-property-management-get-videos-for-virtual-tour-this-endpoint-takes-the-property-id-as-a-parameter-then-it-fetches-only-the-videos-for-that-property">
+                                <a href="#property-management-agent-property-management-get-videos-for-virtual-tour-this-endpoint-takes-the-property-id-as-a-parameter-then-it-fetches-only-the-videos-for-that-property">Agent property management
+Get Videos for Virtual Tour
+
+This endpoint takes the property id as a parameter
+Then it fetches only the videos for that property</a>
+                            </li>
+                                                            <ul id="tocify-subheader-property-management-agent-property-management-get-videos-for-virtual-tour-this-endpoint-takes-the-property-id-as-a-parameter-then-it-fetches-only-the-videos-for-that-property" class="tocify-subheader">
+                                                                            <li class="tocify-item level-3" data-unique="property-management-GETapi-properties--property_id--virtual-tour">
+                                            <a href="#property-management-GETapi-properties--property_id--virtual-tour">GET api/properties/{property_id}/virtual-tour</a>
                                         </li>
                                                                     </ul>
                                                                                 <li class="tocify-item level-2" data-unique="property-management-agent-only-endpoints-endpoint-to-create-a-property-this-endpoint-lets-an-agent-create-a-property-this-endpoint-handles-only-property-creation-there-is-a-separate-endpoint-to-upload-media-for-properties-however-be-rest-assured-so-far-the-authenticated-agent-is-the-owner-of-the-property-the-media-will-be-linked-to-the-property">
@@ -411,7 +443,7 @@ this is an admin only endpoint btw</a>
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: December 17, 2025</li>
+        <li>Last updated: December 30, 2025</li>
     </ul>
 </div>
 
@@ -921,7 +953,149 @@ it contains the following endpoints:</p>
 <li>Get Rejected Agents</li>
 </ul>
 
-                                <h2 id="agent-management-POSTapi-agents-start-verification--agent_id-">Start the agent verification process</h2>
+                                <h2 id="agent-management-GETapi-agent-dashboard">Agent Dashboard Endpoint</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+<p>this is an endpoint for the agent to get their dashboard data
+currently it returns the number of properties, properties with inquiries, and total inquiries</p>
+
+<span id="example-requests-GETapi-agent-dashboard">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://localhost:8000/api/agent/dashboard" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/agent/dashboard"
+);
+
+const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-agent-dashboard">
+            <blockquote>
+            <p>Example response (401):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+vary: Origin
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Unauthenticated.&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-agent-dashboard" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-agent-dashboard"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-agent-dashboard"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-agent-dashboard" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-agent-dashboard">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-agent-dashboard" data-method="GET"
+      data-path="api/agent/dashboard"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-agent-dashboard', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-agent-dashboard"
+                    onclick="tryItOut('GETapi-agent-dashboard');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-agent-dashboard"
+                    onclick="cancelTryOut('GETapi-agent-dashboard');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-agent-dashboard"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/agent/dashboard</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-agent-dashboard"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-agent-dashboard"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-agent-dashboard"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        </form>
+
+                    <h2 id="agent-management-POSTapi-agents-start-verification--agent_id-">Start the agent verification process</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
@@ -1080,7 +1254,7 @@ hope it works</p>
     --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: multipart/form-data" \
     --header "Accept: application/json" \
-    --form "file=@C:\Users\akore\AppData\Local\Temp\phpC8B0.tmp" </code></pre></div>
+    --form "file=@C:\Users\akore\AppData\Local\Temp\php5772.tmp" </code></pre></div>
 
 
 <div class="javascript-example">
@@ -1214,7 +1388,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value=""
                data-component="body">
     <br>
-<p>Must be a file. Must not be greater than 5120 kilobytes. Example: <code>C:\Users\akore\AppData\Local\Temp\phpC8B0.tmp</code></p>
+<p>Must be a file. Must not be greater than 5120 kilobytes. Example: <code>C:\Users\akore\AppData\Local\Temp\php5772.tmp</code></p>
         </div>
         </form>
 
@@ -1520,7 +1694,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                         </form>
 
-                    <h2 id="agent-management-GETapi-agents--agent_id--my-properties">GET api/agents/{agent_id}/my-properties</h2>
+                    <h2 id="agent-management-GETapi-agents--agent--my-properties">GET api/agents/{agent}/my-properties</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
@@ -1528,7 +1702,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 
 
-<span id="example-requests-GETapi-agents--agent_id--my-properties">
+<span id="example-requests-GETapi-agents--agent--my-properties">
 <blockquote>Example request:</blockquote>
 
 
@@ -1558,7 +1732,7 @@ fetch(url, {
 
 </span>
 
-<span id="example-responses-GETapi-agents--agent_id--my-properties">
+<span id="example-responses-GETapi-agents--agent--my-properties">
             <blockquote>
             <p>Example response (403):</p>
         </blockquote>
@@ -1576,43 +1750,43 @@ vary: Origin
 }</code>
  </pre>
     </span>
-<span id="execution-results-GETapi-agents--agent_id--my-properties" hidden>
+<span id="execution-results-GETapi-agents--agent--my-properties" hidden>
     <blockquote>Received response<span
-                id="execution-response-status-GETapi-agents--agent_id--my-properties"></span>:
+                id="execution-response-status-GETapi-agents--agent--my-properties"></span>:
     </blockquote>
-    <pre class="json"><code id="execution-response-content-GETapi-agents--agent_id--my-properties"
+    <pre class="json"><code id="execution-response-content-GETapi-agents--agent--my-properties"
       data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
 </span>
-<span id="execution-error-GETapi-agents--agent_id--my-properties" hidden>
+<span id="execution-error-GETapi-agents--agent--my-properties" hidden>
     <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-GETapi-agents--agent_id--my-properties">
+    <pre><code id="execution-error-message-GETapi-agents--agent--my-properties">
 
 Tip: Check that you&#039;re properly connected to the network.
 If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
 You can check the Dev Tools console for debugging information.</code></pre>
 </span>
-<form id="form-GETapi-agents--agent_id--my-properties" data-method="GET"
-      data-path="api/agents/{agent_id}/my-properties"
+<form id="form-GETapi-agents--agent--my-properties" data-method="GET"
+      data-path="api/agents/{agent}/my-properties"
       data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('GETapi-agents--agent_id--my-properties', this);">
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-agents--agent--my-properties', this);">
     <h3>
         Request&nbsp;&nbsp;&nbsp;
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-GETapi-agents--agent_id--my-properties"
-                    onclick="tryItOut('GETapi-agents--agent_id--my-properties');">Try it out ⚡
+                    id="btn-tryout-GETapi-agents--agent--my-properties"
+                    onclick="tryItOut('GETapi-agents--agent--my-properties');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-GETapi-agents--agent_id--my-properties"
-                    onclick="cancelTryOut('GETapi-agents--agent_id--my-properties');" hidden>Cancel 🛑
+                    id="btn-canceltryout-GETapi-agents--agent--my-properties"
+                    onclick="cancelTryOut('GETapi-agents--agent--my-properties');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-GETapi-agents--agent_id--my-properties"
+                    id="btn-executetryout-GETapi-agents--agent--my-properties"
                     data-initial-text="Send Request 💥"
                     data-loading-text="⏱ Sending..."
                     hidden>Send Request 💥
@@ -1620,7 +1794,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </h3>
             <p>
             <small class="badge badge-green">GET</small>
-            <b><code>api/agents/{agent_id}/my-properties</code></b>
+            <b><code>api/agents/{agent}/my-properties</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
@@ -1629,7 +1803,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Authorization" class="auth-value"               data-endpoint="GETapi-agents--agent_id--my-properties"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-agents--agent--my-properties"
                value="Bearer 6g43cv8PD1aE5beadkZfhV6"
                data-component="header">
     <br>
@@ -1641,7 +1815,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="GETapi-agents--agent_id--my-properties"
+                              name="Content-Type"                data-endpoint="GETapi-agents--agent--my-properties"
                value="application/json"
                data-component="header">
     <br>
@@ -1653,7 +1827,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="GETapi-agents--agent_id--my-properties"
+                              name="Accept"                data-endpoint="GETapi-agents--agent--my-properties"
                value="application/json"
                data-component="header">
     <br>
@@ -1661,20 +1835,20 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                         <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
                     <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>agent_id</code></b>&nbsp;&nbsp;
+                <b style="line-height: 2;"><code>agent</code></b>&nbsp;&nbsp;
 <small>integer</small>&nbsp;
  &nbsp;
  &nbsp;
                 <input type="number" style="display: none"
-               step="any"               name="agent_id"                data-endpoint="GETapi-agents--agent_id--my-properties"
+               step="any"               name="agent"                data-endpoint="GETapi-agents--agent--my-properties"
                value="1"
                data-component="url">
     <br>
-<p>The ID of the agent. Example: <code>1</code></p>
+<p>The agent. Example: <code>1</code></p>
             </div>
                     </form>
 
-                    <h2 id="agent-management-GETapi-agents">GET api/agents</h2>
+                    <h2 id="agent-management-GETapi-admin-agents">GET api/admin/agents</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
@@ -1682,13 +1856,13 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 
 
-<span id="example-requests-GETapi-agents">
+<span id="example-requests-GETapi-admin-agents">
 <blockquote>Example request:</blockquote>
 
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/agents" \
+    --get "http://localhost:8000/api/admin/agents" \
     --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -1696,7 +1870,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/agents"
+    "http://localhost:8000/api/admin/agents"
 );
 
 const headers = {
@@ -1712,7 +1886,7 @@ fetch(url, {
 
 </span>
 
-<span id="example-responses-GETapi-agents">
+<span id="example-responses-GETapi-admin-agents">
             <blockquote>
             <p>Example response (403):</p>
         </blockquote>
@@ -1730,43 +1904,43 @@ vary: Origin
 }</code>
  </pre>
     </span>
-<span id="execution-results-GETapi-agents" hidden>
+<span id="execution-results-GETapi-admin-agents" hidden>
     <blockquote>Received response<span
-                id="execution-response-status-GETapi-agents"></span>:
+                id="execution-response-status-GETapi-admin-agents"></span>:
     </blockquote>
-    <pre class="json"><code id="execution-response-content-GETapi-agents"
+    <pre class="json"><code id="execution-response-content-GETapi-admin-agents"
       data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
 </span>
-<span id="execution-error-GETapi-agents" hidden>
+<span id="execution-error-GETapi-admin-agents" hidden>
     <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-GETapi-agents">
+    <pre><code id="execution-error-message-GETapi-admin-agents">
 
 Tip: Check that you&#039;re properly connected to the network.
 If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
 You can check the Dev Tools console for debugging information.</code></pre>
 </span>
-<form id="form-GETapi-agents" data-method="GET"
-      data-path="api/agents"
+<form id="form-GETapi-admin-agents" data-method="GET"
+      data-path="api/admin/agents"
       data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('GETapi-agents', this);">
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-admin-agents', this);">
     <h3>
         Request&nbsp;&nbsp;&nbsp;
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-GETapi-agents"
-                    onclick="tryItOut('GETapi-agents');">Try it out ⚡
+                    id="btn-tryout-GETapi-admin-agents"
+                    onclick="tryItOut('GETapi-admin-agents');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-GETapi-agents"
-                    onclick="cancelTryOut('GETapi-agents');" hidden>Cancel 🛑
+                    id="btn-canceltryout-GETapi-admin-agents"
+                    onclick="cancelTryOut('GETapi-admin-agents');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-GETapi-agents"
+                    id="btn-executetryout-GETapi-admin-agents"
                     data-initial-text="Send Request 💥"
                     data-loading-text="⏱ Sending..."
                     hidden>Send Request 💥
@@ -1774,7 +1948,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </h3>
             <p>
             <small class="badge badge-green">GET</small>
-            <b><code>api/agents</code></b>
+            <b><code>api/admin/agents</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
@@ -1783,7 +1957,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Authorization" class="auth-value"               data-endpoint="GETapi-agents"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-admin-agents"
                value="Bearer 6g43cv8PD1aE5beadkZfhV6"
                data-component="header">
     <br>
@@ -1795,7 +1969,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="GETapi-agents"
+                              name="Content-Type"                data-endpoint="GETapi-admin-agents"
                value="application/json"
                data-component="header">
     <br>
@@ -1807,7 +1981,152 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="GETapi-agents"
+                              name="Accept"                data-endpoint="GETapi-admin-agents"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        </form>
+
+                                <h2 id="agent-management-admin-agent-management-this-endpoint-is-basically-a-dashboard-for-the-admin-it-returns-the-total-number-of-agents-properties-inquiries-and-users">Admin Agent Management
+
+this endpoint is basically a dashboard for the admin
+it returns the total number of agents, properties, inquiries, and users</h2>
+                                                    <h2 id="agent-management-GETapi-admin-dashboard">GET api/admin/dashboard</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-GETapi-admin-dashboard">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://localhost:8000/api/admin/dashboard" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/admin/dashboard"
+);
+
+const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-admin-dashboard">
+            <blockquote>
+            <p>Example response (403):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+vary: Origin
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Admin access only.&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-admin-dashboard" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-admin-dashboard"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-admin-dashboard"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-admin-dashboard" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-admin-dashboard">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-admin-dashboard" data-method="GET"
+      data-path="api/admin/dashboard"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-admin-dashboard', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-admin-dashboard"
+                    onclick="tryItOut('GETapi-admin-dashboard');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-admin-dashboard"
+                    onclick="cancelTryOut('GETapi-admin-dashboard');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-admin-dashboard"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/admin/dashboard</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-admin-dashboard"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-admin-dashboard"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-admin-dashboard"
                value="application/json"
                data-component="header">
     <br>
@@ -1818,7 +2137,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                                 <h2 id="agent-management-admin-agent-management-this-is-an-endpoint-to-get-all-unverified-agents">Admin Agent Management
 
 this is an endpoint to get all unverified agents</h2>
-                                                    <h2 id="agent-management-GETapi-agents-unverified">GET api/agents/unverified</h2>
+                                                    <h2 id="agent-management-GETapi-admin-agents-unverified">GET api/admin/agents/unverified</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
@@ -1826,13 +2145,13 @@ this is an endpoint to get all unverified agents</h2>
 
 
 
-<span id="example-requests-GETapi-agents-unverified">
+<span id="example-requests-GETapi-admin-agents-unverified">
 <blockquote>Example request:</blockquote>
 
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/agents/unverified" \
+    --get "http://localhost:8000/api/admin/agents/unverified" \
     --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -1840,7 +2159,7 @@ this is an endpoint to get all unverified agents</h2>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/agents/unverified"
+    "http://localhost:8000/api/admin/agents/unverified"
 );
 
 const headers = {
@@ -1856,9 +2175,9 @@ fetch(url, {
 
 </span>
 
-<span id="example-responses-GETapi-agents-unverified">
+<span id="example-responses-GETapi-admin-agents-unverified">
             <blockquote>
-            <p>Example response (404):</p>
+            <p>Example response (403):</p>
         </blockquote>
                 <details class="annotation">
             <summary style="cursor: pointer;">
@@ -1870,47 +2189,47 @@ vary: Origin
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;No query results for model [App\\Models\\Agent] unverified&quot;
+    &quot;message&quot;: &quot;Admin access only.&quot;
 }</code>
  </pre>
     </span>
-<span id="execution-results-GETapi-agents-unverified" hidden>
+<span id="execution-results-GETapi-admin-agents-unverified" hidden>
     <blockquote>Received response<span
-                id="execution-response-status-GETapi-agents-unverified"></span>:
+                id="execution-response-status-GETapi-admin-agents-unverified"></span>:
     </blockquote>
-    <pre class="json"><code id="execution-response-content-GETapi-agents-unverified"
+    <pre class="json"><code id="execution-response-content-GETapi-admin-agents-unverified"
       data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
 </span>
-<span id="execution-error-GETapi-agents-unverified" hidden>
+<span id="execution-error-GETapi-admin-agents-unverified" hidden>
     <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-GETapi-agents-unverified">
+    <pre><code id="execution-error-message-GETapi-admin-agents-unverified">
 
 Tip: Check that you&#039;re properly connected to the network.
 If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
 You can check the Dev Tools console for debugging information.</code></pre>
 </span>
-<form id="form-GETapi-agents-unverified" data-method="GET"
-      data-path="api/agents/unverified"
+<form id="form-GETapi-admin-agents-unverified" data-method="GET"
+      data-path="api/admin/agents/unverified"
       data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('GETapi-agents-unverified', this);">
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-admin-agents-unverified', this);">
     <h3>
         Request&nbsp;&nbsp;&nbsp;
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-GETapi-agents-unverified"
-                    onclick="tryItOut('GETapi-agents-unverified');">Try it out ⚡
+                    id="btn-tryout-GETapi-admin-agents-unverified"
+                    onclick="tryItOut('GETapi-admin-agents-unverified');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-GETapi-agents-unverified"
-                    onclick="cancelTryOut('GETapi-agents-unverified');" hidden>Cancel 🛑
+                    id="btn-canceltryout-GETapi-admin-agents-unverified"
+                    onclick="cancelTryOut('GETapi-admin-agents-unverified');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-GETapi-agents-unverified"
+                    id="btn-executetryout-GETapi-admin-agents-unverified"
                     data-initial-text="Send Request 💥"
                     data-loading-text="⏱ Sending..."
                     hidden>Send Request 💥
@@ -1918,7 +2237,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </h3>
             <p>
             <small class="badge badge-green">GET</small>
-            <b><code>api/agents/unverified</code></b>
+            <b><code>api/admin/agents/unverified</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
@@ -1927,7 +2246,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Authorization" class="auth-value"               data-endpoint="GETapi-agents-unverified"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-admin-agents-unverified"
                value="Bearer 6g43cv8PD1aE5beadkZfhV6"
                data-component="header">
     <br>
@@ -1939,7 +2258,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="GETapi-agents-unverified"
+                              name="Content-Type"                data-endpoint="GETapi-admin-agents-unverified"
                value="application/json"
                data-component="header">
     <br>
@@ -1951,7 +2270,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="GETapi-agents-unverified"
+                              name="Accept"                data-endpoint="GETapi-admin-agents-unverified"
                value="application/json"
                data-component="header">
     <br>
@@ -1962,7 +2281,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                                 <h2 id="agent-management-admin-agent-management-this-is-an-endpoint-to-get-all-verified-agents">Admin Agent Management
 
 this is an endpoint to get all verified agents</h2>
-                                                    <h2 id="agent-management-GETapi-agents-verified">GET api/agents/verified</h2>
+                                                    <h2 id="agent-management-GETapi-admin-agents-verified">GET api/admin/agents/verified</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
@@ -1970,13 +2289,13 @@ this is an endpoint to get all verified agents</h2>
 
 
 
-<span id="example-requests-GETapi-agents-verified">
+<span id="example-requests-GETapi-admin-agents-verified">
 <blockquote>Example request:</blockquote>
 
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/agents/verified" \
+    --get "http://localhost:8000/api/admin/agents/verified" \
     --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -1984,7 +2303,7 @@ this is an endpoint to get all verified agents</h2>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/agents/verified"
+    "http://localhost:8000/api/admin/agents/verified"
 );
 
 const headers = {
@@ -2000,9 +2319,9 @@ fetch(url, {
 
 </span>
 
-<span id="example-responses-GETapi-agents-verified">
+<span id="example-responses-GETapi-admin-agents-verified">
             <blockquote>
-            <p>Example response (404):</p>
+            <p>Example response (403):</p>
         </blockquote>
                 <details class="annotation">
             <summary style="cursor: pointer;">
@@ -2014,47 +2333,47 @@ vary: Origin
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;No query results for model [App\\Models\\Agent] verified&quot;
+    &quot;message&quot;: &quot;Admin access only.&quot;
 }</code>
  </pre>
     </span>
-<span id="execution-results-GETapi-agents-verified" hidden>
+<span id="execution-results-GETapi-admin-agents-verified" hidden>
     <blockquote>Received response<span
-                id="execution-response-status-GETapi-agents-verified"></span>:
+                id="execution-response-status-GETapi-admin-agents-verified"></span>:
     </blockquote>
-    <pre class="json"><code id="execution-response-content-GETapi-agents-verified"
+    <pre class="json"><code id="execution-response-content-GETapi-admin-agents-verified"
       data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
 </span>
-<span id="execution-error-GETapi-agents-verified" hidden>
+<span id="execution-error-GETapi-admin-agents-verified" hidden>
     <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-GETapi-agents-verified">
+    <pre><code id="execution-error-message-GETapi-admin-agents-verified">
 
 Tip: Check that you&#039;re properly connected to the network.
 If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
 You can check the Dev Tools console for debugging information.</code></pre>
 </span>
-<form id="form-GETapi-agents-verified" data-method="GET"
-      data-path="api/agents/verified"
+<form id="form-GETapi-admin-agents-verified" data-method="GET"
+      data-path="api/admin/agents/verified"
       data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('GETapi-agents-verified', this);">
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-admin-agents-verified', this);">
     <h3>
         Request&nbsp;&nbsp;&nbsp;
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-GETapi-agents-verified"
-                    onclick="tryItOut('GETapi-agents-verified');">Try it out ⚡
+                    id="btn-tryout-GETapi-admin-agents-verified"
+                    onclick="tryItOut('GETapi-admin-agents-verified');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-GETapi-agents-verified"
-                    onclick="cancelTryOut('GETapi-agents-verified');" hidden>Cancel 🛑
+                    id="btn-canceltryout-GETapi-admin-agents-verified"
+                    onclick="cancelTryOut('GETapi-admin-agents-verified');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-GETapi-agents-verified"
+                    id="btn-executetryout-GETapi-admin-agents-verified"
                     data-initial-text="Send Request 💥"
                     data-loading-text="⏱ Sending..."
                     hidden>Send Request 💥
@@ -2062,7 +2381,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </h3>
             <p>
             <small class="badge badge-green">GET</small>
-            <b><code>api/agents/verified</code></b>
+            <b><code>api/admin/agents/verified</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
@@ -2071,7 +2390,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Authorization" class="auth-value"               data-endpoint="GETapi-agents-verified"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-admin-agents-verified"
                value="Bearer 6g43cv8PD1aE5beadkZfhV6"
                data-component="header">
     <br>
@@ -2083,7 +2402,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="GETapi-agents-verified"
+                              name="Content-Type"                data-endpoint="GETapi-admin-agents-verified"
                value="application/json"
                data-component="header">
     <br>
@@ -2095,7 +2414,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="GETapi-agents-verified"
+                              name="Accept"                data-endpoint="GETapi-admin-agents-verified"
                value="application/json"
                data-component="header">
     <br>
@@ -2106,7 +2425,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                                 <h2 id="agent-management-admin-agent-management-this-is-an-endpoint-to-get-all-rejected-agents">Admin Agent Management
 
 this is an endpoint to get all rejected agents</h2>
-                                                    <h2 id="agent-management-GETapi-agents-rejected">GET api/agents/rejected</h2>
+                                                    <h2 id="agent-management-GETapi-admin-agents-rejected">GET api/admin/agents/rejected</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
@@ -2114,13 +2433,13 @@ this is an endpoint to get all rejected agents</h2>
 
 
 
-<span id="example-requests-GETapi-agents-rejected">
+<span id="example-requests-GETapi-admin-agents-rejected">
 <blockquote>Example request:</blockquote>
 
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/agents/rejected" \
+    --get "http://localhost:8000/api/admin/agents/rejected" \
     --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -2128,7 +2447,7 @@ this is an endpoint to get all rejected agents</h2>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/agents/rejected"
+    "http://localhost:8000/api/admin/agents/rejected"
 );
 
 const headers = {
@@ -2144,9 +2463,9 @@ fetch(url, {
 
 </span>
 
-<span id="example-responses-GETapi-agents-rejected">
+<span id="example-responses-GETapi-admin-agents-rejected">
             <blockquote>
-            <p>Example response (404):</p>
+            <p>Example response (403):</p>
         </blockquote>
                 <details class="annotation">
             <summary style="cursor: pointer;">
@@ -2158,47 +2477,47 @@ vary: Origin
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;No query results for model [App\\Models\\Agent] rejected&quot;
+    &quot;message&quot;: &quot;Admin access only.&quot;
 }</code>
  </pre>
     </span>
-<span id="execution-results-GETapi-agents-rejected" hidden>
+<span id="execution-results-GETapi-admin-agents-rejected" hidden>
     <blockquote>Received response<span
-                id="execution-response-status-GETapi-agents-rejected"></span>:
+                id="execution-response-status-GETapi-admin-agents-rejected"></span>:
     </blockquote>
-    <pre class="json"><code id="execution-response-content-GETapi-agents-rejected"
+    <pre class="json"><code id="execution-response-content-GETapi-admin-agents-rejected"
       data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
 </span>
-<span id="execution-error-GETapi-agents-rejected" hidden>
+<span id="execution-error-GETapi-admin-agents-rejected" hidden>
     <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-GETapi-agents-rejected">
+    <pre><code id="execution-error-message-GETapi-admin-agents-rejected">
 
 Tip: Check that you&#039;re properly connected to the network.
 If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
 You can check the Dev Tools console for debugging information.</code></pre>
 </span>
-<form id="form-GETapi-agents-rejected" data-method="GET"
-      data-path="api/agents/rejected"
+<form id="form-GETapi-admin-agents-rejected" data-method="GET"
+      data-path="api/admin/agents/rejected"
       data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('GETapi-agents-rejected', this);">
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-admin-agents-rejected', this);">
     <h3>
         Request&nbsp;&nbsp;&nbsp;
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-GETapi-agents-rejected"
-                    onclick="tryItOut('GETapi-agents-rejected');">Try it out ⚡
+                    id="btn-tryout-GETapi-admin-agents-rejected"
+                    onclick="tryItOut('GETapi-admin-agents-rejected');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-GETapi-agents-rejected"
-                    onclick="cancelTryOut('GETapi-agents-rejected');" hidden>Cancel 🛑
+                    id="btn-canceltryout-GETapi-admin-agents-rejected"
+                    onclick="cancelTryOut('GETapi-admin-agents-rejected');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-GETapi-agents-rejected"
+                    id="btn-executetryout-GETapi-admin-agents-rejected"
                     data-initial-text="Send Request 💥"
                     data-loading-text="⏱ Sending..."
                     hidden>Send Request 💥
@@ -2206,7 +2525,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </h3>
             <p>
             <small class="badge badge-green">GET</small>
-            <b><code>api/agents/rejected</code></b>
+            <b><code>api/admin/agents/rejected</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
@@ -2215,7 +2534,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Authorization" class="auth-value"               data-endpoint="GETapi-agents-rejected"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-admin-agents-rejected"
                value="Bearer 6g43cv8PD1aE5beadkZfhV6"
                data-component="header">
     <br>
@@ -2227,7 +2546,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="GETapi-agents-rejected"
+                              name="Content-Type"                data-endpoint="GETapi-admin-agents-rejected"
                value="application/json"
                data-component="header">
     <br>
@@ -2239,7 +2558,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="GETapi-agents-rejected"
+                              name="Accept"                data-endpoint="GETapi-admin-agents-rejected"
                value="application/json"
                data-component="header">
     <br>
@@ -2252,7 +2571,7 @@ Verify Agent
 
 this is an endpoint for the admin to verify agent
 it takes in the agent id</h2>
-                                                    <h2 id="agent-management-POSTapi-agents-verify-agent--agent_id-">POST api/agents/verify-agent/{agent_id}</h2>
+                                                    <h2 id="agent-management-POSTapi-admin-agents-verify-agent--agent_id-">POST api/admin/agents/verify-agent/{agent_id}</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
@@ -2260,13 +2579,13 @@ it takes in the agent id</h2>
 
 
 
-<span id="example-requests-POSTapi-agents-verify-agent--agent_id-">
+<span id="example-requests-POSTapi-admin-agents-verify-agent--agent_id-">
 <blockquote>Example request:</blockquote>
 
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/agents/verify-agent/1" \
+    "http://localhost:8000/api/admin/agents/verify-agent/1" \
     --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -2274,7 +2593,7 @@ it takes in the agent id</h2>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/agents/verify-agent/1"
+    "http://localhost:8000/api/admin/agents/verify-agent/1"
 );
 
 const headers = {
@@ -2290,45 +2609,45 @@ fetch(url, {
 
 </span>
 
-<span id="example-responses-POSTapi-agents-verify-agent--agent_id-">
+<span id="example-responses-POSTapi-admin-agents-verify-agent--agent_id-">
 </span>
-<span id="execution-results-POSTapi-agents-verify-agent--agent_id-" hidden>
+<span id="execution-results-POSTapi-admin-agents-verify-agent--agent_id-" hidden>
     <blockquote>Received response<span
-                id="execution-response-status-POSTapi-agents-verify-agent--agent_id-"></span>:
+                id="execution-response-status-POSTapi-admin-agents-verify-agent--agent_id-"></span>:
     </blockquote>
-    <pre class="json"><code id="execution-response-content-POSTapi-agents-verify-agent--agent_id-"
+    <pre class="json"><code id="execution-response-content-POSTapi-admin-agents-verify-agent--agent_id-"
       data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
 </span>
-<span id="execution-error-POSTapi-agents-verify-agent--agent_id-" hidden>
+<span id="execution-error-POSTapi-admin-agents-verify-agent--agent_id-" hidden>
     <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-POSTapi-agents-verify-agent--agent_id-">
+    <pre><code id="execution-error-message-POSTapi-admin-agents-verify-agent--agent_id-">
 
 Tip: Check that you&#039;re properly connected to the network.
 If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
 You can check the Dev Tools console for debugging information.</code></pre>
 </span>
-<form id="form-POSTapi-agents-verify-agent--agent_id-" data-method="POST"
-      data-path="api/agents/verify-agent/{agent_id}"
+<form id="form-POSTapi-admin-agents-verify-agent--agent_id-" data-method="POST"
+      data-path="api/admin/agents/verify-agent/{agent_id}"
       data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('POSTapi-agents-verify-agent--agent_id-', this);">
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-admin-agents-verify-agent--agent_id-', this);">
     <h3>
         Request&nbsp;&nbsp;&nbsp;
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-POSTapi-agents-verify-agent--agent_id-"
-                    onclick="tryItOut('POSTapi-agents-verify-agent--agent_id-');">Try it out ⚡
+                    id="btn-tryout-POSTapi-admin-agents-verify-agent--agent_id-"
+                    onclick="tryItOut('POSTapi-admin-agents-verify-agent--agent_id-');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-POSTapi-agents-verify-agent--agent_id-"
-                    onclick="cancelTryOut('POSTapi-agents-verify-agent--agent_id-');" hidden>Cancel 🛑
+                    id="btn-canceltryout-POSTapi-admin-agents-verify-agent--agent_id-"
+                    onclick="cancelTryOut('POSTapi-admin-agents-verify-agent--agent_id-');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-POSTapi-agents-verify-agent--agent_id-"
+                    id="btn-executetryout-POSTapi-admin-agents-verify-agent--agent_id-"
                     data-initial-text="Send Request 💥"
                     data-loading-text="⏱ Sending..."
                     hidden>Send Request 💥
@@ -2336,7 +2655,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </h3>
             <p>
             <small class="badge badge-black">POST</small>
-            <b><code>api/agents/verify-agent/{agent_id}</code></b>
+            <b><code>api/admin/agents/verify-agent/{agent_id}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
@@ -2345,7 +2664,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-agents-verify-agent--agent_id-"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-admin-agents-verify-agent--agent_id-"
                value="Bearer 6g43cv8PD1aE5beadkZfhV6"
                data-component="header">
     <br>
@@ -2357,7 +2676,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="POSTapi-agents-verify-agent--agent_id-"
+                              name="Content-Type"                data-endpoint="POSTapi-admin-agents-verify-agent--agent_id-"
                value="application/json"
                data-component="header">
     <br>
@@ -2369,7 +2688,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="POSTapi-agents-verify-agent--agent_id-"
+                              name="Accept"                data-endpoint="POSTapi-admin-agents-verify-agent--agent_id-"
                value="application/json"
                data-component="header">
     <br>
@@ -2382,7 +2701,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="number" style="display: none"
-               step="any"               name="agent_id"                data-endpoint="POSTapi-agents-verify-agent--agent_id-"
+               step="any"               name="agent_id"                data-endpoint="POSTapi-admin-agents-verify-agent--agent_id-"
                value="1"
                data-component="url">
     <br>
@@ -2395,7 +2714,7 @@ Get all agents with properties
 
 this is an endpoint to get all verified agents with properties and their properties
 might seem redundant, but the purpose is to only get agents with properties</h2>
-                                                    <h2 id="agent-management-GETapi-agents-agent-with-properties">GET api/agents/agent-with-properties</h2>
+                                                    <h2 id="agent-management-GETapi-admin-agents-agent-with-properties">GET api/admin/agents/agent-with-properties</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
@@ -2403,13 +2722,13 @@ might seem redundant, but the purpose is to only get agents with properties</h2>
 
 
 
-<span id="example-requests-GETapi-agents-agent-with-properties">
+<span id="example-requests-GETapi-admin-agents-agent-with-properties">
 <blockquote>Example request:</blockquote>
 
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/agents/agent-with-properties" \
+    --get "http://localhost:8000/api/admin/agents/agent-with-properties" \
     --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -2417,7 +2736,7 @@ might seem redundant, but the purpose is to only get agents with properties</h2>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/agents/agent-with-properties"
+    "http://localhost:8000/api/admin/agents/agent-with-properties"
 );
 
 const headers = {
@@ -2433,9 +2752,9 @@ fetch(url, {
 
 </span>
 
-<span id="example-responses-GETapi-agents-agent-with-properties">
+<span id="example-responses-GETapi-admin-agents-agent-with-properties">
             <blockquote>
-            <p>Example response (404):</p>
+            <p>Example response (403):</p>
         </blockquote>
                 <details class="annotation">
             <summary style="cursor: pointer;">
@@ -2447,47 +2766,47 @@ vary: Origin
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;No query results for model [App\\Models\\Agent] agent-with-properties&quot;
+    &quot;message&quot;: &quot;Admin access only.&quot;
 }</code>
  </pre>
     </span>
-<span id="execution-results-GETapi-agents-agent-with-properties" hidden>
+<span id="execution-results-GETapi-admin-agents-agent-with-properties" hidden>
     <blockquote>Received response<span
-                id="execution-response-status-GETapi-agents-agent-with-properties"></span>:
+                id="execution-response-status-GETapi-admin-agents-agent-with-properties"></span>:
     </blockquote>
-    <pre class="json"><code id="execution-response-content-GETapi-agents-agent-with-properties"
+    <pre class="json"><code id="execution-response-content-GETapi-admin-agents-agent-with-properties"
       data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
 </span>
-<span id="execution-error-GETapi-agents-agent-with-properties" hidden>
+<span id="execution-error-GETapi-admin-agents-agent-with-properties" hidden>
     <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-GETapi-agents-agent-with-properties">
+    <pre><code id="execution-error-message-GETapi-admin-agents-agent-with-properties">
 
 Tip: Check that you&#039;re properly connected to the network.
 If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
 You can check the Dev Tools console for debugging information.</code></pre>
 </span>
-<form id="form-GETapi-agents-agent-with-properties" data-method="GET"
-      data-path="api/agents/agent-with-properties"
+<form id="form-GETapi-admin-agents-agent-with-properties" data-method="GET"
+      data-path="api/admin/agents/agent-with-properties"
       data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('GETapi-agents-agent-with-properties', this);">
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-admin-agents-agent-with-properties', this);">
     <h3>
         Request&nbsp;&nbsp;&nbsp;
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-GETapi-agents-agent-with-properties"
-                    onclick="tryItOut('GETapi-agents-agent-with-properties');">Try it out ⚡
+                    id="btn-tryout-GETapi-admin-agents-agent-with-properties"
+                    onclick="tryItOut('GETapi-admin-agents-agent-with-properties');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-GETapi-agents-agent-with-properties"
-                    onclick="cancelTryOut('GETapi-agents-agent-with-properties');" hidden>Cancel 🛑
+                    id="btn-canceltryout-GETapi-admin-agents-agent-with-properties"
+                    onclick="cancelTryOut('GETapi-admin-agents-agent-with-properties');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-GETapi-agents-agent-with-properties"
+                    id="btn-executetryout-GETapi-admin-agents-agent-with-properties"
                     data-initial-text="Send Request 💥"
                     data-loading-text="⏱ Sending..."
                     hidden>Send Request 💥
@@ -2495,7 +2814,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </h3>
             <p>
             <small class="badge badge-green">GET</small>
-            <b><code>api/agents/agent-with-properties</code></b>
+            <b><code>api/admin/agents/agent-with-properties</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
@@ -2504,7 +2823,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Authorization" class="auth-value"               data-endpoint="GETapi-agents-agent-with-properties"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-admin-agents-agent-with-properties"
                value="Bearer 6g43cv8PD1aE5beadkZfhV6"
                data-component="header">
     <br>
@@ -2516,7 +2835,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="GETapi-agents-agent-with-properties"
+                              name="Content-Type"                data-endpoint="GETapi-admin-agents-agent-with-properties"
                value="application/json"
                data-component="header">
     <br>
@@ -2528,7 +2847,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="GETapi-agents-agent-with-properties"
+                              name="Accept"                data-endpoint="GETapi-admin-agents-agent-with-properties"
                value="application/json"
                data-component="header">
     <br>
@@ -3680,6 +3999,7 @@ vary: Origin
     &quot;data&quot;: [
         {
             &quot;userId&quot;: 1,
+            &quot;id&quot;: 1,
             &quot;title&quot;: &quot;Valve Repairer OR Regulator Repairer&quot;,
             &quot;location&quot;: &quot;Rolfsonside&quot;,
             &quot;type&quot;: &quot;full-time&quot;,
@@ -3690,6 +4010,7 @@ vary: Origin
         },
         {
             &quot;userId&quot;: 1,
+            &quot;id&quot;: 2,
             &quot;title&quot;: &quot;Food Servers&quot;,
             &quot;location&quot;: &quot;O&#039;Keefeview&quot;,
             &quot;type&quot;: &quot;part-time&quot;,
@@ -3700,6 +4021,7 @@ vary: Origin
         },
         {
             &quot;userId&quot;: 1,
+            &quot;id&quot;: 3,
             &quot;title&quot;: &quot;Surveying Technician&quot;,
             &quot;location&quot;: &quot;Raeport&quot;,
             &quot;type&quot;: &quot;part-time&quot;,
@@ -3710,6 +4032,7 @@ vary: Origin
         },
         {
             &quot;userId&quot;: 1,
+            &quot;id&quot;: 4,
             &quot;title&quot;: &quot;Postsecondary Education Administrators&quot;,
             &quot;location&quot;: &quot;East Laura&quot;,
             &quot;type&quot;: &quot;internship&quot;,
@@ -3720,6 +4043,7 @@ vary: Origin
         },
         {
             &quot;userId&quot;: 1,
+            &quot;id&quot;: 5,
             &quot;title&quot;: &quot;Anthropologist OR Archeologist&quot;,
             &quot;location&quot;: &quot;New Ferne&quot;,
             &quot;type&quot;: &quot;full-time&quot;,
@@ -3730,6 +4054,7 @@ vary: Origin
         },
         {
             &quot;userId&quot;: 2,
+            &quot;id&quot;: 6,
             &quot;title&quot;: &quot;Marketing Manager&quot;,
             &quot;location&quot;: &quot;New Summermouth&quot;,
             &quot;type&quot;: &quot;full-time&quot;,
@@ -3740,6 +4065,7 @@ vary: Origin
         },
         {
             &quot;userId&quot;: 2,
+            &quot;id&quot;: 7,
             &quot;title&quot;: &quot;Radio Operator&quot;,
             &quot;location&quot;: &quot;East Rickie&quot;,
             &quot;type&quot;: &quot;internship&quot;,
@@ -3750,6 +4076,7 @@ vary: Origin
         },
         {
             &quot;userId&quot;: 2,
+            &quot;id&quot;: 8,
             &quot;title&quot;: &quot;Heavy Equipment Mechanic&quot;,
             &quot;location&quot;: &quot;Mohrview&quot;,
             &quot;type&quot;: &quot;contract&quot;,
@@ -3760,6 +4087,7 @@ vary: Origin
         },
         {
             &quot;userId&quot;: 2,
+            &quot;id&quot;: 9,
             &quot;title&quot;: &quot;Legislator&quot;,
             &quot;location&quot;: &quot;Clarabelletown&quot;,
             &quot;type&quot;: &quot;contract&quot;,
@@ -3770,6 +4098,7 @@ vary: Origin
         },
         {
             &quot;userId&quot;: 2,
+            &quot;id&quot;: 10,
             &quot;title&quot;: &quot;Concierge&quot;,
             &quot;location&quot;: &quot;Fayville&quot;,
             &quot;type&quot;: &quot;internship&quot;,
@@ -3780,6 +4109,7 @@ vary: Origin
         },
         {
             &quot;userId&quot;: 3,
+            &quot;id&quot;: 11,
             &quot;title&quot;: &quot;Vice President Of Marketing&quot;,
             &quot;location&quot;: &quot;Ilenetown&quot;,
             &quot;type&quot;: &quot;contract&quot;,
@@ -3790,6 +4120,7 @@ vary: Origin
         },
         {
             &quot;userId&quot;: 3,
+            &quot;id&quot;: 12,
             &quot;title&quot;: &quot;Civil Engineering Technician&quot;,
             &quot;location&quot;: &quot;West Theresia&quot;,
             &quot;type&quot;: &quot;internship&quot;,
@@ -3800,6 +4131,7 @@ vary: Origin
         },
         {
             &quot;userId&quot;: 3,
+            &quot;id&quot;: 13,
             &quot;title&quot;: &quot;Atmospheric and Space Scientist&quot;,
             &quot;location&quot;: &quot;Nehashire&quot;,
             &quot;type&quot;: &quot;full-time&quot;,
@@ -3810,6 +4142,7 @@ vary: Origin
         },
         {
             &quot;userId&quot;: 3,
+            &quot;id&quot;: 14,
             &quot;title&quot;: &quot;Precision Printing Worker&quot;,
             &quot;location&quot;: &quot;Georgehaven&quot;,
             &quot;type&quot;: &quot;full-time&quot;,
@@ -3820,6 +4153,7 @@ vary: Origin
         },
         {
             &quot;userId&quot;: 3,
+            &quot;id&quot;: 15,
             &quot;title&quot;: &quot;Warehouse&quot;,
             &quot;location&quot;: &quot;Port Cydney&quot;,
             &quot;type&quot;: &quot;part-time&quot;,
@@ -4208,6 +4542,7 @@ vary: Origin
 <code class="language-json" style="max-height: 300px;">{
     &quot;data&quot;: {
         &quot;userId&quot;: 1,
+        &quot;id&quot;: 1,
         &quot;title&quot;: &quot;Valve Repairer OR Regulator Repairer&quot;,
         &quot;location&quot;: &quot;Rolfsonside&quot;,
         &quot;type&quot;: &quot;full-time&quot;,
@@ -4317,6 +4652,219 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                     </form>
 
+                    <h2 id="careers-management-jobs-POSTapi-careers-apply">Send a job application</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+<p>this endpoint is to send a job application</p>
+
+<span id="example-requests-POSTapi-careers-apply">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request POST \
+    "http://localhost:8000/api/careers/apply" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
+    --header "Content-Type: multipart/form-data" \
+    --header "Accept: application/json" \
+    --form "name=architecto"\
+    --form "email=gbailey@example.net"\
+    --form "phoneNumber=architecto"\
+    --form "jobTitle=architecto"\
+    --form "applicantMessage=architecto"\
+    --form "resume=@C:\Users\akore\AppData\Local\Temp\php56F4.tmp" </code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/careers/apply"
+);
+
+const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
+    "Content-Type": "multipart/form-data",
+    "Accept": "application/json",
+};
+
+const body = new FormData();
+body.append('name', 'architecto');
+body.append('email', 'gbailey@example.net');
+body.append('phoneNumber', 'architecto');
+body.append('jobTitle', 'architecto');
+body.append('applicantMessage', 'architecto');
+body.append('resume', document.querySelector('input[name="resume"]').files[0]);
+
+fetch(url, {
+    method: "POST",
+    headers,
+    body,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-POSTapi-careers-apply">
+</span>
+<span id="execution-results-POSTapi-careers-apply" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-careers-apply"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-careers-apply"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-POSTapi-careers-apply" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-careers-apply">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-POSTapi-careers-apply" data-method="POST"
+      data-path="api/careers/apply"
+      data-authed="1"
+      data-hasfiles="1"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-careers-apply', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-careers-apply"
+                    onclick="tryItOut('POSTapi-careers-apply');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-careers-apply"
+                    onclick="cancelTryOut('POSTapi-careers-apply');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-careers-apply"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/careers/apply</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-careers-apply"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="POSTapi-careers-apply"
+               value="multipart/form-data"
+               data-component="header">
+    <br>
+<p>Example: <code>multipart/form-data</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="POSTapi-careers-apply"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>name</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="name"                data-endpoint="POSTapi-careers-apply"
+               value="architecto"
+               data-component="body">
+    <br>
+<p>The name of the person applying for the job Example: <code>architecto</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>email</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="email"                data-endpoint="POSTapi-careers-apply"
+               value="gbailey@example.net"
+               data-component="body">
+    <br>
+<p>The email of the person applying for the job Example: <code>gbailey@example.net</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>phoneNumber</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="phoneNumber"                data-endpoint="POSTapi-careers-apply"
+               value="architecto"
+               data-component="body">
+    <br>
+<p>The phone number of the person applying for the job Example: <code>architecto</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>jobTitle</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="jobTitle"                data-endpoint="POSTapi-careers-apply"
+               value="architecto"
+               data-component="body">
+    <br>
+<p>The title of the job Example: <code>architecto</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>applicantMessage</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="applicantMessage"                data-endpoint="POSTapi-careers-apply"
+               value="architecto"
+               data-component="body">
+    <br>
+<p>The description/cover letter/ brief summary of the person applying for the job Example: <code>architecto</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>resume</code></b>&nbsp;&nbsp;
+<small>file</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="file" style="display: none"
+                              name="resume"                data-endpoint="POSTapi-careers-apply"
+               value=""
+               data-component="body">
+    <br>
+<p>The resume of the person applying for the job Example: <code>C:\Users\akore\AppData\Local\Temp\php56F4.tmp</code></p>
+        </div>
+        </form>
+
                     <h2 id="careers-management-jobs-POSTapi-careers">create a new job</h2>
 
 <p>
@@ -4336,15 +4884,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"user_id\": 16,
-    \"title\": \"n\",
-    \"location\": \"g\",
-    \"type\": \" internship\",
+    \"title\": \"b\",
+    \"type\": \"part-time\",
     \"description\": \"Eius et animi quos velit et.\",
-    \"requirements\": \"architecto\",
-    \"salary\": \"n\",
-    \"is_active\": true,
-    \"application_deadline\": \"2025-12-17T07:46:32\"
+    \"application_deadline\": \"2025-12-30T07:42:42\"
 }"
 </code></pre></div>
 
@@ -4361,15 +4904,10 @@ const headers = {
 };
 
 let body = {
-    "user_id": 16,
-    "title": "n",
-    "location": "g",
-    "type": " internship",
+    "title": "b",
+    "type": "part-time",
     "description": "Eius et animi quos velit et.",
-    "requirements": "architecto",
-    "salary": "n",
-    "is_active": true,
-    "application_deadline": "2025-12-17T07:46:32"
+    "application_deadline": "2025-12-30T07:42:42"
 };
 
 fetch(url, {
@@ -4467,40 +5005,16 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                                 <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>user_id</code></b>&nbsp;&nbsp;
-<small>integer</small>&nbsp;
- &nbsp;
- &nbsp;
-                <input type="number" style="display: none"
-               step="any"               name="user_id"                data-endpoint="POSTapi-careers"
-               value="16"
-               data-component="body">
-    <br>
-<p>The <code>id</code> of an existing record in the users table. Example: <code>16</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>title</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
                               name="title"                data-endpoint="POSTapi-careers"
-               value="n"
+               value="b"
                data-component="body">
     <br>
-<p>Must not be greater than 255 characters. Example: <code>n</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>location</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
- &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="location"                data-endpoint="POSTapi-careers"
-               value="g"
-               data-component="body">
-    <br>
-<p>Must not be greater than 255 characters. Example: <code>g</code></p>
+<p>Must not be greater than 255 characters. Example: <code>b</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>type</code></b>&nbsp;&nbsp;
@@ -4509,10 +5023,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="type"                data-endpoint="POSTapi-careers"
-               value=" internship"
+               value="part-time"
                data-component="body">
     <br>
-<p>Example: <code>internship</code></p>
+<p>Example: <code>part-time</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>full-time</code></li> <li><code>part-time</code></li> <li><code>contract</code></li> <li><code> internship</code></li></ul>
         </div>
@@ -4529,62 +5043,16 @@ Must be one of:
 <p>Example: <code>Eius et animi quos velit et.</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>requirements</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
- &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="requirements"                data-endpoint="POSTapi-careers"
-               value="architecto"
-               data-component="body">
-    <br>
-<p>Example: <code>architecto</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>salary</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
-<i>optional</i> &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="salary"                data-endpoint="POSTapi-careers"
-               value="n"
-               data-component="body">
-    <br>
-<p>Must not be greater than 100 characters. Example: <code>n</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>is_active</code></b>&nbsp;&nbsp;
-<small>boolean</small>&nbsp;
- &nbsp;
- &nbsp;
-                <label data-endpoint="POSTapi-careers" style="display: none">
-            <input type="radio" name="is_active"
-                   value="true"
-                   data-endpoint="POSTapi-careers"
-                   data-component="body"             >
-            <code>true</code>
-        </label>
-        <label data-endpoint="POSTapi-careers" style="display: none">
-            <input type="radio" name="is_active"
-                   value="false"
-                   data-endpoint="POSTapi-careers"
-                   data-component="body"             >
-            <code>false</code>
-        </label>
-    <br>
-<p>Example: <code>true</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>application_deadline</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
 <i>optional</i> &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
                               name="application_deadline"                data-endpoint="POSTapi-careers"
-               value="2025-12-17T07:46:32"
+               value="2025-12-30T07:42:42"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2025-12-17T07:46:32</code></p>
+<p>Must be a valid date. Example: <code>2025-12-30T07:42:42</code></p>
         </div>
         </form>
 
@@ -4607,15 +5075,10 @@ Must be one of:
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"user_id\": 16,
-    \"title\": \"n\",
-    \"location\": \"g\",
-    \"type\": \" internship\",
+    \"title\": \"b\",
+    \"type\": \"part-time\",
     \"description\": \"Eius et animi quos velit et.\",
-    \"requirements\": \"architecto\",
-    \"salary\": \"n\",
-    \"is_active\": true,
-    \"application_deadline\": \"2025-12-17T07:46:32\"
+    \"application_deadline\": \"2025-12-30T07:42:42\"
 }"
 </code></pre></div>
 
@@ -4632,15 +5095,10 @@ const headers = {
 };
 
 let body = {
-    "user_id": 16,
-    "title": "n",
-    "location": "g",
-    "type": " internship",
+    "title": "b",
+    "type": "part-time",
     "description": "Eius et animi quos velit et.",
-    "requirements": "architecto",
-    "salary": "n",
-    "is_active": true,
-    "application_deadline": "2025-12-17T07:46:32"
+    "application_deadline": "2025-12-30T07:42:42"
 };
 
 fetch(url, {
@@ -4751,40 +5209,16 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>user_id</code></b>&nbsp;&nbsp;
-<small>integer</small>&nbsp;
- &nbsp;
- &nbsp;
-                <input type="number" style="display: none"
-               step="any"               name="user_id"                data-endpoint="PUTapi-careers--career_id-"
-               value="16"
-               data-component="body">
-    <br>
-<p>The <code>id</code> of an existing record in the users table. Example: <code>16</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>title</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
                               name="title"                data-endpoint="PUTapi-careers--career_id-"
-               value="n"
+               value="b"
                data-component="body">
     <br>
-<p>Must not be greater than 255 characters. Example: <code>n</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>location</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
- &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="location"                data-endpoint="PUTapi-careers--career_id-"
-               value="g"
-               data-component="body">
-    <br>
-<p>Must not be greater than 255 characters. Example: <code>g</code></p>
+<p>Must not be greater than 255 characters. Example: <code>b</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>type</code></b>&nbsp;&nbsp;
@@ -4793,10 +5227,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="type"                data-endpoint="PUTapi-careers--career_id-"
-               value=" internship"
+               value="part-time"
                data-component="body">
     <br>
-<p>Example: <code>internship</code></p>
+<p>Example: <code>part-time</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>full-time</code></li> <li><code>part-time</code></li> <li><code>contract</code></li> <li><code> internship</code></li></ul>
         </div>
@@ -4813,62 +5247,16 @@ Must be one of:
 <p>Example: <code>Eius et animi quos velit et.</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>requirements</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
- &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="requirements"                data-endpoint="PUTapi-careers--career_id-"
-               value="architecto"
-               data-component="body">
-    <br>
-<p>Example: <code>architecto</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>salary</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
-<i>optional</i> &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="salary"                data-endpoint="PUTapi-careers--career_id-"
-               value="n"
-               data-component="body">
-    <br>
-<p>Must not be greater than 100 characters. Example: <code>n</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>is_active</code></b>&nbsp;&nbsp;
-<small>boolean</small>&nbsp;
- &nbsp;
- &nbsp;
-                <label data-endpoint="PUTapi-careers--career_id-" style="display: none">
-            <input type="radio" name="is_active"
-                   value="true"
-                   data-endpoint="PUTapi-careers--career_id-"
-                   data-component="body"             >
-            <code>true</code>
-        </label>
-        <label data-endpoint="PUTapi-careers--career_id-" style="display: none">
-            <input type="radio" name="is_active"
-                   value="false"
-                   data-endpoint="PUTapi-careers--career_id-"
-                   data-component="body"             >
-            <code>false</code>
-        </label>
-    <br>
-<p>Example: <code>true</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>application_deadline</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
 <i>optional</i> &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
                               name="application_deadline"                data-endpoint="PUTapi-careers--career_id-"
-               value="2025-12-17T07:46:32"
+               value="2025-12-30T07:42:42"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2025-12-17T07:46:32</code></p>
+<p>Must be a valid date. Example: <code>2025-12-30T07:42:42</code></p>
         </div>
         </form>
 
@@ -4891,15 +5279,13 @@ Must be one of:
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"user_id\": 16,
-    \"title\": \"n\",
-    \"location\": \"g\",
-    \"type\": \" internship\",
+    \"title\": \"b\",
+    \"location\": \"n\",
+    \"type\": \"part-time\",
     \"description\": \"Eius et animi quos velit et.\",
     \"requirements\": \"architecto\",
     \"salary\": \"n\",
-    \"is_active\": true,
-    \"application_deadline\": \"2025-12-17T07:46:32\"
+    \"application_deadline\": \"2025-12-30T07:42:42\"
 }"
 </code></pre></div>
 
@@ -4916,15 +5302,13 @@ const headers = {
 };
 
 let body = {
-    "user_id": 16,
-    "title": "n",
-    "location": "g",
-    "type": " internship",
+    "title": "b",
+    "location": "n",
+    "type": "part-time",
     "description": "Eius et animi quos velit et.",
     "requirements": "architecto",
     "salary": "n",
-    "is_active": true,
-    "application_deadline": "2025-12-17T07:46:32"
+    "application_deadline": "2025-12-30T07:42:42"
 };
 
 fetch(url, {
@@ -5035,28 +5419,16 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>user_id</code></b>&nbsp;&nbsp;
-<small>integer</small>&nbsp;
-<i>optional</i> &nbsp;
- &nbsp;
-                <input type="number" style="display: none"
-               step="any"               name="user_id"                data-endpoint="PATCHapi-careers--career_id-"
-               value="16"
-               data-component="body">
-    <br>
-<p>The <code>id</code> of an existing record in the users table. Example: <code>16</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>title</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
 <i>optional</i> &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
                               name="title"                data-endpoint="PATCHapi-careers--career_id-"
-               value="n"
+               value="b"
                data-component="body">
     <br>
-<p>Must not be greater than 255 characters. Example: <code>n</code></p>
+<p>Must not be greater than 255 characters. Example: <code>b</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>location</code></b>&nbsp;&nbsp;
@@ -5065,10 +5437,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="location"                data-endpoint="PATCHapi-careers--career_id-"
-               value="g"
+               value="n"
                data-component="body">
     <br>
-<p>Must not be greater than 255 characters. Example: <code>g</code></p>
+<p>Must not be greater than 255 characters. Example: <code>n</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>type</code></b>&nbsp;&nbsp;
@@ -5077,10 +5449,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="type"                data-endpoint="PATCHapi-careers--career_id-"
-               value=" internship"
+               value="part-time"
                data-component="body">
     <br>
-<p>Example: <code>internship</code></p>
+<p>Example: <code>part-time</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>full-time</code></li> <li><code>part-time</code></li> <li><code>contract</code></li> <li><code> internship</code></li></ul>
         </div>
@@ -5121,38 +5493,16 @@ Must be one of:
 <p>Must not be greater than 100 characters. Example: <code>n</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>is_active</code></b>&nbsp;&nbsp;
-<small>boolean</small>&nbsp;
-<i>optional</i> &nbsp;
- &nbsp;
-                <label data-endpoint="PATCHapi-careers--career_id-" style="display: none">
-            <input type="radio" name="is_active"
-                   value="true"
-                   data-endpoint="PATCHapi-careers--career_id-"
-                   data-component="body"             >
-            <code>true</code>
-        </label>
-        <label data-endpoint="PATCHapi-careers--career_id-" style="display: none">
-            <input type="radio" name="is_active"
-                   value="false"
-                   data-endpoint="PATCHapi-careers--career_id-"
-                   data-component="body"             >
-            <code>false</code>
-        </label>
-    <br>
-<p>Example: <code>true</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>application_deadline</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
 <i>optional</i> &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
                               name="application_deadline"                data-endpoint="PATCHapi-careers--career_id-"
-               value="2025-12-17T07:46:32"
+               value="2025-12-30T07:42:42"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2025-12-17T07:46:32</code></p>
+<p>Must be a valid date. Example: <code>2025-12-30T07:42:42</code></p>
         </div>
         </form>
 
@@ -5294,7 +5644,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                     </form>
 
-                    <h2 id="careers-management-jobs-DELETEapi-careers--career_id--destroy">get all deleted careers</h2>
+                    <h2 id="careers-management-jobs-DELETEapi-careers--career_id--destroy">Permanently delete a career</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
@@ -5854,23 +6204,23 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
     
 
-                                <h2 id="endpoints-GETapi-user">This route will return the authenticated user information.</h2>
+                                <h2 id="endpoints-GETapi-user-profile">This route will return the authenticated user information.</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
 </p>
 
-<p>The login end point only returns a token, so after logging in,
+<p>This will work for both users and admins
 make a call to this endpoint to get the user details/object
 then you can store both the token and user details in local storage or however you wish to.</p>
 
-<span id="example-requests-GETapi-user">
+<span id="example-requests-GETapi-user-profile">
 <blockquote>Example request:</blockquote>
 
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/user" \
+    --get "http://localhost:8000/api/user-profile" \
     --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -5878,7 +6228,7 @@ then you can store both the token and user details in local storage or however y
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/user"
+    "http://localhost:8000/api/user-profile"
 );
 
 const headers = {
@@ -5894,7 +6244,7 @@ fetch(url, {
 
 </span>
 
-<span id="example-responses-GETapi-user">
+<span id="example-responses-GETapi-user-profile">
             <blockquote>
             <p>Example response (401):</p>
         </blockquote>
@@ -5912,43 +6262,43 @@ vary: Origin
 }</code>
  </pre>
     </span>
-<span id="execution-results-GETapi-user" hidden>
+<span id="execution-results-GETapi-user-profile" hidden>
     <blockquote>Received response<span
-                id="execution-response-status-GETapi-user"></span>:
+                id="execution-response-status-GETapi-user-profile"></span>:
     </blockquote>
-    <pre class="json"><code id="execution-response-content-GETapi-user"
+    <pre class="json"><code id="execution-response-content-GETapi-user-profile"
       data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
 </span>
-<span id="execution-error-GETapi-user" hidden>
+<span id="execution-error-GETapi-user-profile" hidden>
     <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-GETapi-user">
+    <pre><code id="execution-error-message-GETapi-user-profile">
 
 Tip: Check that you&#039;re properly connected to the network.
 If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
 You can check the Dev Tools console for debugging information.</code></pre>
 </span>
-<form id="form-GETapi-user" data-method="GET"
-      data-path="api/user"
+<form id="form-GETapi-user-profile" data-method="GET"
+      data-path="api/user-profile"
       data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('GETapi-user', this);">
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-user-profile', this);">
     <h3>
         Request&nbsp;&nbsp;&nbsp;
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-GETapi-user"
-                    onclick="tryItOut('GETapi-user');">Try it out ⚡
+                    id="btn-tryout-GETapi-user-profile"
+                    onclick="tryItOut('GETapi-user-profile');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-GETapi-user"
-                    onclick="cancelTryOut('GETapi-user');" hidden>Cancel 🛑
+                    id="btn-canceltryout-GETapi-user-profile"
+                    onclick="cancelTryOut('GETapi-user-profile');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-GETapi-user"
+                    id="btn-executetryout-GETapi-user-profile"
                     data-initial-text="Send Request 💥"
                     data-loading-text="⏱ Sending..."
                     hidden>Send Request 💥
@@ -5956,7 +6306,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </h3>
             <p>
             <small class="badge badge-green">GET</small>
-            <b><code>api/user</code></b>
+            <b><code>api/user-profile</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
@@ -5965,7 +6315,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Authorization" class="auth-value"               data-endpoint="GETapi-user"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-user-profile"
                value="Bearer 6g43cv8PD1aE5beadkZfhV6"
                data-component="header">
     <br>
@@ -5977,7 +6327,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="GETapi-user"
+                              name="Content-Type"                data-endpoint="GETapi-user-profile"
                value="application/json"
                data-component="header">
     <br>
@@ -5989,7 +6339,150 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="GETapi-user"
+                              name="Accept"                data-endpoint="GETapi-user-profile"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        </form>
+
+                    <h2 id="endpoints-GETapi-agent-profile">This route will return the authenticated agent information.</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+<p>This will work for only agents
+make a call to this endpoint to get the agent details/object
+then you can store both the token and agent details in local storage or however you wish to.</p>
+
+<span id="example-requests-GETapi-agent-profile">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://localhost:8000/api/agent-profile" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/agent-profile"
+);
+
+const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-agent-profile">
+            <blockquote>
+            <p>Example response (401):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+vary: Origin
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Unauthenticated.&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-agent-profile" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-agent-profile"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-agent-profile"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-agent-profile" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-agent-profile">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-agent-profile" data-method="GET"
+      data-path="api/agent-profile"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-agent-profile', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-agent-profile"
+                    onclick="tryItOut('GETapi-agent-profile');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-agent-profile"
+                    onclick="cancelTryOut('GETapi-agent-profile');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-agent-profile"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/agent-profile</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-agent-profile"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-agent-profile"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-agent-profile"
                value="application/json"
                data-component="header">
     <br>
@@ -6056,7 +6549,7 @@ fetch(url, {
 
 <span id="example-responses-GETapi-properties">
             <blockquote>
-            <p>Example response (500):</p>
+            <p>Example response (200):</p>
         </blockquote>
                 <details class="annotation">
             <summary style="cursor: pointer;">
@@ -6068,7 +6561,337 @@ vary: Origin
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;Server Error&quot;
+    &quot;data&quot;: [
+        {
+            &quot;agentId&quot;: 61,
+            &quot;title&quot;: &quot;Luxury 4-Bedroom Duplex in Lekki Phase 1&quot;,
+            &quot;description&quot;: &quot;A beautifully finished 4-bedroom duplex with modern fittings, spacious living area, fully fitted kitchen, and ample parking space.&quot;,
+            &quot;price&quot;: &quot;250000000.00&quot;,
+            &quot;propertyType&quot;: &quot;house&quot;,
+            &quot;listingType&quot;: &quot;sale&quot;,
+            &quot;bedrooms&quot;: 4,
+            &quot;bathrooms&quot;: 5,
+            &quot;size&quot;: 421,
+            &quot;address&quot;: &quot;Plot 18, Admiralty Way, Lekki Phase 1&quot;,
+            &quot;area&quot;: &quot;Lekki Phase 1&quot;,
+            &quot;city&quot;: &quot;Lagos&quot;,
+            &quot;state&quot;: &quot;Lagos State&quot;,
+            &quot;status&quot;: &quot;available&quot;,
+            &quot;id&quot;: 61,
+            &quot;media&quot;: []
+        },
+        {
+            &quot;agentId&quot;: 41,
+            &quot;title&quot;: &quot;Ipsum aut amet sit corrupti.&quot;,
+            &quot;description&quot;: &quot;Voluptatem vero molestiae aut tempora eius. Error quo laudantium neque accusantium aut dolorem. Laudantium eaque molestias ipsum libero.&quot;,
+            &quot;price&quot;: &quot;13889304.75&quot;,
+            &quot;propertyType&quot;: &quot;penthouse&quot;,
+            &quot;listingType&quot;: &quot;rent&quot;,
+            &quot;bedrooms&quot;: 4,
+            &quot;bathrooms&quot;: 4,
+            &quot;size&quot;: 1630,
+            &quot;address&quot;: &quot;58513 Rolfson Locks&quot;,
+            &quot;area&quot;: &quot;quas&quot;,
+            &quot;city&quot;: &quot;Pearlineland&quot;,
+            &quot;state&quot;: &quot;Maine&quot;,
+            &quot;status&quot;: &quot;unavailable&quot;,
+            &quot;id&quot;: 41,
+            &quot;media&quot;: []
+        },
+        {
+            &quot;agentId&quot;: 42,
+            &quot;title&quot;: &quot;Eos quod sunt fugit recusandae.&quot;,
+            &quot;description&quot;: &quot;Dolor quod ratione voluptas quis. Minima ipsum ea et consectetur earum rem. Quidem quis harum consequuntur qui.&quot;,
+            &quot;price&quot;: &quot;5975677.45&quot;,
+            &quot;propertyType&quot;: &quot;penthouse&quot;,
+            &quot;listingType&quot;: &quot;sale&quot;,
+            &quot;bedrooms&quot;: 2,
+            &quot;bathrooms&quot;: 1,
+            &quot;size&quot;: 1987,
+            &quot;address&quot;: &quot;366 Runte Mountains&quot;,
+            &quot;area&quot;: &quot;repellendus&quot;,
+            &quot;city&quot;: &quot;Towneton&quot;,
+            &quot;state&quot;: &quot;New Mexico&quot;,
+            &quot;status&quot;: &quot;sold&quot;,
+            &quot;id&quot;: 42,
+            &quot;media&quot;: []
+        },
+        {
+            &quot;agentId&quot;: 43,
+            &quot;title&quot;: &quot;Veritatis commodi eligendi laborum quo quas.&quot;,
+            &quot;description&quot;: &quot;At quod aperiam suscipit suscipit. Ut nemo velit repudiandae voluptatem non. Tempora facere magnam pariatur ullam sequi voluptatibus laboriosam aut. Minima id qui laborum quia adipisci quibusdam.&quot;,
+            &quot;price&quot;: &quot;25717474.98&quot;,
+            &quot;propertyType&quot;: &quot;house&quot;,
+            &quot;listingType&quot;: &quot;sale&quot;,
+            &quot;bedrooms&quot;: 5,
+            &quot;bathrooms&quot;: 4,
+            &quot;size&quot;: 1025,
+            &quot;address&quot;: &quot;1435 Carlie Lane Apt. 057&quot;,
+            &quot;area&quot;: &quot;ex&quot;,
+            &quot;city&quot;: &quot;Jettiefort&quot;,
+            &quot;state&quot;: &quot;Wisconsin&quot;,
+            &quot;status&quot;: &quot;sold&quot;,
+            &quot;id&quot;: 43,
+            &quot;media&quot;: []
+        },
+        {
+            &quot;agentId&quot;: 44,
+            &quot;title&quot;: &quot;Beatae suscipit qui est ipsa excepturi.&quot;,
+            &quot;description&quot;: &quot;Dignissimos voluptatem voluptatem blanditiis necessitatibus. Recusandae corrupti et nihil impedit. Temporibus rem et et earum nemo.&quot;,
+            &quot;price&quot;: &quot;21563605.16&quot;,
+            &quot;propertyType&quot;: &quot;shortlet&quot;,
+            &quot;listingType&quot;: &quot;sale&quot;,
+            &quot;bedrooms&quot;: 6,
+            &quot;bathrooms&quot;: 2,
+            &quot;size&quot;: 2505,
+            &quot;address&quot;: &quot;64237 Koelpin Causeway Suite 958&quot;,
+            &quot;area&quot;: &quot;temporibus&quot;,
+            &quot;city&quot;: &quot;Lake Sam&quot;,
+            &quot;state&quot;: &quot;California&quot;,
+            &quot;status&quot;: &quot;sold&quot;,
+            &quot;id&quot;: 44,
+            &quot;media&quot;: []
+        },
+        {
+            &quot;agentId&quot;: 45,
+            &quot;title&quot;: &quot;Aut at consectetur.&quot;,
+            &quot;description&quot;: &quot;Alias placeat earum minima ex. Dolore vel voluptatem natus doloremque. Quisquam cupiditate aut modi sit. Et vero sed vel.&quot;,
+            &quot;price&quot;: &quot;24620392.06&quot;,
+            &quot;propertyType&quot;: &quot;land&quot;,
+            &quot;listingType&quot;: &quot;rent&quot;,
+            &quot;bedrooms&quot;: 6,
+            &quot;bathrooms&quot;: 4,
+            &quot;size&quot;: 1810,
+            &quot;address&quot;: &quot;21597 Paucek Centers&quot;,
+            &quot;area&quot;: &quot;laborum&quot;,
+            &quot;city&quot;: &quot;East German&quot;,
+            &quot;state&quot;: &quot;Delaware&quot;,
+            &quot;status&quot;: &quot;sold&quot;,
+            &quot;id&quot;: 45,
+            &quot;media&quot;: []
+        },
+        {
+            &quot;agentId&quot;: 46,
+            &quot;title&quot;: &quot;Aspernatur quasi totam velit alias inventore.&quot;,
+            &quot;description&quot;: &quot;Ut nisi rerum perspiciatis corporis repellat maiores. Quidem enim eos est fugit et. Magnam nihil et laudantium maxime ut expedita consequatur.&quot;,
+            &quot;price&quot;: &quot;45453991.15&quot;,
+            &quot;propertyType&quot;: &quot;commercial&quot;,
+            &quot;listingType&quot;: &quot;sale&quot;,
+            &quot;bedrooms&quot;: 2,
+            &quot;bathrooms&quot;: 1,
+            &quot;size&quot;: 1103,
+            &quot;address&quot;: &quot;8523 Larue Pines Suite 808&quot;,
+            &quot;area&quot;: &quot;aut&quot;,
+            &quot;city&quot;: &quot;North Lucianoton&quot;,
+            &quot;state&quot;: &quot;Missouri&quot;,
+            &quot;status&quot;: &quot;unavailable&quot;,
+            &quot;id&quot;: 46,
+            &quot;media&quot;: []
+        },
+        {
+            &quot;agentId&quot;: 47,
+            &quot;title&quot;: &quot;Iusto dolorem voluptate.&quot;,
+            &quot;description&quot;: &quot;Molestias fugiat eaque ab. Id non reiciendis et vero voluptas expedita. Enim quisquam aperiam voluptas ut aliquam.&quot;,
+            &quot;price&quot;: &quot;9923275.29&quot;,
+            &quot;propertyType&quot;: &quot;penthouse&quot;,
+            &quot;listingType&quot;: &quot;rent&quot;,
+            &quot;bedrooms&quot;: 5,
+            &quot;bathrooms&quot;: 4,
+            &quot;size&quot;: 1670,
+            &quot;address&quot;: &quot;285 Pagac Inlet Apt. 467&quot;,
+            &quot;area&quot;: &quot;tempora&quot;,
+            &quot;city&quot;: &quot;New Eliezer&quot;,
+            &quot;state&quot;: &quot;Maine&quot;,
+            &quot;status&quot;: &quot;unavailable&quot;,
+            &quot;id&quot;: 47,
+            &quot;media&quot;: []
+        },
+        {
+            &quot;agentId&quot;: 48,
+            &quot;title&quot;: &quot;Modi qui necessitatibus voluptatem culpa quaerat.&quot;,
+            &quot;description&quot;: &quot;Quo totam voluptate et adipisci nihil velit facilis quis. Rerum corporis nesciunt optio non in.&quot;,
+            &quot;price&quot;: &quot;36961979.80&quot;,
+            &quot;propertyType&quot;: &quot;shortlet&quot;,
+            &quot;listingType&quot;: &quot;sale&quot;,
+            &quot;bedrooms&quot;: 3,
+            &quot;bathrooms&quot;: 1,
+            &quot;size&quot;: 1209,
+            &quot;address&quot;: &quot;5718 O&#039;Keefe Expressway Suite 025&quot;,
+            &quot;area&quot;: &quot;voluptatem&quot;,
+            &quot;city&quot;: &quot;New Zachariah&quot;,
+            &quot;state&quot;: &quot;Illinois&quot;,
+            &quot;status&quot;: &quot;available&quot;,
+            &quot;id&quot;: 48,
+            &quot;media&quot;: []
+        },
+        {
+            &quot;agentId&quot;: 49,
+            &quot;title&quot;: &quot;Sunt quia provident minima.&quot;,
+            &quot;description&quot;: &quot;Corporis praesentium vero rerum laboriosam nam provident aut nam. Assumenda nobis dolore vel pariatur est.&quot;,
+            &quot;price&quot;: &quot;30468798.50&quot;,
+            &quot;propertyType&quot;: &quot;land&quot;,
+            &quot;listingType&quot;: &quot;rent&quot;,
+            &quot;bedrooms&quot;: 2,
+            &quot;bathrooms&quot;: 1,
+            &quot;size&quot;: 1238,
+            &quot;address&quot;: &quot;5465 Davis Corner Suite 134&quot;,
+            &quot;area&quot;: &quot;atque&quot;,
+            &quot;city&quot;: &quot;Davehaven&quot;,
+            &quot;state&quot;: &quot;Mississippi&quot;,
+            &quot;status&quot;: &quot;available&quot;,
+            &quot;id&quot;: 49,
+            &quot;media&quot;: []
+        },
+        {
+            &quot;agentId&quot;: 50,
+            &quot;title&quot;: &quot;Nulla accusamus pariatur corrupti cum.&quot;,
+            &quot;description&quot;: &quot;Nostrum delectus quasi sit et non maiores error. Sint qui et omnis magni quas vel architecto. Repellendus vitae iste placeat aut animi atque.&quot;,
+            &quot;price&quot;: &quot;15813591.18&quot;,
+            &quot;propertyType&quot;: &quot;apartment&quot;,
+            &quot;listingType&quot;: &quot;sale&quot;,
+            &quot;bedrooms&quot;: 5,
+            &quot;bathrooms&quot;: 1,
+            &quot;size&quot;: 772,
+            &quot;address&quot;: &quot;14190 Cecelia Brook&quot;,
+            &quot;area&quot;: &quot;voluptatibus&quot;,
+            &quot;city&quot;: &quot;McDermottside&quot;,
+            &quot;state&quot;: &quot;New Jersey&quot;,
+            &quot;status&quot;: &quot;unavailable&quot;,
+            &quot;id&quot;: 50,
+            &quot;media&quot;: []
+        },
+        {
+            &quot;agentId&quot;: 51,
+            &quot;title&quot;: &quot;Eligendi iste officiis inventore.&quot;,
+            &quot;description&quot;: &quot;Excepturi et ipsa et nisi cumque accusamus incidunt. Et quia maxime ut saepe. Nihil quo mollitia provident ea. Culpa debitis itaque temporibus at.&quot;,
+            &quot;price&quot;: &quot;24287579.99&quot;,
+            &quot;propertyType&quot;: &quot;land&quot;,
+            &quot;listingType&quot;: &quot;sale&quot;,
+            &quot;bedrooms&quot;: 4,
+            &quot;bathrooms&quot;: 2,
+            &quot;size&quot;: 1417,
+            &quot;address&quot;: &quot;1873 Jeramy Falls Apt. 566&quot;,
+            &quot;area&quot;: &quot;voluptatem&quot;,
+            &quot;city&quot;: &quot;North Sofiafurt&quot;,
+            &quot;state&quot;: &quot;Illinois&quot;,
+            &quot;status&quot;: &quot;unavailable&quot;,
+            &quot;id&quot;: 51,
+            &quot;media&quot;: []
+        },
+        {
+            &quot;agentId&quot;: 52,
+            &quot;title&quot;: &quot;Repellendus repellendus minima ut.&quot;,
+            &quot;description&quot;: &quot;A et totam voluptatem cumque quia quibusdam. Est dicta porro sint id provident et. Consequatur nulla et quae facilis sed dolorum.&quot;,
+            &quot;price&quot;: &quot;38068758.68&quot;,
+            &quot;propertyType&quot;: &quot;land&quot;,
+            &quot;listingType&quot;: &quot;rent&quot;,
+            &quot;bedrooms&quot;: 6,
+            &quot;bathrooms&quot;: 3,
+            &quot;size&quot;: 2540,
+            &quot;address&quot;: &quot;57500 Darion Canyon&quot;,
+            &quot;area&quot;: &quot;dolorem&quot;,
+            &quot;city&quot;: &quot;Elvaville&quot;,
+            &quot;state&quot;: &quot;New Jersey&quot;,
+            &quot;status&quot;: &quot;available&quot;,
+            &quot;id&quot;: 52,
+            &quot;media&quot;: []
+        },
+        {
+            &quot;agentId&quot;: 53,
+            &quot;title&quot;: &quot;Nulla maiores unde veritatis architecto autem.&quot;,
+            &quot;description&quot;: &quot;Unde repudiandae magnam qui at facere. Labore laboriosam sequi sint fuga odit repudiandae illum.&quot;,
+            &quot;price&quot;: &quot;27557186.52&quot;,
+            &quot;propertyType&quot;: &quot;shortlet&quot;,
+            &quot;listingType&quot;: &quot;rent&quot;,
+            &quot;bedrooms&quot;: 4,
+            &quot;bathrooms&quot;: 3,
+            &quot;size&quot;: 2627,
+            &quot;address&quot;: &quot;56889 Marvin Passage&quot;,
+            &quot;area&quot;: &quot;reprehenderit&quot;,
+            &quot;city&quot;: &quot;Dandreside&quot;,
+            &quot;state&quot;: &quot;Connecticut&quot;,
+            &quot;status&quot;: &quot;sold&quot;,
+            &quot;id&quot;: 53,
+            &quot;media&quot;: []
+        },
+        {
+            &quot;agentId&quot;: 54,
+            &quot;title&quot;: &quot;Aut voluptatibus corrupti.&quot;,
+            &quot;description&quot;: &quot;Corrupti molestias beatae sed quo sint et neque. Maiores beatae vel asperiores non numquam mollitia. Asperiores voluptas saepe harum autem cumque id incidunt et.&quot;,
+            &quot;price&quot;: &quot;45727861.82&quot;,
+            &quot;propertyType&quot;: &quot;penthouse&quot;,
+            &quot;listingType&quot;: &quot;sale&quot;,
+            &quot;bedrooms&quot;: 5,
+            &quot;bathrooms&quot;: 2,
+            &quot;size&quot;: 2687,
+            &quot;address&quot;: &quot;1428 Corkery Row&quot;,
+            &quot;area&quot;: &quot;neque&quot;,
+            &quot;city&quot;: &quot;Dickensport&quot;,
+            &quot;state&quot;: &quot;Massachusetts&quot;,
+            &quot;status&quot;: &quot;unavailable&quot;,
+            &quot;id&quot;: 54,
+            &quot;media&quot;: []
+        }
+    ],
+    &quot;links&quot;: {
+        &quot;first&quot;: &quot;http://localhost:8000/api/properties?sortBy=architecto&amp;sortDirection=architecto&amp;price=4326.41688&amp;city=architecto&amp;propertyType=architecto&amp;status=architecto&amp;listingType=architecto&amp;bedrooms=4326.41688&amp;page=1&quot;,
+        &quot;last&quot;: &quot;http://localhost:8000/api/properties?sortBy=architecto&amp;sortDirection=architecto&amp;price=4326.41688&amp;city=architecto&amp;propertyType=architecto&amp;status=architecto&amp;listingType=architecto&amp;bedrooms=4326.41688&amp;page=5&quot;,
+        &quot;prev&quot;: null,
+        &quot;next&quot;: &quot;http://localhost:8000/api/properties?sortBy=architecto&amp;sortDirection=architecto&amp;price=4326.41688&amp;city=architecto&amp;propertyType=architecto&amp;status=architecto&amp;listingType=architecto&amp;bedrooms=4326.41688&amp;page=2&quot;
+    },
+    &quot;meta&quot;: {
+        &quot;current_page&quot;: 1,
+        &quot;from&quot;: 1,
+        &quot;last_page&quot;: 5,
+        &quot;links&quot;: [
+            {
+                &quot;url&quot;: null,
+                &quot;label&quot;: &quot;&amp;laquo; Previous&quot;,
+                &quot;page&quot;: null,
+                &quot;active&quot;: false
+            },
+            {
+                &quot;url&quot;: &quot;http://localhost:8000/api/properties?sortBy=architecto&amp;sortDirection=architecto&amp;price=4326.41688&amp;city=architecto&amp;propertyType=architecto&amp;status=architecto&amp;listingType=architecto&amp;bedrooms=4326.41688&amp;page=1&quot;,
+                &quot;label&quot;: &quot;1&quot;,
+                &quot;page&quot;: 1,
+                &quot;active&quot;: true
+            },
+            {
+                &quot;url&quot;: &quot;http://localhost:8000/api/properties?sortBy=architecto&amp;sortDirection=architecto&amp;price=4326.41688&amp;city=architecto&amp;propertyType=architecto&amp;status=architecto&amp;listingType=architecto&amp;bedrooms=4326.41688&amp;page=2&quot;,
+                &quot;label&quot;: &quot;2&quot;,
+                &quot;page&quot;: 2,
+                &quot;active&quot;: false
+            },
+            {
+                &quot;url&quot;: &quot;http://localhost:8000/api/properties?sortBy=architecto&amp;sortDirection=architecto&amp;price=4326.41688&amp;city=architecto&amp;propertyType=architecto&amp;status=architecto&amp;listingType=architecto&amp;bedrooms=4326.41688&amp;page=3&quot;,
+                &quot;label&quot;: &quot;3&quot;,
+                &quot;page&quot;: 3,
+                &quot;active&quot;: false
+            },
+            {
+                &quot;url&quot;: &quot;http://localhost:8000/api/properties?sortBy=architecto&amp;sortDirection=architecto&amp;price=4326.41688&amp;city=architecto&amp;propertyType=architecto&amp;status=architecto&amp;listingType=architecto&amp;bedrooms=4326.41688&amp;page=4&quot;,
+                &quot;label&quot;: &quot;4&quot;,
+                &quot;page&quot;: 4,
+                &quot;active&quot;: false
+            },
+            {
+                &quot;url&quot;: &quot;http://localhost:8000/api/properties?sortBy=architecto&amp;sortDirection=architecto&amp;price=4326.41688&amp;city=architecto&amp;propertyType=architecto&amp;status=architecto&amp;listingType=architecto&amp;bedrooms=4326.41688&amp;page=5&quot;,
+                &quot;label&quot;: &quot;5&quot;,
+                &quot;page&quot;: 5,
+                &quot;active&quot;: false
+            },
+            {
+                &quot;url&quot;: &quot;http://localhost:8000/api/properties?sortBy=architecto&amp;sortDirection=architecto&amp;price=4326.41688&amp;city=architecto&amp;propertyType=architecto&amp;status=architecto&amp;listingType=architecto&amp;bedrooms=4326.41688&amp;page=2&quot;,
+                &quot;label&quot;: &quot;Next &amp;raquo;&quot;,
+                &quot;page&quot;: 2,
+                &quot;active&quot;: false
+            }
+        ],
+        &quot;path&quot;: &quot;http://localhost:8000/api/properties&quot;,
+        &quot;per_page&quot;: 15,
+        &quot;to&quot;: 15,
+        &quot;total&quot;: 61
+    }
 }</code>
  </pre>
     </span>
@@ -6320,7 +7143,8 @@ vary: Origin
             &quot;area&quot;: &quot;reprehenderit&quot;,
             &quot;city&quot;: &quot;Dandreside&quot;,
             &quot;state&quot;: &quot;Connecticut&quot;,
-            &quot;status&quot;: &quot;sold&quot;
+            &quot;status&quot;: &quot;sold&quot;,
+            &quot;id&quot;: 53
         }
     ],
     &quot;links&quot;: {
@@ -6533,6 +7357,7 @@ vary: Origin
         &quot;city&quot;: &quot;New Malika&quot;,
         &quot;state&quot;: &quot;South Carolina&quot;,
         &quot;status&quot;: &quot;sold&quot;,
+        &quot;id&quot;: 1,
         &quot;media&quot;: []
     }
 }</code>
@@ -6624,6 +7449,168 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                     </form>
 
+                                <h2 id="property-management-agent-property-management-get-videos-for-virtual-tour-this-endpoint-takes-the-property-id-as-a-parameter-then-it-fetches-only-the-videos-for-that-property">Agent property management
+Get Videos for Virtual Tour
+
+This endpoint takes the property id as a parameter
+Then it fetches only the videos for that property</h2>
+                                        <p>
+                    <p>These endpoints are available to all users</p>
+                </p>
+                                        <h2 id="property-management-GETapi-properties--property_id--virtual-tour">GET api/properties/{property_id}/virtual-tour</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-GETapi-properties--property_id--virtual-tour">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://localhost:8000/api/properties/1/virtual-tour" \
+    --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/properties/1/virtual-tour"
+);
+
+const headers = {
+    "Authorization": "Bearer 6g43cv8PD1aE5beadkZfhV6",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-properties--property_id--virtual-tour">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+vary: Origin
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;data&quot;: []
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-properties--property_id--virtual-tour" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-properties--property_id--virtual-tour"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-properties--property_id--virtual-tour"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-properties--property_id--virtual-tour" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-properties--property_id--virtual-tour">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-properties--property_id--virtual-tour" data-method="GET"
+      data-path="api/properties/{property_id}/virtual-tour"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-properties--property_id--virtual-tour', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-properties--property_id--virtual-tour"
+                    onclick="tryItOut('GETapi-properties--property_id--virtual-tour');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-properties--property_id--virtual-tour"
+                    onclick="cancelTryOut('GETapi-properties--property_id--virtual-tour');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-properties--property_id--virtual-tour"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/properties/{property_id}/virtual-tour</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-properties--property_id--virtual-tour"
+               value="Bearer 6g43cv8PD1aE5beadkZfhV6"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer 6g43cv8PD1aE5beadkZfhV6</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-properties--property_id--virtual-tour"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-properties--property_id--virtual-tour"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>property_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="property_id"                data-endpoint="GETapi-properties--property_id--virtual-tour"
+               value="1"
+               data-component="url">
+    <br>
+<p>The ID of the property. Example: <code>1</code></p>
+            </div>
+                    </form>
+
                                 <h2 id="property-management-agent-only-endpoints-endpoint-to-create-a-property-this-endpoint-lets-an-agent-create-a-property-this-endpoint-handles-only-property-creation-there-is-a-separate-endpoint-to-upload-media-for-properties-however-be-rest-assured-so-far-the-authenticated-agent-is-the-owner-of-the-property-the-media-will-be-linked-to-the-property">agent only endpoints
 Endpoint to create a property
 
@@ -6654,13 +7641,12 @@ the media will be linked to the property</h2>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"agent_id\": 16,
-    \"title\": \"n\",
+    \"title\": \"b\",
     \"description\": \"Eius et animi quos velit et.\",
     \"price\": 4326.41688,
-    \"property_type\": \"penthouse\",
+    \"property_type\": \"house\",
     \"listing_type\": \"rent\",
-    \"status\": \"sold\",
+    \"status\": \"available\",
     \"bedrooms\": 16,
     \"bathrooms\": 16,
     \"size\": 4326.41688,
@@ -6684,13 +7670,12 @@ const headers = {
 };
 
 let body = {
-    "agent_id": 16,
-    "title": "n",
+    "title": "b",
     "description": "Eius et animi quos velit et.",
     "price": 4326.41688,
-    "property_type": "penthouse",
+    "property_type": "house",
     "listing_type": "rent",
-    "status": "sold",
+    "status": "available",
     "bedrooms": 16,
     "bathrooms": 16,
     "size": 4326.41688,
@@ -6795,28 +7780,16 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                                 <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>agent_id</code></b>&nbsp;&nbsp;
-<small>integer</small>&nbsp;
- &nbsp;
- &nbsp;
-                <input type="number" style="display: none"
-               step="any"               name="agent_id"                data-endpoint="POSTapi-properties"
-               value="16"
-               data-component="body">
-    <br>
-<p>The <code>id</code> of an existing record in the agents table. Example: <code>16</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>title</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
                               name="title"                data-endpoint="POSTapi-properties"
-               value="n"
+               value="b"
                data-component="body">
     <br>
-<p>Must not be greater than 255 characters. Example: <code>n</code></p>
+<p>Must not be greater than 255 characters. Example: <code>b</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
@@ -6849,10 +7822,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="property_type"                data-endpoint="POSTapi-properties"
-               value="penthouse"
+               value="house"
                data-component="body">
     <br>
-<p>Example: <code>penthouse</code></p>
+<p>Example: <code>house</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>house</code></li> <li><code>apartment</code></li> <li><code>shortlet</code></li> <li><code>penthouse</code></li> <li><code>land</code></li> <li><code>commercial</code></li></ul>
         </div>
@@ -6877,10 +7850,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="status"                data-endpoint="POSTapi-properties"
-               value="sold"
+               value="available"
                data-component="body">
     <br>
-<p>Example: <code>sold</code></p>
+<p>Example: <code>available</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>available</code></li> <li><code>sold</code></li> <li><code>unavailable</code></li></ul>
         </div>
@@ -6996,7 +7969,7 @@ Then it takes a file input to be uploaded to cloudinary</h2>
     --header "Authorization: Bearer 6g43cv8PD1aE5beadkZfhV6" \
     --header "Content-Type: multipart/form-data" \
     --header "Accept: application/json" \
-    --form "file=@C:\Users\akore\AppData\Local\Temp\phpC8D2.tmp" </code></pre></div>
+    --form "files[]=@C:\Users\akore\AppData\Local\Temp\php57F1.tmp" </code></pre></div>
 
 
 <div class="javascript-example">
@@ -7011,7 +7984,7 @@ const headers = {
 };
 
 const body = new FormData();
-body.append('file', document.querySelector('input[name="file"]').files[0]);
+body.append('files[]', document.querySelector('input[name="files[]"]').files[0]);
 
 fetch(url, {
     method: "POST",
@@ -7121,16 +8094,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>file</code></b>&nbsp;&nbsp;
-<small>file</small>&nbsp;
+            <b style="line-height: 2;"><code>files</code></b>&nbsp;&nbsp;
+<small>file[]</small>&nbsp;
  &nbsp;
  &nbsp;
                 <input type="file" style="display: none"
-                              name="file"                data-endpoint="POSTapi-properties--property_id--upload-media"
-               value=""
+                              name="files[0]"                data-endpoint="POSTapi-properties--property_id--upload-media"
+               data-component="body">
+        <input type="file" style="display: none"
+               name="files[1]"                data-endpoint="POSTapi-properties--property_id--upload-media"
                data-component="body">
     <br>
-<p>Must be a file. Example: <code>C:\Users\akore\AppData\Local\Temp\phpC8D2.tmp</code></p>
+<p>Must be a file.</p>
         </div>
         </form>
 
@@ -7160,13 +8135,12 @@ This will work with either a put or patch request</h2>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"agent_id\": 16,
-    \"title\": \"n\",
+    \"title\": \"b\",
     \"description\": \"Eius et animi quos velit et.\",
     \"price\": 4326.41688,
-    \"property_type\": \"shortlet\",
+    \"property_type\": \"commercial\",
     \"listing_type\": \"rent\",
-    \"status\": \"available\",
+    \"status\": \"sold\",
     \"bedrooms\": 16,
     \"bathrooms\": 16,
     \"size\": 4326.41688,
@@ -7190,13 +8164,12 @@ const headers = {
 };
 
 let body = {
-    "agent_id": 16,
-    "title": "n",
+    "title": "b",
     "description": "Eius et animi quos velit et.",
     "price": 4326.41688,
-    "property_type": "shortlet",
+    "property_type": "commercial",
     "listing_type": "rent",
-    "status": "available",
+    "status": "sold",
     "bedrooms": 16,
     "bathrooms": 16,
     "size": 4326.41688,
@@ -7314,28 +8287,16 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>agent_id</code></b>&nbsp;&nbsp;
-<small>integer</small>&nbsp;
- &nbsp;
- &nbsp;
-                <input type="number" style="display: none"
-               step="any"               name="agent_id"                data-endpoint="PUTapi-properties--property_id-"
-               value="16"
-               data-component="body">
-    <br>
-<p>The <code>id</code> of an existing record in the agents table. Example: <code>16</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>title</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
                               name="title"                data-endpoint="PUTapi-properties--property_id-"
-               value="n"
+               value="b"
                data-component="body">
     <br>
-<p>Must not be greater than 255 characters. Example: <code>n</code></p>
+<p>Must not be greater than 255 characters. Example: <code>b</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
@@ -7368,10 +8329,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="property_type"                data-endpoint="PUTapi-properties--property_id-"
-               value="shortlet"
+               value="commercial"
                data-component="body">
     <br>
-<p>Example: <code>shortlet</code></p>
+<p>Example: <code>commercial</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>house</code></li> <li><code>apartment</code></li> <li><code>shortlet</code></li> <li><code>penthouse</code></li> <li><code>land</code></li> <li><code>commercial</code></li></ul>
         </div>
@@ -7396,10 +8357,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="status"                data-endpoint="PUTapi-properties--property_id-"
-               value="available"
+               value="sold"
                data-component="body">
     <br>
-<p>Example: <code>available</code></p>
+<p>Example: <code>sold</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>available</code></li> <li><code>sold</code></li> <li><code>unavailable</code></li></ul>
         </div>
@@ -7508,13 +8469,12 @@ Must be one of:
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"agent_id\": 16,
-    \"title\": \"n\",
+    \"title\": \"b\",
     \"description\": \"Eius et animi quos velit et.\",
     \"price\": 4326.41688,
-    \"property_type\": \"commercial\",
+    \"property_type\": \"penthouse\",
     \"listing_type\": \"sale\",
-    \"status\": \"available\",
+    \"status\": \"sold\",
     \"bedrooms\": 16,
     \"bathrooms\": 16,
     \"size\": 4326.41688,
@@ -7537,13 +8497,12 @@ const headers = {
 };
 
 let body = {
-    "agent_id": 16,
-    "title": "n",
+    "title": "b",
     "description": "Eius et animi quos velit et.",
     "price": 4326.41688,
-    "property_type": "commercial",
+    "property_type": "penthouse",
     "listing_type": "sale",
-    "status": "available",
+    "status": "sold",
     "bedrooms": 16,
     "bathrooms": 16,
     "size": 4326.41688,
@@ -7660,28 +8619,16 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>agent_id</code></b>&nbsp;&nbsp;
-<small>integer</small>&nbsp;
-<i>optional</i> &nbsp;
- &nbsp;
-                <input type="number" style="display: none"
-               step="any"               name="agent_id"                data-endpoint="PATCHapi-properties--property_id-"
-               value="16"
-               data-component="body">
-    <br>
-<p>The <code>id</code> of an existing record in the agents table. Example: <code>16</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>title</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
 <i>optional</i> &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
                               name="title"                data-endpoint="PATCHapi-properties--property_id-"
-               value="n"
+               value="b"
                data-component="body">
     <br>
-<p>Must not be greater than 255 characters. Example: <code>n</code></p>
+<p>Must not be greater than 255 characters. Example: <code>b</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
@@ -7714,10 +8661,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="property_type"                data-endpoint="PATCHapi-properties--property_id-"
-               value="commercial"
+               value="penthouse"
                data-component="body">
     <br>
-<p>Example: <code>commercial</code></p>
+<p>Example: <code>penthouse</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>house</code></li> <li><code>apartment</code></li> <li><code>shortlet</code></li> <li><code>penthouse</code></li> <li><code>land</code></li> <li><code>commercial</code></li></ul>
         </div>
@@ -7742,10 +8689,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="status"                data-endpoint="PATCHapi-properties--property_id-"
-               value="available"
+               value="sold"
                data-component="body">
     <br>
-<p>Example: <code>available</code></p>
+<p>Example: <code>sold</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>available</code></li> <li><code>sold</code></li> <li><code>unavailable</code></li></ul>
         </div>
@@ -8171,7 +9118,7 @@ if you want, I can add in an endpoint for the agent to get only inquiries with a
     \"name\": \"n\",
     \"email\": \"ashly64@example.com\",
     \"phone_number\": \"v\",
-    \"appointment_date\": \"2025-12-17T07:46:32\",
+    \"appointment_date\": \"2025-12-30T07:42:41\",
     \"description\": \"Eius et animi quos velit et.\"
 }"
 </code></pre></div>
@@ -8194,7 +9141,7 @@ let body = {
     "name": "n",
     "email": "ashly64@example.com",
     "phone_number": "v",
-    "appointment_date": "2025-12-17T07:46:32",
+    "appointment_date": "2025-12-30T07:42:41",
     "description": "Eius et animi quos velit et."
 };
 
@@ -8372,10 +9319,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="appointment_date"                data-endpoint="POSTapi-inquiries--property_id-"
-               value="2025-12-17T07:46:32"
+               value="2025-12-30T07:42:41"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2025-12-17T07:46:32</code></p>
+<p>Must be a valid date. Example: <code>2025-12-30T07:42:41</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
@@ -8852,7 +9799,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"name\": \"n\",
     \"email\": \"ashly64@example.com\",
     \"phone_number\": \"v\",
-    \"appointment_date\": \"2025-12-17T07:46:33\",
+    \"appointment_date\": \"2025-12-30T07:42:42\",
     \"description\": \"Eius et animi quos velit et.\"
 }"
 </code></pre></div>
@@ -8875,7 +9822,7 @@ let body = {
     "name": "n",
     "email": "ashly64@example.com",
     "phone_number": "v",
-    "appointment_date": "2025-12-17T07:46:33",
+    "appointment_date": "2025-12-30T07:42:42",
     "description": "Eius et animi quos velit et."
 };
 
@@ -9053,10 +10000,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="appointment_date"                data-endpoint="PUTapi-inquiries--inquiry_id-"
-               value="2025-12-17T07:46:33"
+               value="2025-12-30T07:42:42"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2025-12-17T07:46:33</code></p>
+<p>Must be a valid date. Example: <code>2025-12-30T07:42:42</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
@@ -9096,7 +10043,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"name\": \"n\",
     \"email\": \"ashly64@example.com\",
     \"phone_number\": \"v\",
-    \"appointment_date\": \"2025-12-17T07:46:33\",
+    \"appointment_date\": \"2025-12-30T07:42:42\",
     \"description\": \"Eius et animi quos velit et.\"
 }"
 </code></pre></div>
@@ -9119,7 +10066,7 @@ let body = {
     "name": "n",
     "email": "ashly64@example.com",
     "phone_number": "v",
-    "appointment_date": "2025-12-17T07:46:33",
+    "appointment_date": "2025-12-30T07:42:42",
     "description": "Eius et animi quos velit et."
 };
 
@@ -9297,10 +10244,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="appointment_date"                data-endpoint="PATCHapi-inquiries--inquiry_id-"
-               value="2025-12-17T07:46:33"
+               value="2025-12-30T07:42:42"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2025-12-17T07:46:33</code></p>
+<p>Must be a valid date. Example: <code>2025-12-30T07:42:42</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;

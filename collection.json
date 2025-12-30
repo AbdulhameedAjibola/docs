@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "Laravel API Documentation",
-        "_postman_id": "f83d4a94-7949-438d-8060-ca551ca4deb3",
+        "_postman_id": "1300f39c-2f4c-4c05-9bfa-c71ec585f6f2",
         "description": "",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -112,6 +112,51 @@
             "name": "Agent Management",
             "description": "\nAPIs for managing Everything concerning agents\n\nright now i have boken them into subgroups, i.e for admins, for agents etc\nit contains the following endpoints:\n- Get all agents and their properties\n- Get one agent\n- Create Agent\n- Update Agent\n- Delete Agent\n- Start Agent Verification\n- Verify Agent\n- Upload Agent Verification Document\n- Get Agent Properties\n- Get Unverified Agents\n- Get Verified Agents\n- Get Rejected Agents",
             "item": [
+                {
+                    "name": "Agent Dashboard Endpoint",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/agent\/dashboard",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/agent\/dashboard"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "this is an endpoint for the agent to get their dashboard data\ncurrently it returns the number of properties, properties with inquiries, and total inquiries"
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "vary",
+                                    "value": "Origin"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
                 {
                     "name": "Start the agent verification process",
                     "request": {
@@ -237,19 +282,19 @@
                             ]
                         },
                         {
-                            "name": "GET api\/agents\/{agent_id}\/my-properties",
+                            "name": "GET api\/agents\/{agent}\/my-properties",
                             "request": {
                                 "url": {
                                     "host": "{{baseUrl}}",
-                                    "path": "api\/agents\/:agent_id\/my-properties",
+                                    "path": "api\/agents\/:agent\/my-properties",
                                     "query": [],
-                                    "raw": "{{baseUrl}}\/api\/agents\/:agent_id\/my-properties",
+                                    "raw": "{{baseUrl}}\/api\/agents\/:agent\/my-properties",
                                     "variable": [
                                         {
-                                            "id": "agent_id",
-                                            "key": "agent_id",
+                                            "id": "agent",
+                                            "key": "agent",
                                             "value": "1",
-                                            "description": "The ID of the agent."
+                                            "description": "The agent."
                                         }
                                     ]
                                 },
@@ -290,13 +335,13 @@
                             ]
                         },
                         {
-                            "name": "GET api\/agents",
+                            "name": "GET api\/admin\/agents",
                             "request": {
                                 "url": {
                                     "host": "{{baseUrl}}",
-                                    "path": "api\/agents",
+                                    "path": "api\/admin\/agents",
                                     "query": [],
-                                    "raw": "{{baseUrl}}\/api\/agents"
+                                    "raw": "{{baseUrl}}\/api\/admin\/agents"
                                 },
                                 "method": "GET",
                                 "header": [
@@ -390,17 +435,17 @@
                     ]
                 },
                 {
-                    "name": "Admin Agent Management\n\nthis is an endpoint to get all unverified agents",
+                    "name": "Admin Agent Management\n\nthis endpoint is basically a dashboard for the admin\nit returns the total number of agents, properties, inquiries, and users",
                     "description": "",
                     "item": [
                         {
-                            "name": "GET api\/agents\/unverified",
+                            "name": "GET api\/admin\/dashboard",
                             "request": {
                                 "url": {
                                     "host": "{{baseUrl}}",
-                                    "path": "api\/agents\/unverified",
+                                    "path": "api\/admin\/dashboard",
                                     "query": [],
-                                    "raw": "{{baseUrl}}\/api\/agents\/unverified"
+                                    "raw": "{{baseUrl}}\/api\/admin\/dashboard"
                                 },
                                 "method": "GET",
                                 "header": [
@@ -432,8 +477,59 @@
                                             "value": "Origin"
                                         }
                                     ],
-                                    "code": 404,
-                                    "body": "{\n    \"message\": \"No query results for model [App\\\\Models\\\\Agent] unverified\"\n}",
+                                    "code": 403,
+                                    "body": "{\n    \"message\": \"Admin access only.\"\n}",
+                                    "name": ""
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "Admin Agent Management\n\nthis is an endpoint to get all unverified agents",
+                    "description": "",
+                    "item": [
+                        {
+                            "name": "GET api\/admin\/agents\/unverified",
+                            "request": {
+                                "url": {
+                                    "host": "{{baseUrl}}",
+                                    "path": "api\/admin\/agents\/unverified",
+                                    "query": [],
+                                    "raw": "{{baseUrl}}\/api\/admin\/agents\/unverified"
+                                },
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application\/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application\/json"
+                                    }
+                                ],
+                                "body": null,
+                                "description": ""
+                            },
+                            "response": [
+                                {
+                                    "header": [
+                                        {
+                                            "key": "cache-control",
+                                            "value": "no-cache, private"
+                                        },
+                                        {
+                                            "key": "content-type",
+                                            "value": "application\/json"
+                                        },
+                                        {
+                                            "key": "vary",
+                                            "value": "Origin"
+                                        }
+                                    ],
+                                    "code": 403,
+                                    "body": "{\n    \"message\": \"Admin access only.\"\n}",
                                     "name": ""
                                 }
                             ]
@@ -445,13 +541,13 @@
                     "description": "",
                     "item": [
                         {
-                            "name": "GET api\/agents\/verified",
+                            "name": "GET api\/admin\/agents\/verified",
                             "request": {
                                 "url": {
                                     "host": "{{baseUrl}}",
-                                    "path": "api\/agents\/verified",
+                                    "path": "api\/admin\/agents\/verified",
                                     "query": [],
-                                    "raw": "{{baseUrl}}\/api\/agents\/verified"
+                                    "raw": "{{baseUrl}}\/api\/admin\/agents\/verified"
                                 },
                                 "method": "GET",
                                 "header": [
@@ -483,8 +579,8 @@
                                             "value": "Origin"
                                         }
                                     ],
-                                    "code": 404,
-                                    "body": "{\n    \"message\": \"No query results for model [App\\\\Models\\\\Agent] verified\"\n}",
+                                    "code": 403,
+                                    "body": "{\n    \"message\": \"Admin access only.\"\n}",
                                     "name": ""
                                 }
                             ]
@@ -496,13 +592,13 @@
                     "description": "",
                     "item": [
                         {
-                            "name": "GET api\/agents\/rejected",
+                            "name": "GET api\/admin\/agents\/rejected",
                             "request": {
                                 "url": {
                                     "host": "{{baseUrl}}",
-                                    "path": "api\/agents\/rejected",
+                                    "path": "api\/admin\/agents\/rejected",
                                     "query": [],
-                                    "raw": "{{baseUrl}}\/api\/agents\/rejected"
+                                    "raw": "{{baseUrl}}\/api\/admin\/agents\/rejected"
                                 },
                                 "method": "GET",
                                 "header": [
@@ -534,8 +630,8 @@
                                             "value": "Origin"
                                         }
                                     ],
-                                    "code": 404,
-                                    "body": "{\n    \"message\": \"No query results for model [App\\\\Models\\\\Agent] rejected\"\n}",
+                                    "code": 403,
+                                    "body": "{\n    \"message\": \"Admin access only.\"\n}",
                                     "name": ""
                                 }
                             ]
@@ -547,13 +643,13 @@
                     "description": "",
                     "item": [
                         {
-                            "name": "POST api\/agents\/verify-agent\/{agent_id}",
+                            "name": "POST api\/admin\/agents\/verify-agent\/{agent_id}",
                             "request": {
                                 "url": {
                                     "host": "{{baseUrl}}",
-                                    "path": "api\/agents\/verify-agent\/:agent_id",
+                                    "path": "api\/admin\/agents\/verify-agent\/:agent_id",
                                     "query": [],
-                                    "raw": "{{baseUrl}}\/api\/agents\/verify-agent\/:agent_id",
+                                    "raw": "{{baseUrl}}\/api\/admin\/agents\/verify-agent\/:agent_id",
                                     "variable": [
                                         {
                                             "id": "agent_id",
@@ -586,13 +682,13 @@
                     "description": "",
                     "item": [
                         {
-                            "name": "GET api\/agents\/agent-with-properties",
+                            "name": "GET api\/admin\/agents\/agent-with-properties",
                             "request": {
                                 "url": {
                                     "host": "{{baseUrl}}",
-                                    "path": "api\/agents\/agent-with-properties",
+                                    "path": "api\/admin\/agents\/agent-with-properties",
                                     "query": [],
-                                    "raw": "{{baseUrl}}\/api\/agents\/agent-with-properties"
+                                    "raw": "{{baseUrl}}\/api\/admin\/agents\/agent-with-properties"
                                 },
                                 "method": "GET",
                                 "header": [
@@ -624,8 +720,8 @@
                                             "value": "Origin"
                                         }
                                     ],
-                                    "code": 404,
-                                    "body": "{\n    \"message\": \"No query results for model [App\\\\Models\\\\Agent] agent-with-properties\"\n}",
+                                    "code": 403,
+                                    "body": "{\n    \"message\": \"Admin access only.\"\n}",
                                     "name": ""
                                 }
                             ]
@@ -892,7 +988,7 @@
                                 }
                             ],
                             "code": 200,
-                            "body": "{\"data\":[{\"userId\":1,\"title\":\"Valve Repairer OR Regulator Repairer\",\"location\":\"Rolfsonside\",\"type\":\"full-time\",\"description\":\"Ratione et illum minus commodi expedita excepturi eligendi. Enim enim et laudantium officiis cumque. Quod autem occaecati voluptas asperiores aperiam necessitatibus suscipit vel. Voluptates rem veniam cum corporis ipsa.\",\"requirements\":\"Culpa dolor et et eligendi qui molestias qui. Dolore vero quisquam saepe doloremque dolor vel. Sed aperiam illum facilis perferendis minus perferendis voluptatem.\",\"salary\":\"457445 NGN\",\"applicationDeadline\":\"1997-11-26\"},{\"userId\":1,\"title\":\"Food Servers\",\"location\":\"O'Keefeview\",\"type\":\"part-time\",\"description\":\"Vitae eligendi aut quo ea. Quod et enim aspernatur. Architecto ipsam consequatur et. Ut tenetur ullam expedita.\",\"requirements\":\"Debitis quia quo tempora labore in molestiae et. Enim accusamus perspiciatis qui voluptates sapiente ut et. Et et qui quo tenetur.\",\"salary\":\"280829 NGN\",\"applicationDeadline\":null},{\"userId\":1,\"title\":\"Surveying Technician\",\"location\":\"Raeport\",\"type\":\"part-time\",\"description\":\"Quas laboriosam ut quis error. Ratione impedit labore omnis. Aut dolor sit tenetur nemo.\",\"requirements\":\"Quibusdam explicabo ullam iusto optio non numquam ut. Voluptate voluptatem molestias dignissimos. Pariatur vero ab officia alias debitis explicabo doloremque sunt.\",\"salary\":\"110468 NGN\",\"applicationDeadline\":\"1977-11-11\"},{\"userId\":1,\"title\":\"Postsecondary Education Administrators\",\"location\":\"East Laura\",\"type\":\"internship\",\"description\":\"Fuga ea blanditiis quo. Rerum aperiam doloribus impedit ad ea. Consequuntur voluptatum sed voluptas error et. Et neque voluptatem non sit adipisci commodi voluptatum.\",\"requirements\":\"Hic et minus pariatur in quam perspiciatis illum quia. Voluptate voluptas ut distinctio hic veritatis.\",\"salary\":\"281494 NGN\",\"applicationDeadline\":\"1976-06-16\"},{\"userId\":1,\"title\":\"Anthropologist OR Archeologist\",\"location\":\"New Ferne\",\"type\":\"full-time\",\"description\":\"Sint ullam nemo numquam fugit dolorum ut. Qui quaerat officiis porro sapiente recusandae quibusdam quos.\",\"requirements\":\"Fugiat pariatur commodi architecto nobis beatae. Aut hic est repellat a iure enim. Laudantium aut voluptas ab consequuntur voluptas necessitatibus culpa. Sed libero aut rem.\",\"salary\":\"364841 NGN\",\"applicationDeadline\":null},{\"userId\":2,\"title\":\"Marketing Manager\",\"location\":\"New Summermouth\",\"type\":\"full-time\",\"description\":\"Et quaerat earum quia officiis aperiam ratione. Velit nesciunt nisi impedit libero dolor ut aspernatur. Dolor rem repellat enim.\",\"requirements\":\"Aut illo error provident quas non. Ullam alias modi eos nostrum. Sapiente aliquam sit adipisci cum quia qui.\",\"salary\":\"208561 NGN\",\"applicationDeadline\":\"2013-11-21\"},{\"userId\":2,\"title\":\"Radio Operator\",\"location\":\"East Rickie\",\"type\":\"internship\",\"description\":\"Mollitia similique quis quis est voluptatem. Esse accusantium exercitationem praesentium asperiores. Et facere reiciendis facere repellendus totam asperiores architecto.\",\"requirements\":\"Voluptatem voluptate et laudantium aut doloribus temporibus et. Soluta delectus nobis esse rerum iusto harum. Molestias voluptatem eveniet ab aut ut minima distinctio. Praesentium maxime nemo ratione voluptates libero accusantium. Facilis dolorum quod est maiores hic impedit error.\",\"salary\":\"445507 NGN\",\"applicationDeadline\":\"2011-03-06\"},{\"userId\":2,\"title\":\"Heavy Equipment Mechanic\",\"location\":\"Mohrview\",\"type\":\"contract\",\"description\":\"Dolores labore tempore nihil quia. Consequatur dolore consequatur tempora harum qui. Molestias nihil et expedita velit repellendus nesciunt excepturi. Quibusdam culpa commodi sapiente amet voluptate dolores.\",\"requirements\":\"Laborum eos corporis et non ad possimus. Dolores omnis suscipit sit rerum quis. Unde accusantium consequuntur voluptate.\",\"salary\":\"312062 NGN\",\"applicationDeadline\":\"1982-04-01\"},{\"userId\":2,\"title\":\"Legislator\",\"location\":\"Clarabelletown\",\"type\":\"contract\",\"description\":\"Reprehenderit iure id eaque laboriosam autem. Repudiandae et expedita ullam. Dolorum ut velit quo voluptas maxime et.\",\"requirements\":\"Aut consequatur aut quae itaque accusamus perferendis voluptatem. Et nesciunt qui soluta. Non tempore voluptatem id quae dolores autem dolores delectus.\",\"salary\":\"365879 NGN\",\"applicationDeadline\":\"1993-09-16\"},{\"userId\":2,\"title\":\"Concierge\",\"location\":\"Fayville\",\"type\":\"internship\",\"description\":\"Consequatur architecto earum blanditiis rerum quibusdam veritatis. Dolorem illum et sed ad esse. Exercitationem vel non ut non doloremque est voluptas.\",\"requirements\":\"Necessitatibus omnis in officiis aut corrupti neque. Dolor nihil repellendus vel et ab. Possimus hic recusandae non placeat voluptas est alias.\",\"salary\":\"495976 NGN\",\"applicationDeadline\":null},{\"userId\":3,\"title\":\"Vice President Of Marketing\",\"location\":\"Ilenetown\",\"type\":\"contract\",\"description\":\"Ullam a explicabo necessitatibus repellendus. Repellendus sit laborum deserunt voluptatum sit. Animi ducimus rem ratione sed velit quam quae.\",\"requirements\":\"Et sint voluptas vel sunt ex. Voluptas animi quo omnis odio. Eaque suscipit repudiandae quos laborum pariatur illum ab eveniet.\",\"salary\":\"168256 NGN\",\"applicationDeadline\":null},{\"userId\":3,\"title\":\"Civil Engineering Technician\",\"location\":\"West Theresia\",\"type\":\"internship\",\"description\":\"Veniam aut aut pariatur qui. Quo voluptatum perferendis in ut.\",\"requirements\":\"Quisquam fuga in cumque non dignissimos. Esse fugit est tempore et suscipit saepe accusamus et. Eum eius dolores quas architecto error nihil. A ullam illo corrupti sed.\",\"salary\":\"84993 NGN\",\"applicationDeadline\":null},{\"userId\":3,\"title\":\"Atmospheric and Space Scientist\",\"location\":\"Nehashire\",\"type\":\"full-time\",\"description\":\"Ducimus in occaecati quia ut. Rem sequi eaque perspiciatis illo iste et quidem. Perspiciatis ut ipsam fugit ducimus aut architecto. Aut asperiores sint delectus sit.\",\"requirements\":\"Maxime error in libero iste qui ea. Sit quod ea rerum eligendi. Non sed velit et rem illum quia omnis.\",\"salary\":\"218325 NGN\",\"applicationDeadline\":null},{\"userId\":3,\"title\":\"Precision Printing Worker\",\"location\":\"Georgehaven\",\"type\":\"full-time\",\"description\":\"Placeat ad eaque et numquam illum. Possimus et maiores nihil rerum. Rerum impedit qui voluptas sapiente et maiores necessitatibus. Cum ut quasi consequatur ea molestiae nihil ipsam quos. Et vel nulla eveniet et ut.\",\"requirements\":\"Perspiciatis facere et numquam saepe dolorum illo aliquid molestiae. Et dignissimos et quos architecto accusantium. Vel laboriosam pariatur nostrum occaecati omnis.\",\"salary\":\"305068 NGN\",\"applicationDeadline\":null},{\"userId\":3,\"title\":\"Warehouse\",\"location\":\"Port Cydney\",\"type\":\"part-time\",\"description\":\"Molestiae harum molestiae delectus vel id aperiam. Dolorem sequi architecto deleniti necessitatibus. Autem corporis omnis sed error magnam et enim. Nisi quos sunt ut ut modi incidunt dolore quam.\",\"requirements\":\"Iusto molestias odio voluptas odio reiciendis perferendis perferendis. Ad iste quo laborum natus assumenda. Perspiciatis suscipit eos et.\",\"salary\":\"433318 NGN\",\"applicationDeadline\":null}],\"links\":{\"first\":\"http:\\\/\\\/localhost:8000\\\/api\\\/careers?page=1\",\"last\":\"http:\\\/\\\/localhost:8000\\\/api\\\/careers?page=2\",\"prev\":null,\"next\":\"http:\\\/\\\/localhost:8000\\\/api\\\/careers?page=2\"},\"meta\":{\"current_page\":1,\"from\":1,\"last_page\":2,\"links\":[{\"url\":null,\"label\":\"&laquo; Previous\",\"page\":null,\"active\":false},{\"url\":\"http:\\\/\\\/localhost:8000\\\/api\\\/careers?page=1\",\"label\":\"1\",\"page\":1,\"active\":true},{\"url\":\"http:\\\/\\\/localhost:8000\\\/api\\\/careers?page=2\",\"label\":\"2\",\"page\":2,\"active\":false},{\"url\":\"http:\\\/\\\/localhost:8000\\\/api\\\/careers?page=2\",\"label\":\"Next &raquo;\",\"page\":2,\"active\":false}],\"path\":\"http:\\\/\\\/localhost:8000\\\/api\\\/careers\",\"per_page\":15,\"to\":15,\"total\":25}}",
+                            "body": "{\"data\":[{\"userId\":1,\"id\":1,\"title\":\"Valve Repairer OR Regulator Repairer\",\"location\":\"Rolfsonside\",\"type\":\"full-time\",\"description\":\"Ratione et illum minus commodi expedita excepturi eligendi. Enim enim et laudantium officiis cumque. Quod autem occaecati voluptas asperiores aperiam necessitatibus suscipit vel. Voluptates rem veniam cum corporis ipsa.\",\"requirements\":\"Culpa dolor et et eligendi qui molestias qui. Dolore vero quisquam saepe doloremque dolor vel. Sed aperiam illum facilis perferendis minus perferendis voluptatem.\",\"salary\":\"457445 NGN\",\"applicationDeadline\":\"1997-11-26\"},{\"userId\":1,\"id\":2,\"title\":\"Food Servers\",\"location\":\"O'Keefeview\",\"type\":\"part-time\",\"description\":\"Vitae eligendi aut quo ea. Quod et enim aspernatur. Architecto ipsam consequatur et. Ut tenetur ullam expedita.\",\"requirements\":\"Debitis quia quo tempora labore in molestiae et. Enim accusamus perspiciatis qui voluptates sapiente ut et. Et et qui quo tenetur.\",\"salary\":\"280829 NGN\",\"applicationDeadline\":null},{\"userId\":1,\"id\":3,\"title\":\"Surveying Technician\",\"location\":\"Raeport\",\"type\":\"part-time\",\"description\":\"Quas laboriosam ut quis error. Ratione impedit labore omnis. Aut dolor sit tenetur nemo.\",\"requirements\":\"Quibusdam explicabo ullam iusto optio non numquam ut. Voluptate voluptatem molestias dignissimos. Pariatur vero ab officia alias debitis explicabo doloremque sunt.\",\"salary\":\"110468 NGN\",\"applicationDeadline\":\"1977-11-11\"},{\"userId\":1,\"id\":4,\"title\":\"Postsecondary Education Administrators\",\"location\":\"East Laura\",\"type\":\"internship\",\"description\":\"Fuga ea blanditiis quo. Rerum aperiam doloribus impedit ad ea. Consequuntur voluptatum sed voluptas error et. Et neque voluptatem non sit adipisci commodi voluptatum.\",\"requirements\":\"Hic et minus pariatur in quam perspiciatis illum quia. Voluptate voluptas ut distinctio hic veritatis.\",\"salary\":\"281494 NGN\",\"applicationDeadline\":\"1976-06-16\"},{\"userId\":1,\"id\":5,\"title\":\"Anthropologist OR Archeologist\",\"location\":\"New Ferne\",\"type\":\"full-time\",\"description\":\"Sint ullam nemo numquam fugit dolorum ut. Qui quaerat officiis porro sapiente recusandae quibusdam quos.\",\"requirements\":\"Fugiat pariatur commodi architecto nobis beatae. Aut hic est repellat a iure enim. Laudantium aut voluptas ab consequuntur voluptas necessitatibus culpa. Sed libero aut rem.\",\"salary\":\"364841 NGN\",\"applicationDeadline\":null},{\"userId\":2,\"id\":6,\"title\":\"Marketing Manager\",\"location\":\"New Summermouth\",\"type\":\"full-time\",\"description\":\"Et quaerat earum quia officiis aperiam ratione. Velit nesciunt nisi impedit libero dolor ut aspernatur. Dolor rem repellat enim.\",\"requirements\":\"Aut illo error provident quas non. Ullam alias modi eos nostrum. Sapiente aliquam sit adipisci cum quia qui.\",\"salary\":\"208561 NGN\",\"applicationDeadline\":\"2013-11-21\"},{\"userId\":2,\"id\":7,\"title\":\"Radio Operator\",\"location\":\"East Rickie\",\"type\":\"internship\",\"description\":\"Mollitia similique quis quis est voluptatem. Esse accusantium exercitationem praesentium asperiores. Et facere reiciendis facere repellendus totam asperiores architecto.\",\"requirements\":\"Voluptatem voluptate et laudantium aut doloribus temporibus et. Soluta delectus nobis esse rerum iusto harum. Molestias voluptatem eveniet ab aut ut minima distinctio. Praesentium maxime nemo ratione voluptates libero accusantium. Facilis dolorum quod est maiores hic impedit error.\",\"salary\":\"445507 NGN\",\"applicationDeadline\":\"2011-03-06\"},{\"userId\":2,\"id\":8,\"title\":\"Heavy Equipment Mechanic\",\"location\":\"Mohrview\",\"type\":\"contract\",\"description\":\"Dolores labore tempore nihil quia. Consequatur dolore consequatur tempora harum qui. Molestias nihil et expedita velit repellendus nesciunt excepturi. Quibusdam culpa commodi sapiente amet voluptate dolores.\",\"requirements\":\"Laborum eos corporis et non ad possimus. Dolores omnis suscipit sit rerum quis. Unde accusantium consequuntur voluptate.\",\"salary\":\"312062 NGN\",\"applicationDeadline\":\"1982-04-01\"},{\"userId\":2,\"id\":9,\"title\":\"Legislator\",\"location\":\"Clarabelletown\",\"type\":\"contract\",\"description\":\"Reprehenderit iure id eaque laboriosam autem. Repudiandae et expedita ullam. Dolorum ut velit quo voluptas maxime et.\",\"requirements\":\"Aut consequatur aut quae itaque accusamus perferendis voluptatem. Et nesciunt qui soluta. Non tempore voluptatem id quae dolores autem dolores delectus.\",\"salary\":\"365879 NGN\",\"applicationDeadline\":\"1993-09-16\"},{\"userId\":2,\"id\":10,\"title\":\"Concierge\",\"location\":\"Fayville\",\"type\":\"internship\",\"description\":\"Consequatur architecto earum blanditiis rerum quibusdam veritatis. Dolorem illum et sed ad esse. Exercitationem vel non ut non doloremque est voluptas.\",\"requirements\":\"Necessitatibus omnis in officiis aut corrupti neque. Dolor nihil repellendus vel et ab. Possimus hic recusandae non placeat voluptas est alias.\",\"salary\":\"495976 NGN\",\"applicationDeadline\":null},{\"userId\":3,\"id\":11,\"title\":\"Vice President Of Marketing\",\"location\":\"Ilenetown\",\"type\":\"contract\",\"description\":\"Ullam a explicabo necessitatibus repellendus. Repellendus sit laborum deserunt voluptatum sit. Animi ducimus rem ratione sed velit quam quae.\",\"requirements\":\"Et sint voluptas vel sunt ex. Voluptas animi quo omnis odio. Eaque suscipit repudiandae quos laborum pariatur illum ab eveniet.\",\"salary\":\"168256 NGN\",\"applicationDeadline\":null},{\"userId\":3,\"id\":12,\"title\":\"Civil Engineering Technician\",\"location\":\"West Theresia\",\"type\":\"internship\",\"description\":\"Veniam aut aut pariatur qui. Quo voluptatum perferendis in ut.\",\"requirements\":\"Quisquam fuga in cumque non dignissimos. Esse fugit est tempore et suscipit saepe accusamus et. Eum eius dolores quas architecto error nihil. A ullam illo corrupti sed.\",\"salary\":\"84993 NGN\",\"applicationDeadline\":null},{\"userId\":3,\"id\":13,\"title\":\"Atmospheric and Space Scientist\",\"location\":\"Nehashire\",\"type\":\"full-time\",\"description\":\"Ducimus in occaecati quia ut. Rem sequi eaque perspiciatis illo iste et quidem. Perspiciatis ut ipsam fugit ducimus aut architecto. Aut asperiores sint delectus sit.\",\"requirements\":\"Maxime error in libero iste qui ea. Sit quod ea rerum eligendi. Non sed velit et rem illum quia omnis.\",\"salary\":\"218325 NGN\",\"applicationDeadline\":null},{\"userId\":3,\"id\":14,\"title\":\"Precision Printing Worker\",\"location\":\"Georgehaven\",\"type\":\"full-time\",\"description\":\"Placeat ad eaque et numquam illum. Possimus et maiores nihil rerum. Rerum impedit qui voluptas sapiente et maiores necessitatibus. Cum ut quasi consequatur ea molestiae nihil ipsam quos. Et vel nulla eveniet et ut.\",\"requirements\":\"Perspiciatis facere et numquam saepe dolorum illo aliquid molestiae. Et dignissimos et quos architecto accusantium. Vel laboriosam pariatur nostrum occaecati omnis.\",\"salary\":\"305068 NGN\",\"applicationDeadline\":null},{\"userId\":3,\"id\":15,\"title\":\"Warehouse\",\"location\":\"Port Cydney\",\"type\":\"part-time\",\"description\":\"Molestiae harum molestiae delectus vel id aperiam. Dolorem sequi architecto deleniti necessitatibus. Autem corporis omnis sed error magnam et enim. Nisi quos sunt ut ut modi incidunt dolore quam.\",\"requirements\":\"Iusto molestias odio voluptas odio reiciendis perferendis perferendis. Ad iste quo laborum natus assumenda. Perspiciatis suscipit eos et.\",\"salary\":\"433318 NGN\",\"applicationDeadline\":null}],\"links\":{\"first\":\"http:\\\/\\\/localhost:8000\\\/api\\\/careers?page=1\",\"last\":\"http:\\\/\\\/localhost:8000\\\/api\\\/careers?page=2\",\"prev\":null,\"next\":\"http:\\\/\\\/localhost:8000\\\/api\\\/careers?page=2\"},\"meta\":{\"current_page\":1,\"from\":1,\"last_page\":2,\"links\":[{\"url\":null,\"label\":\"&laquo; Previous\",\"page\":null,\"active\":false},{\"url\":\"http:\\\/\\\/localhost:8000\\\/api\\\/careers?page=1\",\"label\":\"1\",\"page\":1,\"active\":true},{\"url\":\"http:\\\/\\\/localhost:8000\\\/api\\\/careers?page=2\",\"label\":\"2\",\"page\":2,\"active\":false},{\"url\":\"http:\\\/\\\/localhost:8000\\\/api\\\/careers?page=2\",\"label\":\"Next &raquo;\",\"page\":2,\"active\":false}],\"path\":\"http:\\\/\\\/localhost:8000\\\/api\\\/careers\",\"per_page\":15,\"to\":15,\"total\":25}}",
                             "name": ""
                         }
                     ]
@@ -1006,10 +1102,74 @@
                                 }
                             ],
                             "code": 200,
-                            "body": "{\"data\":{\"userId\":1,\"title\":\"Valve Repairer OR Regulator Repairer\",\"location\":\"Rolfsonside\",\"type\":\"full-time\",\"description\":\"Ratione et illum minus commodi expedita excepturi eligendi. Enim enim et laudantium officiis cumque. Quod autem occaecati voluptas asperiores aperiam necessitatibus suscipit vel. Voluptates rem veniam cum corporis ipsa.\",\"requirements\":\"Culpa dolor et et eligendi qui molestias qui. Dolore vero quisquam saepe doloremque dolor vel. Sed aperiam illum facilis perferendis minus perferendis voluptatem.\",\"salary\":\"457445 NGN\",\"applicationDeadline\":\"1997-11-26\"}}",
+                            "body": "{\"data\":{\"userId\":1,\"id\":1,\"title\":\"Valve Repairer OR Regulator Repairer\",\"location\":\"Rolfsonside\",\"type\":\"full-time\",\"description\":\"Ratione et illum minus commodi expedita excepturi eligendi. Enim enim et laudantium officiis cumque. Quod autem occaecati voluptas asperiores aperiam necessitatibus suscipit vel. Voluptates rem veniam cum corporis ipsa.\",\"requirements\":\"Culpa dolor et et eligendi qui molestias qui. Dolore vero quisquam saepe doloremque dolor vel. Sed aperiam illum facilis perferendis minus perferendis voluptatem.\",\"salary\":\"457445 NGN\",\"applicationDeadline\":\"1997-11-26\"}}",
                             "name": ""
                         }
                     ]
+                },
+                {
+                    "name": "Send a job application",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/careers\/apply",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/careers\/apply"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "multipart\/form-data"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "name",
+                                    "value": "architecto",
+                                    "type": "text",
+                                    "description": "The name of the person applying for the job"
+                                },
+                                {
+                                    "key": "email",
+                                    "value": "gbailey@example.net",
+                                    "type": "text",
+                                    "description": "The email of the person applying for the job"
+                                },
+                                {
+                                    "key": "phoneNumber",
+                                    "value": "architecto",
+                                    "type": "text",
+                                    "description": "The phone number of the person applying for the job"
+                                },
+                                {
+                                    "key": "jobTitle",
+                                    "value": "architecto",
+                                    "type": "text",
+                                    "description": "The title of the job"
+                                },
+                                {
+                                    "key": "applicantMessage",
+                                    "value": "architecto",
+                                    "type": "text",
+                                    "description": "The description\/cover letter\/ brief summary of the person applying for the job"
+                                },
+                                {
+                                    "key": "resume",
+                                    "src": [],
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        "description": "this endpoint is to send a job application"
+                    },
+                    "response": []
                 },
                 {
                     "name": "create a new job",
@@ -1033,7 +1193,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"user_id\":16,\"title\":\"n\",\"location\":\"g\",\"type\":\" internship\",\"description\":\"Eius et animi quos velit et.\",\"requirements\":\"architecto\",\"salary\":\"n\",\"is_active\":true,\"application_deadline\":\"2025-12-17T07:46:32\"}"
+                            "raw": "{\"title\":\"b\",\"type\":\"part-time\",\"description\":\"Eius et animi quos velit et.\",\"application_deadline\":\"2025-12-30T07:42:42\"}"
                         },
                         "description": ""
                     },
@@ -1069,7 +1229,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"user_id\":16,\"title\":\"n\",\"location\":\"g\",\"type\":\" internship\",\"description\":\"Eius et animi quos velit et.\",\"requirements\":\"architecto\",\"salary\":\"n\",\"is_active\":true,\"application_deadline\":\"2025-12-17T07:46:32\"}"
+                            "raw": "{\"title\":\"b\",\"type\":\"part-time\",\"description\":\"Eius et animi quos velit et.\",\"application_deadline\":\"2025-12-30T07:42:42\"}"
                         },
                         "description": "this endpoint supports both put and patch requests"
                     },
@@ -1105,7 +1265,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"user_id\":16,\"title\":\"n\",\"location\":\"g\",\"type\":\" internship\",\"description\":\"Eius et animi quos velit et.\",\"requirements\":\"architecto\",\"salary\":\"n\",\"is_active\":true,\"application_deadline\":\"2025-12-17T07:46:32\"}"
+                            "raw": "{\"title\":\"b\",\"location\":\"n\",\"type\":\"part-time\",\"description\":\"Eius et animi quos velit et.\",\"requirements\":\"architecto\",\"salary\":\"n\",\"application_deadline\":\"2025-12-30T07:42:42\"}"
                         },
                         "description": "this endpoint supports both put and patch requests"
                     },
@@ -1145,7 +1305,7 @@
                     "response": []
                 },
                 {
-                    "name": "get all deleted careers",
+                    "name": "Permanently delete a career",
                     "request": {
                         "url": {
                             "host": "{{baseUrl}}",
@@ -1299,9 +1459,9 @@
                     "request": {
                         "url": {
                             "host": "{{baseUrl}}",
-                            "path": "api\/user",
+                            "path": "api\/user-profile",
                             "query": [],
-                            "raw": "{{baseUrl}}\/api\/user"
+                            "raw": "{{baseUrl}}\/api\/user-profile"
                         },
                         "method": "GET",
                         "header": [
@@ -1315,7 +1475,52 @@
                             }
                         ],
                         "body": null,
-                        "description": "The login end point only returns a token, so after logging in,\nmake a call to this endpoint to get the user details\/object\nthen you can store both the token and user details in local storage or however you wish to."
+                        "description": "This will work for both users and admins\nmake a call to this endpoint to get the user details\/object\nthen you can store both the token and user details in local storage or however you wish to."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "vary",
+                                    "value": "Origin"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "This route will return the authenticated agent information.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/agent-profile",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/agent-profile"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This will work for only agents\nmake a call to this endpoint to get the agent details\/object\nthen you can store both the token and agent details in local storage or however you wish to."
                     },
                     "response": [
                         {
@@ -1440,8 +1645,8 @@
                                             "value": "Origin"
                                         }
                                     ],
-                                    "code": 500,
-                                    "body": "{\n    \"message\": \"Server Error\"\n}",
+                                    "code": 200,
+                                    "body": "{\"data\":[{\"agentId\":61,\"title\":\"Luxury 4-Bedroom Duplex in Lekki Phase 1\",\"description\":\"A beautifully finished 4-bedroom duplex with modern fittings, spacious living area, fully fitted kitchen, and ample parking space.\",\"price\":\"250000000.00\",\"propertyType\":\"house\",\"listingType\":\"sale\",\"bedrooms\":4,\"bathrooms\":5,\"size\":421,\"address\":\"Plot 18, Admiralty Way, Lekki Phase 1\",\"area\":\"Lekki Phase 1\",\"city\":\"Lagos\",\"state\":\"Lagos State\",\"status\":\"available\",\"id\":61,\"media\":[]},{\"agentId\":41,\"title\":\"Ipsum aut amet sit corrupti.\",\"description\":\"Voluptatem vero molestiae aut tempora eius. Error quo laudantium neque accusantium aut dolorem. Laudantium eaque molestias ipsum libero.\",\"price\":\"13889304.75\",\"propertyType\":\"penthouse\",\"listingType\":\"rent\",\"bedrooms\":4,\"bathrooms\":4,\"size\":1630,\"address\":\"58513 Rolfson Locks\",\"area\":\"quas\",\"city\":\"Pearlineland\",\"state\":\"Maine\",\"status\":\"unavailable\",\"id\":41,\"media\":[]},{\"agentId\":42,\"title\":\"Eos quod sunt fugit recusandae.\",\"description\":\"Dolor quod ratione voluptas quis. Minima ipsum ea et consectetur earum rem. Quidem quis harum consequuntur qui.\",\"price\":\"5975677.45\",\"propertyType\":\"penthouse\",\"listingType\":\"sale\",\"bedrooms\":2,\"bathrooms\":1,\"size\":1987,\"address\":\"366 Runte Mountains\",\"area\":\"repellendus\",\"city\":\"Towneton\",\"state\":\"New Mexico\",\"status\":\"sold\",\"id\":42,\"media\":[]},{\"agentId\":43,\"title\":\"Veritatis commodi eligendi laborum quo quas.\",\"description\":\"At quod aperiam suscipit suscipit. Ut nemo velit repudiandae voluptatem non. Tempora facere magnam pariatur ullam sequi voluptatibus laboriosam aut. Minima id qui laborum quia adipisci quibusdam.\",\"price\":\"25717474.98\",\"propertyType\":\"house\",\"listingType\":\"sale\",\"bedrooms\":5,\"bathrooms\":4,\"size\":1025,\"address\":\"1435 Carlie Lane Apt. 057\",\"area\":\"ex\",\"city\":\"Jettiefort\",\"state\":\"Wisconsin\",\"status\":\"sold\",\"id\":43,\"media\":[]},{\"agentId\":44,\"title\":\"Beatae suscipit qui est ipsa excepturi.\",\"description\":\"Dignissimos voluptatem voluptatem blanditiis necessitatibus. Recusandae corrupti et nihil impedit. Temporibus rem et et earum nemo.\",\"price\":\"21563605.16\",\"propertyType\":\"shortlet\",\"listingType\":\"sale\",\"bedrooms\":6,\"bathrooms\":2,\"size\":2505,\"address\":\"64237 Koelpin Causeway Suite 958\",\"area\":\"temporibus\",\"city\":\"Lake Sam\",\"state\":\"California\",\"status\":\"sold\",\"id\":44,\"media\":[]},{\"agentId\":45,\"title\":\"Aut at consectetur.\",\"description\":\"Alias placeat earum minima ex. Dolore vel voluptatem natus doloremque. Quisquam cupiditate aut modi sit. Et vero sed vel.\",\"price\":\"24620392.06\",\"propertyType\":\"land\",\"listingType\":\"rent\",\"bedrooms\":6,\"bathrooms\":4,\"size\":1810,\"address\":\"21597 Paucek Centers\",\"area\":\"laborum\",\"city\":\"East German\",\"state\":\"Delaware\",\"status\":\"sold\",\"id\":45,\"media\":[]},{\"agentId\":46,\"title\":\"Aspernatur quasi totam velit alias inventore.\",\"description\":\"Ut nisi rerum perspiciatis corporis repellat maiores. Quidem enim eos est fugit et. Magnam nihil et laudantium maxime ut expedita consequatur.\",\"price\":\"45453991.15\",\"propertyType\":\"commercial\",\"listingType\":\"sale\",\"bedrooms\":2,\"bathrooms\":1,\"size\":1103,\"address\":\"8523 Larue Pines Suite 808\",\"area\":\"aut\",\"city\":\"North Lucianoton\",\"state\":\"Missouri\",\"status\":\"unavailable\",\"id\":46,\"media\":[]},{\"agentId\":47,\"title\":\"Iusto dolorem voluptate.\",\"description\":\"Molestias fugiat eaque ab. Id non reiciendis et vero voluptas expedita. Enim quisquam aperiam voluptas ut aliquam.\",\"price\":\"9923275.29\",\"propertyType\":\"penthouse\",\"listingType\":\"rent\",\"bedrooms\":5,\"bathrooms\":4,\"size\":1670,\"address\":\"285 Pagac Inlet Apt. 467\",\"area\":\"tempora\",\"city\":\"New Eliezer\",\"state\":\"Maine\",\"status\":\"unavailable\",\"id\":47,\"media\":[]},{\"agentId\":48,\"title\":\"Modi qui necessitatibus voluptatem culpa quaerat.\",\"description\":\"Quo totam voluptate et adipisci nihil velit facilis quis. Rerum corporis nesciunt optio non in.\",\"price\":\"36961979.80\",\"propertyType\":\"shortlet\",\"listingType\":\"sale\",\"bedrooms\":3,\"bathrooms\":1,\"size\":1209,\"address\":\"5718 O'Keefe Expressway Suite 025\",\"area\":\"voluptatem\",\"city\":\"New Zachariah\",\"state\":\"Illinois\",\"status\":\"available\",\"id\":48,\"media\":[]},{\"agentId\":49,\"title\":\"Sunt quia provident minima.\",\"description\":\"Corporis praesentium vero rerum laboriosam nam provident aut nam. Assumenda nobis dolore vel pariatur est.\",\"price\":\"30468798.50\",\"propertyType\":\"land\",\"listingType\":\"rent\",\"bedrooms\":2,\"bathrooms\":1,\"size\":1238,\"address\":\"5465 Davis Corner Suite 134\",\"area\":\"atque\",\"city\":\"Davehaven\",\"state\":\"Mississippi\",\"status\":\"available\",\"id\":49,\"media\":[]},{\"agentId\":50,\"title\":\"Nulla accusamus pariatur corrupti cum.\",\"description\":\"Nostrum delectus quasi sit et non maiores error. Sint qui et omnis magni quas vel architecto. Repellendus vitae iste placeat aut animi atque.\",\"price\":\"15813591.18\",\"propertyType\":\"apartment\",\"listingType\":\"sale\",\"bedrooms\":5,\"bathrooms\":1,\"size\":772,\"address\":\"14190 Cecelia Brook\",\"area\":\"voluptatibus\",\"city\":\"McDermottside\",\"state\":\"New Jersey\",\"status\":\"unavailable\",\"id\":50,\"media\":[]},{\"agentId\":51,\"title\":\"Eligendi iste officiis inventore.\",\"description\":\"Excepturi et ipsa et nisi cumque accusamus incidunt. Et quia maxime ut saepe. Nihil quo mollitia provident ea. Culpa debitis itaque temporibus at.\",\"price\":\"24287579.99\",\"propertyType\":\"land\",\"listingType\":\"sale\",\"bedrooms\":4,\"bathrooms\":2,\"size\":1417,\"address\":\"1873 Jeramy Falls Apt. 566\",\"area\":\"voluptatem\",\"city\":\"North Sofiafurt\",\"state\":\"Illinois\",\"status\":\"unavailable\",\"id\":51,\"media\":[]},{\"agentId\":52,\"title\":\"Repellendus repellendus minima ut.\",\"description\":\"A et totam voluptatem cumque quia quibusdam. Est dicta porro sint id provident et. Consequatur nulla et quae facilis sed dolorum.\",\"price\":\"38068758.68\",\"propertyType\":\"land\",\"listingType\":\"rent\",\"bedrooms\":6,\"bathrooms\":3,\"size\":2540,\"address\":\"57500 Darion Canyon\",\"area\":\"dolorem\",\"city\":\"Elvaville\",\"state\":\"New Jersey\",\"status\":\"available\",\"id\":52,\"media\":[]},{\"agentId\":53,\"title\":\"Nulla maiores unde veritatis architecto autem.\",\"description\":\"Unde repudiandae magnam qui at facere. Labore laboriosam sequi sint fuga odit repudiandae illum.\",\"price\":\"27557186.52\",\"propertyType\":\"shortlet\",\"listingType\":\"rent\",\"bedrooms\":4,\"bathrooms\":3,\"size\":2627,\"address\":\"56889 Marvin Passage\",\"area\":\"reprehenderit\",\"city\":\"Dandreside\",\"state\":\"Connecticut\",\"status\":\"sold\",\"id\":53,\"media\":[]},{\"agentId\":54,\"title\":\"Aut voluptatibus corrupti.\",\"description\":\"Corrupti molestias beatae sed quo sint et neque. Maiores beatae vel asperiores non numquam mollitia. Asperiores voluptas saepe harum autem cumque id incidunt et.\",\"price\":\"45727861.82\",\"propertyType\":\"penthouse\",\"listingType\":\"sale\",\"bedrooms\":5,\"bathrooms\":2,\"size\":2687,\"address\":\"1428 Corkery Row\",\"area\":\"neque\",\"city\":\"Dickensport\",\"state\":\"Massachusetts\",\"status\":\"unavailable\",\"id\":54,\"media\":[]}],\"links\":{\"first\":\"http:\\\/\\\/localhost:8000\\\/api\\\/properties?sortBy=architecto&sortDirection=architecto&price=4326.41688&city=architecto&propertyType=architecto&status=architecto&listingType=architecto&bedrooms=4326.41688&page=1\",\"last\":\"http:\\\/\\\/localhost:8000\\\/api\\\/properties?sortBy=architecto&sortDirection=architecto&price=4326.41688&city=architecto&propertyType=architecto&status=architecto&listingType=architecto&bedrooms=4326.41688&page=5\",\"prev\":null,\"next\":\"http:\\\/\\\/localhost:8000\\\/api\\\/properties?sortBy=architecto&sortDirection=architecto&price=4326.41688&city=architecto&propertyType=architecto&status=architecto&listingType=architecto&bedrooms=4326.41688&page=2\"},\"meta\":{\"current_page\":1,\"from\":1,\"last_page\":5,\"links\":[{\"url\":null,\"label\":\"&laquo; Previous\",\"page\":null,\"active\":false},{\"url\":\"http:\\\/\\\/localhost:8000\\\/api\\\/properties?sortBy=architecto&sortDirection=architecto&price=4326.41688&city=architecto&propertyType=architecto&status=architecto&listingType=architecto&bedrooms=4326.41688&page=1\",\"label\":\"1\",\"page\":1,\"active\":true},{\"url\":\"http:\\\/\\\/localhost:8000\\\/api\\\/properties?sortBy=architecto&sortDirection=architecto&price=4326.41688&city=architecto&propertyType=architecto&status=architecto&listingType=architecto&bedrooms=4326.41688&page=2\",\"label\":\"2\",\"page\":2,\"active\":false},{\"url\":\"http:\\\/\\\/localhost:8000\\\/api\\\/properties?sortBy=architecto&sortDirection=architecto&price=4326.41688&city=architecto&propertyType=architecto&status=architecto&listingType=architecto&bedrooms=4326.41688&page=3\",\"label\":\"3\",\"page\":3,\"active\":false},{\"url\":\"http:\\\/\\\/localhost:8000\\\/api\\\/properties?sortBy=architecto&sortDirection=architecto&price=4326.41688&city=architecto&propertyType=architecto&status=architecto&listingType=architecto&bedrooms=4326.41688&page=4\",\"label\":\"4\",\"page\":4,\"active\":false},{\"url\":\"http:\\\/\\\/localhost:8000\\\/api\\\/properties?sortBy=architecto&sortDirection=architecto&price=4326.41688&city=architecto&propertyType=architecto&status=architecto&listingType=architecto&bedrooms=4326.41688&page=5\",\"label\":\"5\",\"page\":5,\"active\":false},{\"url\":\"http:\\\/\\\/localhost:8000\\\/api\\\/properties?sortBy=architecto&sortDirection=architecto&price=4326.41688&city=architecto&propertyType=architecto&status=architecto&listingType=architecto&bedrooms=4326.41688&page=2\",\"label\":\"Next &raquo;\",\"page\":2,\"active\":false}],\"path\":\"http:\\\/\\\/localhost:8000\\\/api\\\/properties\",\"per_page\":15,\"to\":15,\"total\":61}}",
                                     "name": ""
                                 }
                             ]
@@ -1508,7 +1713,7 @@
                                         }
                                     ],
                                     "code": 200,
-                                    "body": "{\"data\":[{\"agentId\":53,\"title\":\"Nulla maiores unde veritatis architecto autem.\",\"description\":\"Unde repudiandae magnam qui at facere. Labore laboriosam sequi sint fuga odit repudiandae illum.\",\"price\":\"27557186.52\",\"propertyType\":\"shortlet\",\"listingType\":\"rent\",\"bedrooms\":4,\"bathrooms\":3,\"size\":2627,\"address\":\"56889 Marvin Passage\",\"area\":\"reprehenderit\",\"city\":\"Dandreside\",\"state\":\"Connecticut\",\"status\":\"sold\"}],\"links\":{\"first\":\"http:\\\/\\\/localhost:8000\\\/api\\\/properties\\\/search?page=1\",\"last\":\"http:\\\/\\\/localhost:8000\\\/api\\\/properties\\\/search?page=1\",\"prev\":null,\"next\":null},\"meta\":{\"current_page\":1,\"from\":1,\"last_page\":1,\"links\":[{\"url\":null,\"label\":\"&laquo; Previous\",\"page\":null,\"active\":false},{\"url\":\"http:\\\/\\\/localhost:8000\\\/api\\\/properties\\\/search?page=1\",\"label\":\"1\",\"page\":1,\"active\":true},{\"url\":null,\"label\":\"Next &raquo;\",\"page\":null,\"active\":false}],\"path\":\"http:\\\/\\\/localhost:8000\\\/api\\\/properties\\\/search\",\"per_page\":5,\"to\":1,\"total\":1}}",
+                                    "body": "{\"data\":[{\"agentId\":53,\"title\":\"Nulla maiores unde veritatis architecto autem.\",\"description\":\"Unde repudiandae magnam qui at facere. Labore laboriosam sequi sint fuga odit repudiandae illum.\",\"price\":\"27557186.52\",\"propertyType\":\"shortlet\",\"listingType\":\"rent\",\"bedrooms\":4,\"bathrooms\":3,\"size\":2627,\"address\":\"56889 Marvin Passage\",\"area\":\"reprehenderit\",\"city\":\"Dandreside\",\"state\":\"Connecticut\",\"status\":\"sold\",\"id\":53}],\"links\":{\"first\":\"http:\\\/\\\/localhost:8000\\\/api\\\/properties\\\/search?page=1\",\"last\":\"http:\\\/\\\/localhost:8000\\\/api\\\/properties\\\/search?page=1\",\"prev\":null,\"next\":null},\"meta\":{\"current_page\":1,\"from\":1,\"last_page\":1,\"links\":[{\"url\":null,\"label\":\"&laquo; Previous\",\"page\":null,\"active\":false},{\"url\":\"http:\\\/\\\/localhost:8000\\\/api\\\/properties\\\/search?page=1\",\"label\":\"1\",\"page\":1,\"active\":true},{\"url\":null,\"label\":\"Next &raquo;\",\"page\":null,\"active\":false}],\"path\":\"http:\\\/\\\/localhost:8000\\\/api\\\/properties\\\/search\",\"per_page\":5,\"to\":1,\"total\":1}}",
                                     "name": ""
                                 }
                             ]
@@ -1570,7 +1775,66 @@
                                         }
                                     ],
                                     "code": 200,
-                                    "body": "{\"data\":{\"agentId\":1,\"title\":\"Maxime sint veritatis blanditiis excepturi.\",\"description\":\"Eum velit sapiente sit eaque nam. Expedita vel molestias qui voluptatem. Sint fuga dolorem voluptates dolorum nam.\",\"price\":\"41133472.56\",\"propertyType\":\"land\",\"listingType\":\"rent\",\"bedrooms\":4,\"bathrooms\":2,\"size\":1202,\"address\":\"76611 Martin Trafficway\",\"area\":\"nam\",\"city\":\"New Malika\",\"state\":\"South Carolina\",\"status\":\"sold\",\"media\":[]}}",
+                                    "body": "{\"data\":{\"agentId\":1,\"title\":\"Maxime sint veritatis blanditiis excepturi.\",\"description\":\"Eum velit sapiente sit eaque nam. Expedita vel molestias qui voluptatem. Sint fuga dolorem voluptates dolorum nam.\",\"price\":\"41133472.56\",\"propertyType\":\"land\",\"listingType\":\"rent\",\"bedrooms\":4,\"bathrooms\":2,\"size\":1202,\"address\":\"76611 Martin Trafficway\",\"area\":\"nam\",\"city\":\"New Malika\",\"state\":\"South Carolina\",\"status\":\"sold\",\"id\":1,\"media\":[]}}",
+                                    "name": ""
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "Agent property management\nGet Videos for Virtual Tour\n\nThis endpoint takes the property id as a parameter\nThen it fetches only the videos for that property",
+                    "description": "These endpoints are available to all users",
+                    "item": [
+                        {
+                            "name": "GET api\/properties\/{property_id}\/virtual-tour",
+                            "request": {
+                                "url": {
+                                    "host": "{{baseUrl}}",
+                                    "path": "api\/properties\/:property_id\/virtual-tour",
+                                    "query": [],
+                                    "raw": "{{baseUrl}}\/api\/properties\/:property_id\/virtual-tour",
+                                    "variable": [
+                                        {
+                                            "id": "property_id",
+                                            "key": "property_id",
+                                            "value": "1",
+                                            "description": "The ID of the property."
+                                        }
+                                    ]
+                                },
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application\/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application\/json"
+                                    }
+                                ],
+                                "body": null,
+                                "description": ""
+                            },
+                            "response": [
+                                {
+                                    "header": [
+                                        {
+                                            "key": "cache-control",
+                                            "value": "no-cache, private"
+                                        },
+                                        {
+                                            "key": "content-type",
+                                            "value": "application\/json"
+                                        },
+                                        {
+                                            "key": "vary",
+                                            "value": "Origin"
+                                        }
+                                    ],
+                                    "code": 200,
+                                    "body": "{\"data\":[]}",
                                     "name": ""
                                 }
                             ]
@@ -1603,7 +1867,7 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\"agent_id\":16,\"title\":\"n\",\"description\":\"Eius et animi quos velit et.\",\"price\":4326.41688,\"property_type\":\"penthouse\",\"listing_type\":\"rent\",\"status\":\"sold\",\"bedrooms\":16,\"bathrooms\":16,\"size\":4326.41688,\"address\":\"m\",\"area\":\"i\",\"city\":\"y\",\"state\":\"v\"}"
+                                    "raw": "{\"title\":\"b\",\"description\":\"Eius et animi quos velit et.\",\"price\":4326.41688,\"property_type\":\"house\",\"listing_type\":\"rent\",\"status\":\"available\",\"bedrooms\":16,\"bathrooms\":16,\"size\":4326.41688,\"address\":\"m\",\"area\":\"i\",\"city\":\"y\",\"state\":\"v\"}"
                                 },
                                 "description": ""
                             },
@@ -1647,7 +1911,7 @@
                                     "mode": "formdata",
                                     "formdata": [
                                         {
-                                            "key": "file",
+                                            "key": "files[]",
                                             "src": [],
                                             "type": "file"
                                         }
@@ -1693,7 +1957,7 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\"agent_id\":16,\"title\":\"n\",\"description\":\"Eius et animi quos velit et.\",\"price\":4326.41688,\"property_type\":\"shortlet\",\"listing_type\":\"rent\",\"status\":\"available\",\"bedrooms\":16,\"bathrooms\":16,\"size\":4326.41688,\"address\":\"m\",\"area\":\"i\",\"city\":\"y\",\"state\":\"v\"}"
+                                    "raw": "{\"title\":\"b\",\"description\":\"Eius et animi quos velit et.\",\"price\":4326.41688,\"property_type\":\"commercial\",\"listing_type\":\"rent\",\"status\":\"sold\",\"bedrooms\":16,\"bathrooms\":16,\"size\":4326.41688,\"address\":\"m\",\"area\":\"i\",\"city\":\"y\",\"state\":\"v\"}"
                                 },
                                 "description": ""
                             },
@@ -1729,7 +1993,7 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\"agent_id\":16,\"title\":\"n\",\"description\":\"Eius et animi quos velit et.\",\"price\":4326.41688,\"property_type\":\"commercial\",\"listing_type\":\"sale\",\"status\":\"available\",\"bedrooms\":16,\"bathrooms\":16,\"size\":4326.41688,\"address\":\"m\",\"city\":\"i\",\"state\":\"y\"}"
+                                    "raw": "{\"title\":\"b\",\"description\":\"Eius et animi quos velit et.\",\"price\":4326.41688,\"property_type\":\"penthouse\",\"listing_type\":\"sale\",\"status\":\"sold\",\"bedrooms\":16,\"bathrooms\":16,\"size\":4326.41688,\"address\":\"m\",\"city\":\"i\",\"state\":\"y\"}"
                                 },
                                 "description": ""
                             },
@@ -1871,7 +2135,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"user_id\":16,\"property_id\":16,\"name\":\"n\",\"email\":\"ashly64@example.com\",\"phone_number\":\"v\",\"appointment_date\":\"2025-12-17T07:46:32\",\"description\":\"Eius et animi quos velit et.\"}"
+                            "raw": "{\"user_id\":16,\"property_id\":16,\"name\":\"n\",\"email\":\"ashly64@example.com\",\"phone_number\":\"v\",\"appointment_date\":\"2025-12-30T07:42:41\",\"description\":\"Eius et animi quos velit et.\"}"
                         },
                         "description": "so, the inquiry takes a couple fields, and one of the fields are appointment_date\nappointment date takes date time, but it is optional.\nso, to create inquiries with an appointment, you can add in the appointment date\nif you want, I can add in an endpoint for the agent to get only inquiries with appointment dates to provide a way to view the appointments"
                     },
@@ -2050,7 +2314,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"user_id\":16,\"property_id\":16,\"name\":\"n\",\"email\":\"ashly64@example.com\",\"phone_number\":\"v\",\"appointment_date\":\"2025-12-17T07:46:33\",\"description\":\"Eius et animi quos velit et.\"}"
+                            "raw": "{\"user_id\":16,\"property_id\":16,\"name\":\"n\",\"email\":\"ashly64@example.com\",\"phone_number\":\"v\",\"appointment_date\":\"2025-12-30T07:42:42\",\"description\":\"Eius et animi quos velit et.\"}"
                         },
                         "description": "only the user is allowed to update the inquiry"
                     },
@@ -2086,7 +2350,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"user_id\":16,\"property_id\":16,\"name\":\"n\",\"email\":\"ashly64@example.com\",\"phone_number\":\"v\",\"appointment_date\":\"2025-12-17T07:46:33\",\"description\":\"Eius et animi quos velit et.\"}"
+                            "raw": "{\"user_id\":16,\"property_id\":16,\"name\":\"n\",\"email\":\"ashly64@example.com\",\"phone_number\":\"v\",\"appointment_date\":\"2025-12-30T07:42:42\",\"description\":\"Eius et animi quos velit et.\"}"
                         },
                         "description": "only the user is allowed to update the inquiry"
                     },
